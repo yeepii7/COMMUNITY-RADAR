@@ -1,0 +1,13 @@
+{
+  "name": "community-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COMMUNITY RADAR — AI 海外内容运营工作台",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

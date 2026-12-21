@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COMMUNITY RADAR — AI 海外内容运营工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#14273F',
+        'primary-soft': '#2C4159',
+        gold: '#C19A5B',
+        'gold-deep': '#8F6F35',
+        'gold-soft': '#F7F1E4',
+        bg: '#F3F6FB',
+        surface: '#FFFFFF',
+        ink: '#1B2A3E',
+        'ink-2': '#59697E',
+        'ink-3': '#71808F',
+        line: '#E2E8F1',
+        hover: '#EDF1F5',
+        ok: '#2A6B4F',
+        'ok-bg': '#E8F1EC',
+        warn: '#965A1C',
+        'warn-bg': '#F8F0E3',
+        bad: '#9C3D3D',
+        'bad-bg': '#F7ECEC',
+      },
+      fontFamily: { sans: ['Inter', 'PingFang SC', 'Noto Sans SC', 'sans-serif'] },
+      boxShadow: {
+        card: '0 2px 10px rgba(37, 75, 142, 0.06)',
+        pop: '0 18px 40px rgba(20, 39, 63, 0.18)',
+      },
+      borderRadius: { sm: '4px', md: '6px', lg: '12px', xl: '16px' },
+    },
+  },
+};
+</script>
+<style>
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { font-family: 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1B2A3E; background: radial-gradient(900px 360px at 82% -8%, rgba(193, 154, 91, 0.10), transparent 62%), #F3F6FB; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  ::selection { background: rgba(193, 154, 91, 0.28); }
+  input, select, textarea { border-color: #DCE1E8; }
+  input:focus, select:focus, textarea:focus { border-color: #14273F; box-shadow: 0 0 0 3px rgba(20, 39, 63, 0.08); }
+  button:focus-visible, [data-action]:focus-visible { outline: 2px solid rgba(193, 154, 91, 0.65); outline-offset: 2px; }
+  .panel-title { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: #1B2A3E; }
+  .panel-title::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: #14273F; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #D5D9E0; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C2C8D1; }
+  .fade { animation: fade .22s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .nav-item.on { background: #F3EFE7; color: #14273F; }
+  #plan-active { caret-color: #14273F; }
+  #plan-active:focus { box-shadow: none; }
+  .nav-item.on::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 14px; background: #C19A5B; border-radius: 2px; }
+  .seg.on { background: #fff; color: #172A43; box-shadow: 0 1px 2px rgba(23,42,67,.08); }
+  .ver.on { border-color: #172A43; color: #172A43; background: #fff; }
+  .chip.on { background: #172A43; color: #fff; border-color: #172A43; }
+  .skeleton { background: linear-gradient(90deg, #EEF0F3 25%, #F6F7F9 37%, #EEF0F3 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+  @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  .goldline { background: linear-gradient(90deg, #C6A66B, #DCC79B); }
+  textarea:focus, input:focus, select:focus { outline: none; }
+</style>
+</head>
+<body class="bg-bg text-ink text-[14px] leading-relaxed">
+
+<div class="flex min-h-screen">
+
+  <!-- ========== 侧边导航 ========== -->
+  <aside class="fixed left-3 top-3 bottom-3 w-[224px] bg-primary rounded-2xl flex flex-col z-30 overflow-hidden shadow-pop">
+    <div class="h-[68px] flex items-center gap-2.5 px-4">
+      <i data-lucide="radar" class="w-5 h-5 text-gold"></i>
+      <div class="leading-[1.35]">
+        <div class="text-[12px] font-medium tracking-[0.16em] text-white">COMMUNITY</div>
+        <div class="text-[12px] tracking-[0.16em]" style="color:#C19A5B">RADAR</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-2.5 py-3 space-y-0.5">
+      <button data-view="workbench" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i> 工作台
+      </button>
+      <button data-view="task" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
+        <i data-lucide="square-pen" class="w-4 h-4"></i> 内容任务
+      </button>
+      <button data-view="history" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
+        <i data-lucide="clock" class="w-4 h-4"></i> 历史记录
+      </button>
+      <button data-view="settings" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> 品牌与平台
+      </button>
+    </nav>
+
+    <div class="p-2.5 border-t border-white/10">
+      <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-white/5">
+        <div class="w-7 h-7 rounded-full bg-white/10 text-white/80 flex items-center justify-center text-[11px] font-medium">JD</div>
+        <div class="min-w-0">
+          <div class="text-[12px] text-white/85 truncate">Jamie Doe</div>
+          <div class="text-[11px] text-white/40 truncate">Acme Writer</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== 主区域 ========== -->
+  <div class="flex-1 ml-[236px] min-w-0">
+    <header class="sticky top-0 h-[64px] bg-bg/85 backdrop-blur border-b border-line/70 flex items-center gap-4 px-8 z-20">
+      <div id="crumb" class="text-[12px] text-ink-2"></div>
+      <div class="ml-auto flex items-center gap-2">
+        <button data-action="new-task" class="h-9 px-3.5 rounded-md bg-primary text-white text-[13px] font-medium flex items-center gap-1.5 hover:bg-primary-soft transition">
+          <i data-lucide="plus" class="w-4 h-4"></i> 新建内容任务
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="px-10 py-9"></main>
+  </div>
+</div>
+
+<!-- ========== 新建内容任务 ========== -->
+<div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-primary/35" data-action="close-task"></div>
+  <div class="relative w-full max-w-[640px] bg-surface rounded-xl shadow-pop fade max-h-[88vh] overflow-y-auto">
+    <div class="px-7 pt-6 pb-4 flex items-start justify-between">
+      <div>
+        <h3 class="text-[17px] font-semibold">新建内容任务</h3>
+        <p class="text-[12px] text-ink-2 mt-1">选择任务类型，AI 会按对应流程处理。</p>
+      </div>
+      <button data-action="close-task" class="w-8 h-8 -mr-2 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div class="px-7">
+      <div class="grid grid-cols-2 gap-2 p-1 bg-hover rounded-lg">
+        <button data-task-type="reply" class="type-tab flex items-start gap-2.5 p-3 rounded-md text-left transition">
+          <i data-lucide="message-square-reply" class="w-4 h-4 mt-0.5 shrink-0"></i>
+          <span>
+            <span class="block text-[13px] font-medium">回复现有内容</span>
+            <span class="block text-[11px] text-ink-3 mt-0.5">针对提问、帖子或评论生成回复</span>
+          </span>
+        </button>
+        <button data-task-type="create" class="type-tab flex items-start gap-2.5 p-3 rounded-md text-left transition">
+          <i data-lucide="file-pen-line" class="w-4 h-4 mt-0.5 shrink-0"></i>
+          <span>
+            <span class="block text-[13px] font-medium">创作新帖子</span>
+            <span class="block text-[11px] text-ink-3 mt-0.5">按主题与目标生成原创内容</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="px-7 py-5 space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">发布平台</label>
+          <select id="fPlatform" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition"></select>
+          <input id="fPlatformCustom" type="text" placeholder="输入平台名称" class="hidden w-full h-9 px-3 mt-2 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+        </div>
+        <div>
+          <label id="fSpaceLabel" class="block text-[12px] text-ink-2 mb-1.5">目标社区</label>
+          <input id="fSpace" type="text" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <div id="fSpaceHint" class="text-[11px] text-ink-3 mt-1 leading-snug"></div>
+        </div>
+      </div>
+
+      <!-- 回复任务 -->
+      <div id="replyFields" class="space-y-4">
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">内容标题 <span class="text-ink-3">（选填）</span></label>
+          <input id="fTitle" type="text" placeholder="原帖标题" class="w-full h-9 px-3 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">需要回复的内容 <span class="text-bad">*</span></label>
+          <textarea id="fBody" rows="5" placeholder="粘贴需要回复的提问、帖子或评论…" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+          <div class="flex items-center gap-3 mt-2">
+            <label for="fFile" class="text-[12px] text-ink-2 hover:text-primary cursor-pointer flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5"></i> 上传截图识别</label>
+            <input id="fFile" type="file" accept="image/*" class="hidden" />
+            <span id="fileHint" class="text-[11px] text-ink-3"></span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">其他评论与上下文 <span class="text-ink-3">（选填）</span></label>
+          <textarea id="fComments" rows="3" placeholder="每行一条评论" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+        </div>
+      </div>
+
+      <!-- 创作任务 -->
+      <div id="createFields" class="hidden space-y-4">
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">帖子主题 / 核心想法 <span class="text-bad">*</span></label>
+          <input id="cTopic" type="text" placeholder="例如：3 人团队如何管理客户跟进" class="w-full h-9 px-3 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[12px] text-ink-2 mb-1.5">创作目的</label>
+            <select id="cGoal" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+              <option>分享经验</option><option>建立专业认知</option><option>引导讨论</option><option>介绍产品</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] text-ink-2 mb-1.5">期望篇幅</label>
+            <select id="cLength" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+              <option>简短</option><option selected>适中</option><option>详细</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">关键信息</label>
+          <textarea id="cPoints" rows="4" placeholder="希望传达的事实、数据或观点，每行一条" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">参考内容 <span class="text-ink-3">（选填）</span></label>
+          <textarea id="cRefs" rows="3" placeholder="同平台表现较好的帖子或想参考的表达" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-7 py-4 border-t border-line flex items-center gap-3">
+      <p id="taskAiHint" class="mr-auto text-[11.5px] text-warn hidden">尚未配置 AI 服务，提交后无法完成分析。</p>
+      <button data-action="close-task" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
+      <button data-action="submit-task" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">开始分析</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 平台风格编辑 ========== -->
+<div id="styleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-primary/35" data-action="close-style"></div>
+  <div class="relative w-full max-w-[620px] bg-surface rounded-xl shadow-pop fade max-h-[88vh] overflow-y-auto">
+    <div class="px-7 pt-6 pb-4 flex items-start justify-between">
+      <h3 class="text-[17px] font-semibold" id="styleModalTitle">新建平台风格</h3>
+      <button data-action="close-style" class="w-8 h-8 -mr-2 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div class="px-7 space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">平台</label>
+          <select id="sPlatform" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition"></select>
+          <input id="sPlatformCustom" type="text" placeholder="输入平台名称" class="hidden w-full h-9 px-3 mt-2 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+        </div>
+        <div>
+          <label id="sSpaceLabel" class="block text-[12px] text-ink-2 mb-1.5">社区</label>
+          <input id="sSpace" type="text" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-[12px] text-ink-2 mb-1.5">参考回复 <span class="text-bad">*</span></label>
+        <textarea id="sRefs" rows="5" placeholder="粘贴一条或多条符合该平台氛围的回复，每行一条" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+      </div>
+      <button data-action="analyze-style" id="sAnalyzeBtn" class="w-full h-9 rounded-md border border-line text-[13px] text-primary hover:bg-hover transition flex items-center justify-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI 提炼表达特点
+      </button>
+
+      <div id="sResult" class="hidden space-y-4 pt-1">
+        <div>
+          <div class="text-[12px] text-ink-2 mb-2">表达特点</div>
+          <div id="sTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <div class="text-[12px] text-ink-2 mb-2">风格说明</div>
+          <textarea id="sSummary" rows="3" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[12px] text-ink-2 mb-1.5">正式程度</label>
+            <select id="sFormality" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+              <option>口语化</option><option>半正式</option><option>正式</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] text-ink-2 mb-1.5">长度偏好</label>
+            <select id="sLength" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+              <option>简短</option><option>适中</option><option>详细</option>
+            </select>
+          </div>
+        </div>
+        <p class="text-[11px] text-ink-3">参考样本越多，风格判断越可靠。</p>
+      </div>
+    </div>
+
+    <div class="px-7 py-4 mt-2 border-t border-line flex justify-end gap-2">
+      <button data-action="close-style" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
+      <button data-action="save-style" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 right-8 z-[60] hidden"></div>
+
+<script>
+/* ==================== 基础数据 ==================== */
+const PLATFORMS = [
+  { id: 'reddit', name: 'Reddit', spaceLabel: '子版块', spacePh: '例如 r/Entrepreneur', spaceRequired: true, spaceHint: '填写具体子版块，格式 r/xxx' },
+  { id: 'quora', name: 'Quora', spaceLabel: '话题空间', spacePh: '例如 Starting a Business', spaceRequired: true, spaceHint: '填写问题所在的话题或 Space' },
+  { id: 'x', name: 'X', spaceLabel: '社区 / 话题', spacePh: '例如 #buildinpublic', spaceRequired: false, spaceHint: '可不填，填写话题标签更准确' },
+  { id: 'hackernews', name: 'Hacker News', spaceLabel: '板块', spacePh: '例如 Ask HN', spaceRequired: false, spaceHint: '如 Ask HN、Show HN' },
+  { id: 'producthunt', name: 'Product Hunt', spaceLabel: '产品 / 话题页', spacePh: '例如 AI Writing Tools', spaceRequired: false, spaceHint: '可不填' },
+  { id: 'indiehackers', name: 'Indie Hackers', spaceLabel: '分组', spacePh: '例如 Growth', spaceRequired: false, spaceHint: '可不填' },
+  { id: 'linkedin', name: 'LinkedIn', spaceLabel: '群组 / 页面', spacePh: '可不填', spaceRequired: false, spaceHint: '一般不填子空间' },
+  { id: 'facebook', name: 'Facebook', spaceLabel: '群组', spacePh: '例如 SaaS Founders', spaceRequired: false, spaceHint: '可不填' },
+  { id: 'discord', name: 'Discord', spaceLabel: '服务器 / 频道', spacePh: '例如 Indie Worldwide / #growth', spaceRequired: true, spaceHint: '填写服务器与频道' },
+  { id: 'other', name: '其他平台', spaceLabel: '内容空间', spacePh: '选填', spaceRequired: false, spaceHint: '按平台习惯填写' },
+];
+
+const LANGUAGES = [
+  { id: 'auto', name: '自动识别原文语言' },
+  { id: 'en', name: '英语' },
+  { id: 'zh-Hans', name: '中文（简体）' },
+  { id: 'zh-Hant', name: '中文（繁体）' },
+  { id: 'ja', name: '日语' },
+  { id: 'ko', name: '韩语' },
+  { id: 'es', name: '西班牙语' },
+  { id: 'fr', name: '法语' },
+  { id: 'de', name: '德语' },
+  { id: 'pt', name: '葡萄牙语' },
+  { id: 'other', name: '其他语言' },
+];
+
+const BRAND_STYLES = [
+  { id: 'default', name: '品牌默认', tags: null, desc: '使用品牌设置中的表达风格与禁忌。' },
+  { id: 'concise', name: '简洁克制', tags: ['简洁', '克制', '只给重点'], desc: '先给结论，只保留必要信息，不寒暄、不铺陈。' },
+  { id: 'friendly', name: '友好亲切', tags: ['友好', '自然', '鼓励'], desc: '先回应用户的处境，再给建议，语气自然、有温度。' },
+  { id: 'expert', name: '专业权威', tags: ['专业', '有据', '笃定'], desc: '用事实和具体经验说话，结构清晰，语气笃定但不强势。' },
+];
+
+const BRAND = {
+  name: 'Acme Writer',
+  website: 'https://acmewriter.com',
+  intro: '帮助专业人士写出更清晰、自然的英文，并解释每次修改的原因。',
+  users: '非英语母语的专业人士、独立营销人员与自由撰稿人',
+  advantages: '修改附带解释，帮助用户长期提升写作能力',
+  voiceTags: ['友好', '专业', '真诚', '克制'],
+  voiceDesc: '专业但不生硬，友好且真诚，注重实际价值，不做夸张宣传。',
+  taboos: ['虚构产品功能', '编造用户评价', '承诺未验证的效果'],
+};
+
+const VOICE_PRESETS = ['友好', '专业', '真诚', '克制', '务实', '轻松', '权威', '鼓励'];
+const TABOO_PRESETS = ['虚构产品功能', '编造用户评价', '承诺未验证的效果', '夸张营销', '贬低竞品'];
+
+const STYLES = [
+  {
+    id: 'p1', platform: 'reddit', space: 'r/Entrepreneur',
+    summary: '直接、口语化，先给结论，很少铺垫，反感空话与推销。',
+    tags: ['简短', '口语化', '先给结论', '反感推销'],
+    formality: '口语化', length: '简短', updatedAt: '2 天前',
+    refs: [
+      "Honestly, I think you're overcomplicating this. Just start small, see what works, and iterate.",
+      "Don't overthink the tech stack. Pick one tool that works and move on to shipping.",
+      "We tried 4 CRMs before settling. The difference was tiny — focus on your actual sales process."
+    ]
+  },
+  {
+    id: 'p2', platform: 'reddit', space: 'r/EnglishLearning',
+    summary: '耐心解释，先给理由再举例，语气友善鼓励。',
+    tags: ['解释充分', '举例说明', '友善鼓励'], formality: '半正式', length: '适中', updatedAt: '3 天前',
+    refs: [
+      "Great question! The reason 'make a decision' sounds weaker is that it hides the verb. Try 'decide'.",
+      "Reading your sentence aloud helps — if you'd never say it, cut it."
+    ]
+  },
+  {
+    id: 'p3', platform: 'quora', space: 'Starting a Business',
+    summary: '结构完整、有逻辑，先结论后展开，偏正式，允许较长篇幅。',
+    tags: ['结构完整', '有逻辑', '偏正式', '篇幅较长'], formality: '正式', length: '详细', updatedAt: '1 天前',
+    refs: [
+      "The short answer is: you probably don't need one yet. Here is the reasoning behind that conclusion.",
+      "There are three things that matter at this stage, and the tool itself is the least important of them."
+    ]
+  }
+];
+
+const TASKS = [
+  {
+    id: 't1', type: 'reply', platform: 'reddit', space: 'r/Entrepreneur', styleId: 'p1',
+    example: true,
+    title: 'How do you find a good CRM for a small startup?',
+    body: "We're a 3-person startup and I'm drowning in spreadsheets. I've looked at HubSpot and a few others but they all feel bloated and expensive. For a tiny team that just needs to track leads and follow-ups, what actually works? Is it worth paying for a CRM at this stage or should we just keep using Google Sheets?",
+    comments: [
+      { author: 'u/founder_101', text: "Honestly, you're overcomplicating this. A simple spreadsheet + calendar reminders beats a bloated CRM at your size." },
+      { author: 'u/saas_ops', text: "We used a lightweight CRM from day one. The real value isn't the tool, it's the habit of logging every follow-up." }
+    ],
+    stage: 'replied', createdAt: '2 小时前', favorite: true,
+    length: '简短', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
+    analysis: {
+      conclusion: '三个人不需要付费 CRM，先把「每条线索都有下一步」跑通。',
+      value: '高',
+      strategy: '先明确同意这个阶段不必上重型工具，给出表格加日历提醒的具体做法，最后补一句什么信号出现时才值得升级。全程不要提自家产品。',
+      need: '轻量、低成本、能真正管住客户跟进的方案',
+      sentiment: '务实，略带困惑',
+      intent: '寻求可执行建议',
+      topic: '小团队 CRM 选型',
+      context: 'r/Entrepreneur 偏好直接、具体的经验，反感铺垫和任何形式的推销。',
+      keyComments: ['有回复认为表格加提醒已经够用', '另一条强调真正有价值的是记录跟进的习惯'],
+      risks: ['该子版块对产品推荐非常敏感，不要提及自家产品']
+    },
+    replies: [
+      { name: '先给结论', angle: '直接回答是否该付费', risk: '该子版块反感推销，不要补充任何产品推荐', content: "At three people, you probably don't need a CRM yet. A shared sheet with a status column plus calendar reminders covers most of it — the habit of logging every follow-up matters more than the tool.\n\nThe signal to upgrade is specific: leads start slipping, or you can't see a deal's status in one place. Until that happens, keep it boring and spend the time on customers." },
+      { name: '先接住困惑', angle: '回应「工具都很臃肿」的感受', risk: '', content: "Totally fair question — these tools feel bloated because they're built for bigger teams. You're not wrong to hesitate.\n\nStart with a sheet and reminders. Upgrade only when something specific breaks: a missed follow-up, or a deal you can't see clearly. Buying a CRM before you have that problem mostly buys you admin work." },
+      { name: '换个角度', angle: '把选型问题还原成流程问题', risk: '', content: "Reframe it: this is a process question, not a tool question. If your follow-up process is unclear, no CRM fixes it. If it's clear, a sheet works fine.\n\nPick the simplest thing you'll actually use daily, and revisit in a quarter. Most small teams don't have a CRM problem, they have a 'nobody owns the follow-up' problem." }
+    ],
+    review: { planIndex: 0, items: [
+      { name: '相关性', status: '通过', reason: '正面回答了是否需要付费 CRM' },
+      { name: '自然度', status: '通过', reason: '口语化，无翻译腔' },
+      { name: '风格匹配', status: '通过', reason: '先给结论，符合该子版块习惯' },
+      { name: '品牌一致性', status: '通过', reason: '符合克制、务实的表达风格' },
+      { name: '事实准确性', status: '通过', reason: '未出现未经支持的产品描述' },
+      { name: '真实性', status: '通过', reason: '未编造个人经历' },
+      { name: '营销风险', status: '需要注意', reason: '未提及产品，但需避免后续追加推销' },
+      { name: '商业透明度', status: '通过', reason: '未涉及品牌身份' },
+      { name: '社区规则', status: '通过', reason: '未发现违规表达' }
+    ] }
+  },
+  {
+    id: 't2', type: 'create', platform: 'quora', space: 'Starting a Business', styleId: 'p3',
+    example: true,
+    title: 'How a three-person team kept its first ten customers close',
+    body: '',
+    comments: [],
+    purpose: '分享经验',
+    keyPoints: ['用一张表记录所有客户跟进', '每周五固定复盘一次', '客户流失前通常有 2 次沉默'],
+    refs: '',
+    stage: 'replied', createdAt: '昨天', favorite: false,
+    length: '详细', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
+    analysis: {
+      conclusion: '用「三个人怎么管十个客户」的具体做法，代替泛泛的创业建议。',
+      value: '中',
+      strategy: '采用「结论、三个做法、一条反例」的结构，控制在 500 词左右。不要写成产品功能说明，也不要放产品链接。',
+      need: '刚起步、没有专职销售的创始人',
+      sentiment: '—',
+      intent: '分享经验',
+      topic: '小团队客户关系维护',
+      context: 'Quora 商业话题下的经验分享，读者偏好结构化、可复用的方法。',
+      keyComments: [],
+      risks: ['Quora 对带链接的自我推广审核较严，正文不要放产品链接']
+    },
+    replies: [
+      { name: '结论先行', angle: '先给可复用的结论', risk: '', content: "The short answer: at ten customers, the system matters far more than the software.\n\nThree things worked for us. First, one shared sheet where every customer has a row and a next step — no exceptions. Second, a 30-minute Friday review where we only look at rows that haven't moved. Third, treating two weeks of silence as a warning sign rather than a neutral state.\n\nThe exception is worth mentioning: we tried a proper CRM at month four and abandoned it. The tool wasn't the problem — we hadn't earned the discipline yet." },
+      { name: '场景开场', angle: '从一次具体的手忙脚乱切入', risk: '', content: "The moment we realised we had a problem wasn't a missed sale — it was not being able to answer \"where is this customer up to?\" without opening three tabs.\n\nSo we built the smallest thing that fixed it: one sheet, one next-step column, one weekly review. Nothing fancy, but it made the state of every relationship visible.\n\nThat's the part I'd repeat: visibility first, tooling later." },
+      { name: '反常识切入', angle: '挑战「客户多才需要系统」的假设', risk: '语气偏个人经验，注意不要把数字写成效果承诺', content: "The part nobody warns you about: with ten customers, the risk isn't losing track of them — it's that you stop noticing when one goes quiet.\n\nWhat helped us was boring. Every customer got a row. Every row got one next step with a date. On Fridays we only looked at the rows that hadn't moved in two weeks.\n\nWe tried a real CRM at month four and dropped it. Not because the tool was bad, but because we hadn't built the habit it was supposed to support. Ten customers don't need a system that scales. They need one that survives a busy week." }
+    ],
+    review: { planIndex: 0, items: [
+      { name: '相关性', status: '通过', reason: '围绕小团队客户管理展开' },
+      { name: '自然度', status: '通过', reason: '表达流畅，无生硬句式' },
+      { name: '风格匹配', status: '通过', reason: '结构完整、偏正式，符合 Quora 风格' },
+      { name: '品牌一致性', status: '通过', reason: '务实、不夸张' },
+      { name: '事实准确性', status: '通过', reason: '未虚构数据与案例' },
+      { name: '真实性', status: '通过', reason: '未编造他人经历' },
+      { name: '营销风险', status: '需要注意', reason: '内容偏经验分享，注意不要引导到产品' },
+      { name: '商业透明度', status: '通过', reason: '当前无需披露' },
+      { name: '社区规则', status: '通过', reason: '未包含外链与推广' }
+    ] }
+  },
+  {
+    id: 't3', type: 'reply', platform: 'x', space: '#buildinpublic', styleId: null,
+    example: true,
+    title: 'Anyone else feel like "launch fast" advice ignores how much cleanup it creates?',
+    body: "Every post says ship fast and iterate. But every fast launch we've done left a trail of half-finished features and confused users. Curious how others balance speed with not creating a mess.",
+    comments: [
+      { author: '@indie_mike', text: "Shipping fast without a cleanup pass is just borrowing time from future you." }
+    ],
+    stage: 'analyzed', createdAt: '3 天前', favorite: false,
+    length: '适中', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
+    analysis: {
+      conclusion: '大家不是反对快，而是缺少「快完之后怎么收尾」的具体做法。',
+      value: '中',
+      strategy: '用一到两句话给出一个具体做法，例如给每次快上线预留固定清理窗口，保持个人化语气，不要展开成方法论长文。',
+      need: '希望得到可操作的取舍方法，而不是又一句口号',
+      sentiment: '略显沮丧，寻求共鸣',
+      intent: '讨论 / 求证',
+      topic: '快速上线与交付质量的取舍',
+      context: 'X 上的 build in public 话题，回复通常短、观点鲜明，不欢迎长文说教。',
+      keyComments: ['有回复指出：没有清理环节的快速上线只是把时间借给未来的自己'],
+      risks: ['X 上长段落阅读率低，超过 3 段容易被跳过']
+    },
+    replies: [],
+    review: null
+  }
+];
+
+/* ==================== 状态 ==================== */
+const state = {
+  view: 'workbench',
+  taskId: 't1',
+  taskType: 'reply',
+  settingsTab: 'brand',
+  api: { checked: false, configured: false, model: null, error: '' },
+  detailOpen: false,
+  sourceOpen: false,
+  commentsOpen: true,
+  analysisOpen: false,
+  reviewOpen: false,
+  historyQuery: '', historyPlatform: 'all', historyStatus: 'all', historyFav: 'all',
+  editingStyleId: null,
+  styleReady: false,
+};
+
+/* ==================== 工具 ==================== */
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const platOf = (id) => PLATFORMS.find((p) => p.id === id) || PLATFORMS[0];
+const pName = (t) => (t.platform === 'other' ? (t.platformName || '其他平台') : platOf(t.platform).name);
+const styleLabel = (s) => (s.platform === 'other' ? (s.platformName || '其他平台') + ' · ' + s.space : platOf(s.platform).name + ' · ' + s.space);
+const taskOf = (id) => TASKS.find((t) => t.id === id);
+const styleOf = (id) => STYLES.find((s) => s.id === id);
+const CN = ['一', '二', '三'];
+const VALUE_NOTE = { '高': '值得优先参与', '中': '可选择性参与', '低': '建议先观望' };
+
+const STATUS = {
+  '通过': { dot: '#35785C', text: 'text-ok' },
+  '需要注意': { dot: '#B4762F', text: 'text-warn' },
+  '存在问题': { dot: '#A45252', text: 'text-bad' },
+};
+
+function langOf(t) {
+  const id = t.language || 'en';
+  if (id === 'other') return { id: 'other', name: (t.languageCustom || '').trim() || '英语' };
+  return LANGUAGES.find((l) => l.id === id) || LANGUAGES[1];
+}
+
+function toast(msg) {
+  const el = $('#toast');
+  el.className = 'fixed bottom-6 right-8 z-[60] fade';
+  el.innerHTML = `<div class="bg-primary text-white text-[12.5px] rounded-md shadow-pop px-4 py-2.5">${esc(msg)}</div>`;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'fixed bottom-6 right-8 z-[60] hidden'; }, 2400);
+}
+
+function dot(status, size = 'w-1.5 h-1.5') {
+  return `<span class="inline-block ${size} rounded-full shrink-0" style="background:${(STATUS[status] || {}).dot || '#9BA5B4'}"></span>`;
+}
+
+function reviewSummary(items) {
+  if (!items || !items.length) return '尚未检查';
+  const pass = items.filter((r) => r.status === '通过').length;
+  const warn = items.filter((r) => r.status === '需要注意').length;
+  const bad = items.filter((r) => r.status === '存在问题').length;
+  return [`${pass} 项通过`, warn ? `${warn} 项需要注意` : '', bad ? `${bad} 项存在问题` : ''].filter(Boolean).join(' · ');
+}
+
+function sizeLabel(text) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  if (/[\u4e00-\u9fa5\u3040-\u30ff\uac00-\ud7af]/.test(t)) return `${t.replace(/\s/g, '').length} 字`;
+  return `${t.split(/\s+/).length} 词`;
+}
+
+function stagePill(t) {
+  const map = {
+    replied: ['已生成', 'text-ok', 'bg-ok-bg'],
+    error: ['失败', 'text-bad', 'bg-bad-bg'],
+  };
+  const item = map[t.stage] || ['待生成', 'text-warn', 'bg-warn-bg'];
+  return `<span class="inline-flex items-center h-[22px] px-2 rounded-full text-[11px] font-medium ${item[1]} ${item[2]}">${item[0]}</span>`;
+}
+
+function stageLabel(t) {
+  if (t.stage === 'analyzing') return '分析中';
+  if (t.stage === 'replied') return '已生成';
+  if (t.stage === 'error') return '分析失败';
+  return '待生成';
+}
+
+/* ==================== API ==================== */
+async function apiFetch(pathname, { method = 'GET', body, timeout = 90000, signal } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  const relay = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', relay, { once: true });
+  }
+  try {
+    const res = await fetch(pathname, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
+    let data = null;
+    try { data = await res.json(); } catch { data = null; }
+    if (!res.ok) {
+      const info = (data && data.error) || {};
+      const err = new Error(info.message || `请求失败（${res.status}）`);
+      err.code = info.code || 'HTTP_' + res.status;
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  } catch (e) {
+    if (e.name === 'AbortError') {
+      const err = new Error('请求超时，请稍后重试');
+      err.code = 'TIMEOUT';
+      throw err;
+    }
+    if (e.code) throw e;
+    const err = new Error('无法连接 AI 服务，请检查服务是否已启动');
+    err.code = 'NETWORK';
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function checkAI() {
+  try {
+    const data = await apiFetch('/api/health', { timeout: 6000 });
+    state.api = { checked: true, configured: !!(data && data.aiConfigured), model: (data && data.model) || null, error: '' };
+  } catch (e) {
+    state.api = { checked: true, configured: false, model: null, error: e.message };
+  }
+  if (state.view === 'task') setView('task');
+  if (state.view === 'settings') setView('settings');
+}
+
+/* ==================== 视图路由 ==================== */
+let firstRenderDone = false;
+function setView(v) {
+  state.view = v;
+  $$('.nav-item').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+  const crumbs = { workbench: '工作台', task: '内容任务', history: '历史记录', settings: '品牌与平台' };
+  const t = taskOf(state.taskId);
+  $('#crumb').innerHTML = v === 'task' && t
+    ? `<span class="text-ink-3">内容任务 /</span> <span class="text-ink-2">${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}</span>`
+    : `<span class="text-ink-3">${crumbs[v] || ''}</span>`;
+
+  const views = { workbench: renderWorkbench, task: renderTask, history: renderHistory, settings: renderSettings };
+  const el = $('#view');
+  el.innerHTML = (views[v] || renderWorkbench)();
+  if (firstRenderDone) { el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
+  firstRenderDone = true;
+  lucide.createIcons();
+  bindView(v);
+}
+
+function refreshTask() {
+  if (state.view === 'task') setView('task');
+}
+
+/* ==================== 工作台 ==================== */
+function renderWorkbench() {
+  const replied = TASKS.filter((t) => t.stage === 'replied').length;
+  const fav = TASKS.filter((t) => t.favorite).length;
+
+  return `
+  <div class="max-w-[1080px]">
+    <div class="flex items-end justify-between mb-8">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#F3EFE7">
+          <i data-lucide="radar" class="w-[18px] h-[18px]" style="color:#8F6F35"></i>
+        </div>
+        <div>
+          <h1 class="text-[24px] font-semibold tracking-tight">工作台</h1>
+          <p class="text-[13px] text-ink-2 mt-1">今天有 1 条内容等待生成回复。</p>
+        </div>
+      </div>
+      <span class="text-[11px] text-ink-3">示例数据</span>
+    </div>
+
+    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-5 mb-9">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="flex-1">
+          <div class="text-[14px] font-medium">新建内容任务</div>
+          <p class="text-[12.5px] text-ink-2 mt-1">回复现有内容，或按主题创作新帖。支持文本粘贴与截图识别。</p>
+        </div>
+        <div class="flex gap-2">
+          <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">回复现有内容</button>
+          <button data-action="new-task" data-type="create" class="h-9 px-4 rounded-md border border-line text-[13px] text-primary hover:bg-hover transition">创作新帖子</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
+      ${[['累计分析', 12, '条', 'bar-chart-3'], ['已生成内容', replied + 10, '条', 'pen-line'], ['已收藏', fav + 5, '条', 'bookmark']].map(([l, v, u, icon]) => `
+        <div class="bg-surface border border-line rounded-xl shadow-card px-5 py-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] text-ink-2">${l}</span>
+            <i data-lucide="${icon}" class="w-4 h-4 text-ink-3"></i>
+          </div>
+          <div class="tnum text-[26px] font-semibold tracking-tight mt-2 text-ink">${v}<span class="text-[12px] font-medium text-ink-3 ml-1">${u}</span></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-10">
+      <div>
+        <div class="flex items-baseline justify-between mb-4">
+          <h2 class="flex items-center gap-2 text-[15px] font-semibold"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近处理</h2>
+          <button data-view="history" class="text-[12px] text-ink-2 hover:text-primary transition">全部记录</button>
+        </div>
+        <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
+          ${TASKS.map((t) => `
+            <button data-action="open-task" data-id="${t.id}" class="w-full text-left px-4 py-3.5 group hover:bg-hover/60 transition">
+              <div class="flex items-start gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[13.5px] text-ink group-hover:text-primary transition truncate">${esc(t.title)}</div>
+                  <div class="flex items-center gap-2 mt-1.5 text-[11.5px] text-ink-3">
+                    <span>${esc(pName(t))}</span>
+                    ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
+                    <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+                    <span>${t.type === 'create' ? '创作' : '回复'}</span>
+                    <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+                    <span>${t.createdAt}</span>
+                  </div>
+                </div>
+                <span class="shrink-0 mt-0.5">${stagePill(t)}</span>
+              </div>
+            </button>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="flex items-center gap-2 text-[15px] font-semibold mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近操作</h2>
+        <div class="space-y-3.5">
+          ${[
+            ['分析了 r/Entrepreneur 的讨论', '2 小时前'],
+            ['为 r/EnglishLearning 生成回复', '昨天'],
+            ['更新平台风格 Quora', '1 天前'],
+            ['收藏了一条讨论', '2 天前'],
+          ].map(([txt, time]) => `
+            <div class="text-[12.5px] leading-snug">
+              <div class="text-ink-2">${txt}</div>
+              <div class="text-[11px] text-ink-3 mt-0.5">${time}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ==================== 内容任务 ==================== */
+function aiNotice() {
+  if (!state.api.checked || state.api.configured) return '';
+  const detail = state.api.error
+    ? `AI 接口当前不可用（${esc(state.api.error)}）。页面中的内容是示例，不会产生新的 AI 结果。`
+    : '页面中的示例内容不会产生新的 AI 结果。';
+  return `
+  <div class="mb-6 px-4 py-3.5 rounded-lg border flex items-start gap-3" style="border-color:#EADFCB;background:#FAF7F0">
+    <i data-lucide="triangle-alert" class="w-4 h-4 mt-0.5 shrink-0" style="color:#B4762F"></i>
+    <div class="min-w-0">
+      <div class="text-[13px] font-medium" style="color:#7A5A22">尚未配置 AI 服务</div>
+      <p class="text-[12.5px] text-ink-2 mt-1 leading-relaxed">${detail} 在服务端设置环境变量 <span class="tnum">AI_API_KEY</span>（可选 <span class="tnum">AI_BASE_URL</span>、<span class="tnum">AI_MODEL</span>）后重启服务即可使用。</p>
+    </div>
+  </div>`;
+}
+
+function renderTask() {
+  const t = taskOf(state.taskId);
+  if (!t) return renderTaskEmpty();
+  if (t.stage === 'analyzing') return renderTaskLoading(t);
+
+  const head = renderTaskHead(t);
+  if (!t.analysis) {
+    return `<div class="max-w-[1120px]">
+      ${head}
+      ${aiNotice()}
+      ${renderAnalysisError(t)}
+      ${renderDiscussion(t)}
+    </div>`;
+  }
+
+  return `<div class="max-w-[1120px]">
+    ${head}
+    ${aiNotice()}
+    ${renderDiscussion(t)}
+    ${renderReplyPanel(t)}
+    ${renderReview(t)}
+    ${renderAnalysis(t)}
+  </div>`;
+}
+
+function renderTaskHead(t) {
+  return `
+  <div class="flex items-start gap-4 mb-6">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 text-[11.5px] text-ink-2 flex-wrap">
+        <span class="font-medium text-primary">${esc(pName(t))}</span>
+        ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span>${esc(t.space)}</span>` : ''}
+        <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+        <span>${t.type === 'create' ? '创作任务' : '回复任务'}</span>
+        ${t.example ? '<span class="ml-1 inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px]" style="color:#8A6E33">示例</span>' : ''}
+      </div>
+      <h1 class="text-[22px] font-semibold tracking-tight leading-snug mt-2 text-primary">${esc(t.title || '未命名内容')}</h1>
+    </div>
+    <div class="flex items-center gap-1 shrink-0">
+      <button data-action="fav" data-id="${t.id}" class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-hover transition ${t.favorite ? 'text-gold' : 'text-ink-3'}">
+        <i data-lucide="star" class="w-4 h-4 ${t.favorite ? 'fill-gold' : ''}"></i>
+      </button>
+      <button data-action="new-task" class="h-8 px-3 rounded-md border border-line text-[12.5px] hover:bg-hover transition flex items-center gap-1.5">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> 新建
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderCore(t) {
+  const a = t.analysis;
+  const value = a.value || '中';
+  return `
+  <section class="rounded-xl border border-line bg-surface px-7 py-6">
+    <div class="flex items-center gap-2">
+      <span class="w-1 h-1 rounded-full bg-gold"></span>
+      <span class="panel-title">AI 核心判断</span>
+      <div class="ml-auto flex items-baseline gap-2">
+        <span class="text-[11.5px] text-ink-2">${t.type === 'create' ? '推荐投入' : '参与价值'}</span>
+        <span class="text-[15px] font-semibold text-primary">${esc(value)}</span>
+        <span class="text-[11.5px] text-ink-2">${VALUE_NOTE[value] || ''}</span>
+      </div>
+    </div>
+    <p class="mt-3 text-[17px] font-semibold leading-[1.65] text-primary max-w-[880px]">${esc(a.conclusion)}</p>
+    <div class="mt-3 flex gap-3">
+      <span class="text-[11.5px] text-ink-2 shrink-0 mt-[2px]">参与策略</span>
+      <p class="text-[13px] leading-[1.75] text-ink max-w-[880px]">${esc(a.strategy || '—')}</p>
+    </div>
+  </section>`;
+}
+
+function renderInsights(t) {
+  const a = t.analysis;
+  const items = [
+    ['核心需求', a.need],
+    ['情绪倾向', a.sentiment],
+    ['讨论意图', a.intent],
+  ];
+  return `
+  <section class="mt-6 pt-5 border-t border-line">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1 h-1 rounded-full bg-gold"></span>
+        <span class="panel-title">关键洞察</span>
+      </div>
+      <button data-action="toggle-detail" class="text-[12px] text-ink-2 hover:text-primary transition flex items-center gap-1">
+        ${state.detailOpen ? '收起详细分析' : '展开详细分析'}
+        <i data-lucide="chevron-${state.detailOpen ? 'up' : 'down'}" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+    <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
+      ${items.map(([label, value]) => `
+        <div>
+          <div class="text-[11.5px] text-ink-2 mb-1">${label}</div>
+          <p class="text-[14px] leading-relaxed text-ink">${esc(value || '—')}</p>
+        </div>`).join('')}
+    </div>
+    ${state.detailOpen ? `
+      <div class="mt-6 pt-5 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10 fade">
+        <div>
+          <div class="text-[11.5px] text-ink-2 mb-1">讨论语境</div>
+          <p class="text-[13px] text-ink leading-relaxed">${esc(a.context || '—')}</p>
+        </div>
+        <div>
+          <div class="text-[11.5px] text-ink-2 mb-1">关键评论</div>
+          ${a.keyComments && a.keyComments.length
+            ? `<ul class="space-y-1">${a.keyComments.map((c) => `<li class="text-[13px] text-ink leading-relaxed flex gap-2"><span class="text-ink-3">·</span>${esc(c)}</li>`).join('')}</ul>`
+            : '<p class="text-[13px] text-ink-2">无</p>'}
+        </div>
+        <div>
+          <div class="text-[11.5px] text-ink-2 mb-1">风险提醒</div>
+          ${a.risks && a.risks.length
+            ? `<ul class="space-y-1">${a.risks.map((c) => `<li class="text-[13px] leading-relaxed flex gap-2" style="color:#8E5A2B"><span>·</span>${esc(c)}</li>`).join('')}</ul>`
+            : '<p class="text-[13px] text-ink-2">暂无明显风险</p>'}
+        </div>
+      </div>` : ''}
+  </section>`;
+}
+
+function renderDiscussion(t) {
+  const comments = t.comments || [];
+  const open = state.commentsOpen;
+  const trans = t.showTranslated && t.trans ? t.trans : null;
+  const meta = `${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}`;
+  const actionLabel = t.transLoading ? '翻译中…' : t.showTranslated ? '查看原文' : t.transError ? '重试翻译' : '翻译';
+  const transBtn = t.type === 'reply' ? `
+    <button data-action="translate-discussion" ${t.transLoading ? 'disabled' : ''}
+      class="h-7 px-3 rounded-full border border-line bg-surface text-[11.5px] text-ink-2 hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1.5 ${t.transLoading ? 'opacity-60 cursor-wait' : ''}">
+      <i data-lucide="languages" class="w-3.5 h-3.5"></i>${actionLabel}
+    </button>` : '';
+  return `
+  <section class="mt-5">
+    <div class="flex items-center gap-2 mb-2.5">
+      <h2 class="panel-title">${t.type === 'create' ? '创作信息' : '原始讨论'}</h2>
+      <div class="ml-auto flex items-center gap-2 min-w-0">
+        ${trans ? `<span class="shrink-0 text-[10.5px] px-1.5 py-0.5 rounded border border-line bg-white text-ink-2">原文 ${esc(trans.language)}</span>` : ''}
+        <span class="text-[11.5px] text-ink-3 truncate">${meta}</span>
+        ${transBtn}
+      </div>
+    </div>
+    ${t.transError ? `<div class="mb-2 flex items-center gap-2 text-[11.5px] text-bad">翻译失败：${esc(t.transError)}<button data-action="translate-discussion" class="underline underline-offset-2">重试</button></div>` : ''}
+    <div class="rounded-xl border border-line bg-surface shadow-card px-6 py-5">
+      ${t.type === 'reply' ? `
+        ${t.transLoading ? `<div class="mb-3 text-[11.5px] text-ink-2">正在翻译正文与 ${comments.length} 条评论…</div>` : ''}
+        <p class="text-[14px] leading-[1.8] text-ink whitespace-pre-line">${esc((trans ? trans.body : t.body) || '—')}</p>
+        ${comments.length ? `
+          <div class="mt-4 rounded-lg px-4 py-3.5" style="background:#F6F8FC">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="text-[11.5px] text-ink-2">相关评论 ${comments.length} 条</span>
+              <button data-action="toggle-comments" class="ml-auto text-[11.5px] text-ink-2 hover:text-primary transition">${open ? '收起' : '展开全部'}</button>
+            </div>
+            ${open ? `<div class="space-y-2">${comments.map((c, i) => `<div class="flex gap-2 text-[13px] leading-relaxed"><span class="shrink-0 text-[11px] text-ink-3 mt-[3px] w-[86px] truncate">${esc(c.author)}</span><span class="text-ink">${esc(trans && trans.comments[i] ? trans.comments[i].text : c.text)}</span></div>`).join('')}</div>` : ''}
+          </div>` : ''}` : `
+      <dl class="space-y-3">
+        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">主题</dt><dd class="text-[14px] text-ink">${esc(t.title || '—')}</dd></div>
+        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">创作目的</dt><dd class="text-[14px] text-ink">${esc(t.purpose || '—')}</dd></div>
+        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">关键信息</dt><dd class="min-w-0">${(t.keyPoints || []).length ? `<ul class="space-y-1">${t.keyPoints.map((p) => `<li class="text-[14px] text-ink flex gap-2"><span class="text-ink-3">·</span>${esc(p)}</li>`).join('')}</ul>` : '<span class="text-[14px] text-ink-2">未填写</span>'}</dd></div>
+        ${t.refs ? `<div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">参考内容</dt><dd class="text-[13.5px] text-ink-2 whitespace-pre-line leading-relaxed">${esc(t.refs)}</dd></div>` : ''}
+      </dl>`}
+    </div>
+  </section>`;
+}
+
+async function toggleTranslation(t) {
+  if (!t || t.type !== 'reply') return;
+  if (t.showTranslated) {
+    t.showTranslated = false;
+    refreshTask();
+    return;
+  }
+  if (t.trans) {
+    t.showTranslated = true;
+    refreshTask();
+    console.info('[perf] translate cache=frontend');
+    return;
+  }
+  if (t.transLoading) return;
+  t.transLoading = true;
+  t.transError = '';
+  refreshTask();
+  const started = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  try {
+    const data = await apiFetch('/api/translate', {
+      method: 'POST',
+      timeout: 150000,
+      body: {
+        platform: { id: t.platform, name: pName(t) },
+        space: t.space || '',
+        content: {
+          title: t.title || '',
+          body: t.body || '',
+          comments: (t.comments || []).map((c) => ({ author: c.author, text: c.text })),
+        },
+      },
+    });
+    t.trans = data.translation;
+    t.showTranslated = true;
+    console.info('[perf] translate', { total_ms: Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - started) });
+  } catch (e) {
+    t.transError = e.message;
+  } finally {
+    t.transLoading = false;
+    refreshTask();
+  }
+}
+
+/* ==================== 回复生成 ==================== */
+function renderParams(t) {
+  const busy = !!t.generating;
+  const lang = t.language || 'en';
+  const bs = t.brandStyle || 'default';
+  const dis = busy ? 'disabled' : '';
+  return `
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-2.5 mt-4">
+    <div>
+      <label class="block text-[11px] text-ink-2 mb-1">平台风格</label>
+      <select id="pStyle" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+        <option value="">不使用风格档案</option>
+        ${STYLES.map((s) => `<option value="${s.id}" ${t.styleId === s.id ? 'selected' : ''}>${esc(styleLabel(s))}</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <label class="block text-[11px] text-ink-2 mb-1">品牌表达风格</label>
+      <select id="pBrandStyle" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+        ${BRAND_STYLES.map((b) => `<option value="${b.id}" ${bs === b.id ? 'selected' : ''}>${b.name}</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <label class="block text-[11px] text-ink-2 mb-1">回复长度</label>
+      <div class="inline-flex w-full bg-hover rounded-md p-0.5 ${busy ? 'opacity-60' : ''}">
+        ${['简短', '适中', '详细'].map((s) => `<button data-len="${s}" ${busy ? 'disabled' : ''} class="seg flex-1 py-1 rounded-sm text-[11.5px] transition ${(t.length || '适中') === s ? 'on font-medium' : 'text-ink-2'}">${s}</button>`).join('')}
+      </div>
+    </div>
+    <div>
+      <label class="block text-[11px] text-ink-2 mb-1">回复语言</label>
+      <select id="pLang" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+        ${LANGUAGES.map((l) => `<option value="${l.id}" ${lang === l.id ? 'selected' : ''}>${l.name}</option>`).join('')}
+      </select>
+      ${lang === 'other' ? `
+        <input id="pLangCustom" value="${esc(t.languageCustom || '')}" placeholder="输入语言名称，回车生成" class="mt-2 w-full h-8 px-2.5 rounded-md border border-line text-[12px] placeholder:text-ink-3 focus:border-primary transition" />` : ''}
+    </div>
+  </div>
+  <input id="pExtra" value="${esc(t.extra || '')}" placeholder="补充要求（选填），例如：不要提及价格；加入一个具体例子" class="mt-2 w-full h-8 px-2.5 rounded-md border border-line bg-white text-[12px] placeholder:text-ink-3 focus:border-primary transition" />`;
+}
+
+function renderReplyPanel(t) {
+  const busy = !!t.generating;
+  const plans = t.replies || [];
+  const noun = t.type === 'create' ? '帖子' : '回复';
+  const active = Math.min(Math.max(t.activePlan || 0, 0), Math.max(plans.length - 1, 0));
+  const p = plans[active] || null;
+  const value = t.analysis && t.analysis.value ? t.analysis.value : '';
+
+  const tabs = plans.length ? `
+    <div class="mt-3 inline-flex flex-wrap gap-1 p-1 rounded-full" style="background:#E9EEF6">
+      ${plans.map((pl, i) => `<button data-plan-tab="${i}" class="h-7 px-3.5 rounded-full text-[12px] transition ${i === active ? 'bg-primary text-white font-medium shadow-card' : 'text-ink-2 hover:text-primary'}">${esc(pl.name)}</button>`).join('')}
+    </div>` : '';
+
+  const card = p ? `
+    <div class="mt-3 rounded-xl border border-line bg-surface shadow-card">
+      <div class="flex items-center gap-3 px-4 py-2.5 border-b border-line">
+        ${p.angle ? `<span class="text-[11.5px] text-ink-2 truncate">切入角度：${esc(p.angle)}</span>` : '<span class="text-[11.5px] text-ink-3">完整回复</span>'}
+        <div class="ml-auto flex items-center gap-0.5 shrink-0">
+          <button data-action="copy-plan" data-plan="${active}" class="h-7 px-2 rounded-md text-[11.5px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> 复制</button>
+          <button data-action="check-plan" data-plan="${active}" class="h-7 px-2 rounded-md text-[11.5px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 质检</button>
+          <span data-size="${active}" class="ml-1 text-[11px] text-ink-3 tnum">${sizeLabel(p.content)}</span>
+        </div>
+      </div>
+      <textarea id="plan-active" data-plan-editor="${active}" rows="9" spellcheck="false" class="w-full px-4 py-3.5 text-[14.5px] leading-[1.8] text-ink bg-white border-0 rounded-b-xl resize-y focus:outline-none">${esc(p.content)}</textarea>
+      ${p.risk ? `<div class="px-4 pb-3 text-[11.5px] leading-snug" style="color:#965A1C">注意：${esc(p.risk)}</div>` : ''}
+    </div>` : '';
+
+  const skeleton = `
+    <div class="mt-4 rounded-lg border border-line bg-white p-5">
+      <div id="genStatus" class="text-[11.5px] text-ink-2 mb-3">${esc(t.genStatus || '正在连接模型…')}</div>
+      <div class="space-y-2.5">
+        <div class="skeleton h-2.5 rounded w-[92%]"></div>
+        <div class="skeleton h-2.5 rounded w-[86%]"></div>
+        <div class="skeleton h-2.5 rounded w-[90%]"></div>
+        <div class="skeleton h-2.5 rounded w-[64%]"></div>
+      </div>
+    </div>`;
+
+  const empty = `
+    <div class="mt-4 rounded-lg border border-line bg-white px-5 py-6 text-center">
+      <p class="text-[12.5px] text-ink-2">按当前参数生成三个不同思路的${noun}，可分别编辑与复制。</p>
+      <button data-action="generate" class="mt-3 h-8 px-4 rounded-md bg-primary text-white text-[12.5px] font-medium hover:bg-primary-soft transition inline-flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 生成${noun}
+      </button>
+    </div>`;
+
+  return `
+  <section class="mt-7">
+    <div class="flex items-center gap-3">
+      <h2 class="flex items-center gap-2 text-[15px] font-semibold text-primary"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>AI 回复建议</h2>
+      ${value ? `<span class="text-[11.5px] text-ink-2">参与价值 ${esc(value)}</span>` : ''}
+      ${plans.length && !busy ? `<span class="inline-flex items-center h-[22px] px-2 rounded-full text-[11px] font-medium text-ok bg-ok-bg">已生成</span><span class="text-[11.5px] text-ink-3">${plans.length} 个方案</span>` : ''}
+      ${plans.length ? `
+      <button data-action="regen" ${busy ? 'disabled' : ''} class="ml-auto h-8 px-3 rounded-md border border-line text-[12px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 ${busy ? 'spin' : ''}"></i> ${busy ? '生成中' : '重新生成'}
+      </button>` : ''}
+    </div>
+    ${renderParams(t)}
+    ${t.genError ? `
+    <div class="mt-3 flex items-start gap-2.5 rounded-md px-3.5 py-2.5" style="background:#F7ECEC;border:1px solid #EBD7D7">
+      <i data-lucide="circle-alert" class="w-3.5 h-3.5 mt-0.5 shrink-0" style="color:#9C3D3D"></i>
+      <div class="text-[12px] leading-relaxed" style="color:#8A3A3A">${esc(t.genError)}</div>
+    </div>` : ''}
+    ${busy ? skeleton : plans.length ? `${tabs}${card}` : empty}
+  </section>`;
+}
+
+function renderAnalysis(t) {
+  if (!t.analysis) return '';
+  const a = t.analysis;
+  return `
+  <section class="mt-7 pt-5 border-t border-line">
+    <button data-action="toggle-analysis" class="flex items-center gap-2 text-[12px] text-ink-2 hover:text-primary transition">
+      <span class="font-medium">AI 分析与参与建议</span>
+      <span class="text-[11.5px] text-ink-3">参与价值 ${esc(a.value || '中')}</span>
+      <i data-lucide="chevron-${state.analysisOpen ? 'up' : 'down'}" class="w-3.5 h-3.5"></i>
+    </button>
+    ${state.analysisOpen ? `<div class="mt-4">${renderCore(t)}${renderInsights(t)}</div>` : ''}
+  </section>`;
+}
+
+/* ==================== 质量检查 ==================== */
+function renderReview(t) {
+  const items = t.review && Array.isArray(t.review.items) ? t.review.items : [];
+  const planIndex = t.review && typeof t.review.planIndex === 'number' ? t.review.planIndex : 0;
+  const hasPlans = (t.replies || []).length > 0;
+  const scope = items.length && hasPlans ? `方案${CN[planIndex] || planIndex + 1} · ` : '';
+  return `
+  <section id="reviewSection" class="mt-6 pt-4 border-t border-line">
+    <div class="flex items-center gap-3">
+      <h2 class="text-[13.5px] font-semibold">质量检查</h2>
+      <span class="text-[12px] text-ink-2">${t.reviewBusy ? '检查中…' : items.length ? scope + reviewSummary(items) : '尚未检查'}</span>
+      <div class="ml-auto flex items-center gap-1">
+        ${hasPlans ? `<button data-action="recheck" ${t.reviewBusy ? 'disabled' : ''} class="h-7 px-2.5 rounded-md text-[12px] text-ink-2 hover:text-primary hover:bg-hover transition disabled:opacity-50">${items.length ? '重新检查' : '检查方案' + (CN[t.activePlan || 0] || '一')}</button>` : ''}
+        ${items.length ? `<button data-action="toggle-review" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover transition"><i data-lucide="chevron-${state.reviewOpen ? 'up' : 'down'}" class="w-4 h-4"></i></button>` : ''}
+      </div>
+    </div>
+    ${state.reviewOpen && items.length ? `
+      <div class="mt-4 rounded-lg border border-line bg-surface overflow-hidden fade">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line">
+          ${items.map((r) => `
+            <div class="bg-surface px-4 py-3">
+              <div class="flex items-center gap-2">
+                ${dot(r.status)}
+                <span class="text-[12.5px] font-medium">${esc(r.name)}</span>
+                <span class="text-[11.5px] ml-auto ${(STATUS[r.status] || {}).text || 'text-ink-3'}">${esc(r.status)}</span>
+              </div>
+              <div class="text-[11.5px] text-ink-2 mt-1 leading-snug">${esc(r.reason)}</div>
+              ${r.suggestion ? `<div class="text-[11.5px] mt-1 leading-snug" style="color:#8E5A2B">建议：${esc(r.suggestion)}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>` : ''}
+  </section>`;
+}
+
+/* ==================== 加载 / 失败 / 空 ==================== */
+function renderTaskLoading(t) {
+  const steps = ['已读取原始内容与平台信息', '正在生成核心判断与参与策略', '正在整理关键洞察'];
+  return `
+  <div class="max-w-[1120px]">
+    ${renderTaskHead(t)}
+    ${aiNotice()}
+    <div class="rounded-xl border border-line bg-surface px-8 py-8">
+      <div class="flex items-center gap-2 text-[13.5px] font-medium mb-1">
+        <i data-lucide="loader-2" class="w-3.5 h-3.5 spin text-ink-2"></i>
+        正在分析内容
+      </div>
+      <p class="text-[12px] text-ink-3 mb-5">通常需要几秒钟，请稍候。</p>
+      <div class="space-y-2.5 mb-7">
+        ${steps.map((s, i) => `
+          <div class="flex items-center gap-2.5 text-[12.5px]">
+            ${i < steps.length - 1
+              ? '<i data-lucide="check" class="w-3.5 h-3.5 text-ok"></i><span class="text-ink-2">' + s + '</span>'
+              : '<i data-lucide="loader-2" class="w-3.5 h-3.5 spin text-ink-3"></i><span class="text-ink-3">' + s + '</span>'}
+          </div>`).join('')}
+      </div>
+      <div class="space-y-3">
+        <div class="skeleton h-5 rounded w-[72%]"></div>
+        <div class="skeleton h-5 rounded w-[46%]"></div>
+        <div class="skeleton h-3 rounded w-[86%] mt-6"></div>
+        <div class="skeleton h-3 rounded w-[64%]"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAnalysisError(t) {
+  return `
+  <section class="rounded-xl border border-line bg-surface px-8 py-8">
+    <div class="flex items-start gap-3">
+      <i data-lucide="circle-alert" class="w-4 h-4 mt-0.5 shrink-0" style="color:#9C3D3D"></i>
+      <div class="min-w-0">
+        <div class="text-[14px] font-medium">分析未完成</div>
+        <p class="text-[12.5px] text-ink-2 mt-1.5 leading-relaxed">${esc(t.error || 'AI 服务未返回结果。')}</p>
+        <div class="flex items-center gap-2 mt-4">
+          <button data-action="retry-analysis" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">重新分析</button>
+          <button data-action="edit-task" class="h-9 px-4 rounded-md border border-line text-[13px] text-ink-2 hover:bg-hover transition">检查内容</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderTaskEmpty() {
+  return `
+  <div class="max-w-[1120px]">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h1 class="text-[24px] font-semibold tracking-tight">内容任务</h1>
+        <p class="text-[13px] text-ink-2 mt-1.5">还没有任务。新建一个，从一条内容开始。</p>
+      </div>
+    </div>
+    <div class="rounded-xl border border-dashed border-line bg-surface py-20 text-center">
+      <div class="text-[14px] font-medium">还没有内容任务</div>
+      <p class="text-[12.5px] text-ink-2 mt-1.5">粘贴需要回复的内容，或按主题创作新帖。</p>
+      <div class="flex items-center justify-center gap-2 mt-5">
+        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">回复现有内容</button>
+        <button data-action="new-task" data-type="create" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">创作新帖子</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ==================== 历史记录 ==================== */
+function renderHistory() {
+  const list = TASKS.filter((t) => {
+    const q = state.historyQuery.trim().toLowerCase();
+    return (!q || (t.title || '').toLowerCase().includes(q) || (t.space || '').toLowerCase().includes(q))
+      && (state.historyPlatform === 'all' || t.platform === state.historyPlatform)
+      && (state.historyStatus === 'all' || (state.historyStatus === 'done' ? t.stage === 'replied' : t.stage !== 'replied'))
+      && (state.historyFav === 'all' || (state.historyFav === 'yes' ? t.favorite : !t.favorite));
+  });
+
+  return `
+  <div class="max-w-[1080px]">
+    <div class="flex items-end justify-between mb-7">
+      <div>
+        <h1 class="text-[24px] font-semibold tracking-tight">历史记录</h1>
+        <p class="text-[13px] text-ink-2 mt-1.5">共 ${TASKS.length} 条任务记录。</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 mb-5">
+      <div class="relative">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-ink-3 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+        <input id="hq" type="text" value="${esc(state.historyQuery)}" placeholder="搜索标题或内容空间" class="w-[220px] h-9 pl-8 pr-3 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+      </div>
+      <select id="hp" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+        <option value="all">全部平台</option>
+        ${PLATFORMS.map((p) => `<option value="${p.id}" ${state.historyPlatform === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
+      </select>
+      <select id="hs" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+        <option value="all">全部状态</option>
+        <option value="done" ${state.historyStatus === 'done' ? 'selected' : ''}>已生成内容</option>
+        <option value="todo" ${state.historyStatus === 'todo' ? 'selected' : ''}>待生成</option>
+      </select>
+      <select id="hf" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+        <option value="all">收藏：全部</option>
+        <option value="yes" ${state.historyFav === 'yes' ? 'selected' : ''}>已收藏</option>
+        <option value="no" ${state.historyFav === 'no' ? 'selected' : ''}>未收藏</option>
+      </select>
+    </div>
+
+    ${list.length ? `
+    <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
+      ${list.map((t) => `
+        <div class="flex items-center gap-4 px-4 py-3.5 group hover:bg-hover/60 transition">
+          <button data-action="open-task" data-id="${t.id}" class="min-w-0 flex-1 text-left">
+            <div class="text-[13.5px] truncate group-hover:text-primary transition">${esc(t.title)}</div>
+            <div class="flex items-center gap-2 mt-1 text-[11.5px] text-ink-3">
+              <span>${esc(pName(t))}</span>
+              ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
+              <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+              <span>${t.type === 'create' ? '创作' : '回复'}</span>
+              <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+              <span>${t.createdAt}</span>
+            </div>
+          </button>
+          <span class="shrink-0">${stagePill(t)}</span>
+          <button data-action="fav" data-id="${t.id}" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-hover transition ${t.favorite ? 'text-gold' : 'text-ink-3'}">
+            <i data-lucide="star" class="w-3.5 h-3.5 ${t.favorite ? 'fill-gold' : ''}"></i>
+          </button>
+          <button data-action="del" data-id="${t.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:text-bad hover:bg-bad-bg transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>`).join('')}
+    </div>` : `
+    <div class="py-20 text-center">
+      <p class="text-[13px] text-ink-2">没有匹配的记录</p>
+      <p class="text-[12px] text-ink-3 mt-1">调整搜索或筛选条件试试。</p>
+    </div>`}
+  </div>`;
+}
+
+/* ==================== 品牌与平台设置 ==================== */
+function renderSettings() {
+  const ai = state.api.configured
+    ? `<span class="inline-flex items-center gap-2 text-[12px] text-ok"><span class="w-1.5 h-1.5 rounded-full" style="background:#35785C"></span>AI 服务已连接${state.api.model ? ' · ' + esc(state.api.model) : ''}</span>`
+    : `<span class="inline-flex items-center gap-2 text-[12px] text-warn"><span class="w-1.5 h-1.5 rounded-full" style="background:#B4762F"></span>AI 服务未配置</span>`;
+
+  return `
+  <div class="max-w-[860px]">
+    <div class="mb-7">
+      <h1 class="text-[24px] font-semibold tracking-tight">品牌与平台</h1>
+      <div class="flex items-center gap-4 mt-2.5">
+        <p class="text-[13px] text-ink-2">两个独立维度，生成内容时共同生效。</p>
+        ${ai}
+      </div>
+    </div>
+
+    <div class="flex gap-6 border-b border-line mb-7">
+      <button data-tab="brand" class="pb-2.5 text-[13px] transition relative ${state.settingsTab === 'brand' ? 'text-primary font-medium' : 'text-ink-2 hover:text-ink'}">
+        品牌设置
+        ${state.settingsTab === 'brand' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] bg-primary"></span>' : ''}
+      </button>
+      <button data-tab="style" class="pb-2.5 text-[13px] transition relative ${state.settingsTab === 'style' ? 'text-primary font-medium' : 'text-ink-2 hover:text-ink'}">
+        平台风格
+        ${state.settingsTab === 'style' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] bg-primary"></span>' : ''}
+      </button>
+    </div>
+
+    ${state.settingsTab === 'brand' ? renderBrand() : renderStyles()}
+  </div>`;
+}
+
+function renderBrand() {
+  return `
+  <div class="space-y-4">
+    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
+      <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink mb-4"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>基础资料</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">品牌名称</label>
+          <input id="bName" value="${esc(BRAND.name)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">官网</label>
+          <input id="bSite" value="${esc(BRAND.website)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[12px] text-ink-2 mb-1.5">产品介绍</label>
+          <textarea id="bIntro" rows="2" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none">${esc(BRAND.intro)}</textarea>
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">目标用户</label>
+          <input id="bUsers" value="${esc(BRAND.users)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ink-2 mb-1.5">核心优势</label>
+          <input id="bAdv" value="${esc(BRAND.advantages)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>品牌表达风格</h2>
+        <span class="text-[11.5px] text-ink-3">生成时与平台风格共同生效</span>
+      </div>
+      <div id="voiceTags" class="flex flex-wrap gap-1.5 mb-3"></div>
+      <div class="flex items-center gap-2 mb-4">
+        <input id="voiceInput" type="text" placeholder="添加自定义标签，回车确认" class="w-[240px] h-8 px-2.5 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+      </div>
+      <label class="block text-[12px] text-ink-2 mb-1.5">风格描述</label>
+      <textarea id="bVoice" rows="2" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none">${esc(BRAND.voiceDesc)}</textarea>
+    </section>
+
+    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>表达禁忌</h2>
+        <span class="text-[11.5px] text-ink-3">生成内容时不会出现这些表达</span>
+      </div>
+      <div id="tabooTags" class="flex flex-wrap gap-1.5 mb-3"></div>
+      <input id="tabooInput" type="text" placeholder="添加自定义禁忌，回车确认" class="w-[240px] h-8 px-2.5 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+    </section>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <button data-action="reset-brand" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
+      <button data-action="save-brand" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">保存</button>
+    </div>
+  </div>`;
+}
+
+function renderStyles() {
+  return `
+  <div class="space-y-6">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-[12.5px] text-ink-2">每个平台风格绑定具体的社区或内容空间。例如 Reddit 偏简短口语，Quora 偏完整有逻辑。</p>
+      <button data-action="new-style" class="h-9 px-3.5 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition shrink-0">新建平台风格</button>
+    </div>
+
+    ${STYLES.length ? `
+    <div class="border-t border-line">
+      ${STYLES.map((s) => `
+        <div class="py-4 border-b border-line group">
+          <div class="flex items-start gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11.5px] text-ink-3">${esc(s.platform === 'other' ? (s.platformName || '其他平台') : platOf(s.platform).name)}</span>
+                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+                <span class="text-[13.5px] font-medium">${esc(s.space)}</span>
+                <span class="text-[11px] text-ink-3">· ${s.refs.length} 条参考 · ${s.updatedAt}</span>
+              </div>
+              <p class="text-[12.5px] text-ink-2 mt-1.5 leading-relaxed">${esc(s.summary)}</p>
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                ${s.tags.map((tag) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(tag)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition">
+              <button data-action="edit-style" data-id="${s.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover hover:text-primary"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button data-action="del-style" data-id="${s.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-bad-bg hover:text-bad"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>` : `
+    <div class="rounded-xl border border-dashed border-line py-14 text-center">
+      <p class="text-[13px] text-ink-2">还没有平台风格</p>
+      <p class="text-[12px] text-ink-3 mt-1">粘贴几条参考回复，让 AI 提炼表达特点。</p>
+      <button data-action="new-style" class="mt-4 h-9 px-4 rounded-md bg-primary text-white text-[13px] hover:bg-primary-soft transition">新建平台风格</button>
+    </div>`}
+  </div>`;
+}
+
+/* ==================== 视图绑定 ==================== */
+function bindView(v) {
+  if (v === 'task') {
+    const t = taskOf(state.taskId);
+    if (!t) return;
+
+    $$('[data-len]').forEach((b) => b.addEventListener('click', () => {
+      if (t.generating || (t.length || '适中') === b.dataset.len) return;
+      t.length = b.dataset.len;
+      scheduleGenerate(t);
+    }));
+
+    $('#pStyle')?.addEventListener('change', (e) => {
+      if (t.generating) return;
+      t.styleId = e.target.value || null;
+      scheduleGenerate(t);
+    });
+
+    $('#pBrandStyle')?.addEventListener('change', (e) => {
+      if (t.generating) return;
+      t.brandStyle = e.target.value;
+      scheduleGenerate(t);
+    });
+
+    $('#pLang')?.addEventListener('change', (e) => {
+      if (t.generating) return;
+      t.language = e.target.value;
+      if (t.language === 'other') {
+        setView('task');
+        $('#pLangCustom')?.focus();
+        return;
+      }
+      scheduleGenerate(t);
+    });
+
+    $('#pLangCustom')?.addEventListener('input', (e) => { t.languageCustom = e.target.value; });
+    $('#pLangCustom')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.value.trim()) { e.preventDefault(); generateFor(t); }
+    });
+    $('#pExtra')?.addEventListener('input', (e) => { t.extra = e.target.value; });
+
+  }
+
+  if (v === 'history') {
+    $('#hq')?.addEventListener('input', (e) => { state.historyQuery = e.target.value; setView('history'); $('#hq').focus(); $('#hq').setSelectionRange(999, 999); });
+    $('#hp')?.addEventListener('change', (e) => { state.historyPlatform = e.target.value; setView('history'); });
+    $('#hs')?.addEventListener('change', (e) => { state.historyStatus = e.target.value; setView('history'); });
+    $('#hf')?.addEventListener('change', (e) => { state.historyFav = e.target.value; setView('history'); });
+  }
+
+  if (v === 'settings' && state.settingsTab === 'brand') {
+    renderVoiceTags();
+    renderTabooTags();
+    $('#voiceInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const val = e.target.value.trim();
+        if (!BRAND.voiceTags.includes(val)) BRAND.voiceTags.push(val);
+        e.target.value = '';
+        renderVoiceTags();
+      }
+    });
+    $('#tabooInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const val = e.target.value.trim();
+        if (!BRAND.taboos.includes(val)) BRAND.taboos.push(val);
+        e.target.value = '';
+        renderTabooTags();
+      }
+    });
+  }
+}
+
+function renderVoiceTags() {
+  const el = $('#voiceTags');
+  if (!el) return;
+  el.innerHTML = VOICE_PRESETS.map((p) => {
+    const on = BRAND.voiceTags.includes(p);
+    return `<button data-voice="${esc(p)}" class="chip h-7 px-2.5 rounded-md border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
+  }).join('') + BRAND.voiceTags.filter((t) => !VOICE_PRESETS.includes(t)).map((t) => `
+    <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md border border-primary bg-primary text-white text-[12px]">
+      ${esc(t)}
+      <button data-delvoice="${esc(t)}" class="w-4 h-4 rounded-sm hover:bg-white/20 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button>
+    </span>`).join('');
+  lucide.createIcons();
+}
+
+function renderTabooTags() {
+  const el = $('#tabooTags');
+  if (!el) return;
+  el.innerHTML = TABOO_PRESETS.map((p) => {
+    const on = BRAND.taboos.includes(p);
+    return `<button data-taboo="${esc(p)}" class="chip h-7 px-2.5 rounded-md border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
+  }).join('') + BRAND.taboos.filter((t) => !TABOO_PRESETS.includes(t)).map((t) => `
+    <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md border border-primary bg-primary text-white text-[12px]">
+      ${esc(t)}
+      <button data-deltaboo="${esc(t)}" class="w-4 h-4 rounded-sm hover:bg-white/20 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button>
+    </span>`).join('');
+  lucide.createIcons();
+}
+
+/* ==================== 全局点击 ==================== */
+document.addEventListener('click', (e) => {
+  const chipVoice = e.target.closest('[data-voice]');
+  if (chipVoice) {
+    const v = chipVoice.dataset.voice;
+    const i = BRAND.voiceTags.indexOf(v);
+    if (i >= 0) BRAND.voiceTags.splice(i, 1); else BRAND.voiceTags.push(v);
+    renderVoiceTags();
+    return;
+  }
+  const delVoice = e.target.closest('[data-delvoice]');
+  if (delVoice) {
+    BRAND.voiceTags = BRAND.voiceTags.filter((t) => t !== delVoice.dataset.delvoice);
+    renderVoiceTags();
+    return;
+  }
+  const chipTaboo = e.target.closest('[data-taboo]');
+  if (chipTaboo) {
+    const v = chipTaboo.dataset.taboo;
+    const i = BRAND.taboos.indexOf(v);
+    if (i >= 0) BRAND.taboos.splice(i, 1); else BRAND.taboos.push(v);
+    renderTabooTags();
+    return;
+  }
+  const delTaboo = e.target.closest('[data-deltaboo]');
+  if (delTaboo) {
+    BRAND.taboos = BRAND.taboos.filter((t) => t !== delTaboo.dataset.deltaboo);
+    renderTabooTags();
+    return;
+  }
+
+  const planTab = e.target.closest('[data-plan-tab]');
+  if (planTab) {
+    const t = taskOf(state.taskId);
+    if (t) { t.activePlan = +planTab.dataset.planTab; setView('task'); }
+    return;
+  }
+
+  const el = e.target.closest('[data-action],[data-view],[data-tab],[data-task-type],[data-type]');
+  if (!el) return;
+
+  if (el.dataset.view && !el.dataset.action) { setView(el.dataset.view); return; }
+  if (el.dataset.tab) {
+    state.settingsTab = el.dataset.tab;
+    setView('settings');
+    return;
+  }
+  if (el.dataset.taskType) { state.taskType = el.dataset.taskType; syncTypeUI(); return; }
+
+  const act = el.dataset.action;
+  if (act === 'new-task') { openTaskModal(el.dataset.type || 'reply'); return; }
+  if (act === 'close-task') { closeTaskModal(); return; }
+  if (act === 'submit-task') { submitTask(); return; }
+  if (act === 'open-task') {
+    state.taskId = el.dataset.id;
+    state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false;
+    state.commentsOpen = true; state.analysisOpen = false;
+    setView('task');
+    return;
+  }
+  if (act === 'fav') {
+    const t = taskOf(el.dataset.id);
+    if (t) { t.favorite = !t.favorite; toast(t.favorite ? '已收藏' : '已取消收藏'); setView(state.view); }
+    return;
+  }
+  if (act === 'del') {
+    const i = TASKS.findIndex((t) => t.id === el.dataset.id);
+    if (i >= 0) {
+      TASKS.splice(i, 1);
+      if (state.taskId === el.dataset.id) state.taskId = TASKS[0] ? TASKS[0].id : null;
+      toast('已删除'); setView(state.view);
+    }
+    return;
+  }
+  if (act === 'toggle-detail') { state.detailOpen = !state.detailOpen; setView('task'); return; }
+  if (act === 'toggle-review') { state.reviewOpen = !state.reviewOpen; setView('task'); return; }
+  if (act === 'generate') { const t = taskOf(state.taskId); clearTimeout(t._genDebounce); generateFor(t); return; }
+  if (act === 'toggle-comments') { state.commentsOpen = !state.commentsOpen; setView('task'); return; }
+  if (act === 'toggle-analysis') { state.analysisOpen = !state.analysisOpen; setView('task'); return; }
+  if (act === 'regen') { const t = taskOf(state.taskId); if (t) { clearTimeout(t._genDebounce); generateFor(t, { force: true }); } return; }
+  if (act === 'translate-discussion') { toggleTranslation(taskOf(state.taskId)); return; }
+  if (act === 'retry-analysis') { runAnalysis(state.taskId); return; }
+  if (act === 'copy-plan') { copyPlan(+el.dataset.plan); return; }
+  if (act === 'check-plan') { reviewPlan(+el.dataset.plan); return; }
+  if (act === 'recheck') {
+    const t = taskOf(state.taskId);
+    if (t) reviewPlan(t.review ? t.review.planIndex : (t.activePlan || 0));
+    return;
+  }
+  if (act === 'save-brand') { saveBrand(); return; }
+  if (act === 'reset-brand') { setView('settings'); return; }
+  if (act === 'new-style') { openStyleModal(); return; }
+  if (act === 'edit-style') { openStyleModal(el.dataset.id); return; }
+  if (act === 'close-style') { closeStyleModal(); return; }
+  if (act === 'analyze-style') { analyzeStyle(); return; }
+  if (act === 'save-style') { saveStyle(); return; }
+  if (act === 'del-style') {
+    const i = STYLES.findIndex((s) => s.id === el.dataset.id);
+    if (i >= 0) { STYLES.splice(i, 1); toast('已删除'); setView('settings'); }
+    return;
+  }
+});
+
+/* 方案编辑：只更新对应方案 */
+document.addEventListener('input', (e) => {
+  const ta = e.target.closest('[data-plan-editor]');
+  if (!ta) return;
+  const t = taskOf(state.taskId);
+  if (!t) return;
+  const i = +ta.dataset.planEditor;
+  if (t.replies[i]) t.replies[i].content = ta.value;
+  const size = $(`[data-size="${i}"]`);
+  if (size) size.textContent = sizeLabel(ta.value);
+});
+
+/* ==================== 新建任务 ==================== */
+function platformOptions(selected) {
+  return PLATFORMS.map((p) => `<option value="${p.id}" ${selected === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
+}
+
+function openTaskModal(type) {
+  state.taskType = type || 'reply';
+  $('#fPlatform').innerHTML = platformOptions('reddit');
+  $('#fPlatformCustom').value = '';
+  $('#fSpace').value = '';
+  ['fTitle', 'fBody', 'fComments', 'cTopic', 'cPoints', 'cRefs'].forEach((id) => { const n = $('#' + id); if (n) n.value = ''; });
+  $('#fileHint').textContent = '';
+  syncTaskPlatform();
+  syncTypeUI();
+  $('#fPlatform').onchange = syncTaskPlatform;
+  $('#taskAiHint').classList.toggle('hidden', !state.api.checked || state.api.configured);
+  const m = $('#taskModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  lucide.createIcons();
+}
+function closeTaskModal() { $('#taskModal').classList.add('hidden'); $('#taskModal').classList.remove('flex'); }
+
+function syncTaskPlatform() {
+  const id = $('#fPlatform').value;
+  const p = platOf(id);
+  const custom = $('#fPlatformCustom');
+  custom.classList.toggle('hidden', id !== 'other');
+  custom.placeholder = '输入平台名称，例如 Threads';
+  $('#fSpaceLabel').innerHTML = '目标' + p.spaceLabel + (p.spaceRequired ? ' <span class="text-bad">*</span>' : ' <span class="text-ink-3">（选填）</span>');
+  $('#fSpace').placeholder = p.spacePh || '';
+  $('#fSpaceHint').textContent = p.spaceHint || '';
+}
+
+function syncTypeUI() {
+  const isReply = state.taskType === 'reply';
+  $$('.type-tab').forEach((b) => {
+    const on = b.dataset.taskType === state.taskType;
+    b.classList.toggle('bg-surface', on);
+    b.classList.toggle('shadow-card', on);
+    b.classList.toggle('text-primary', on);
+    b.classList.toggle('text-ink-2', !on);
+  });
+  $('#replyFields').classList.toggle('hidden', !isReply);
+  $('#createFields').classList.toggle('hidden', isReply);
+}
+
+function submitTask() {
+  const platform = $('#fPlatform').value;
+  const platformName = platform === 'other' ? $('#fPlatformCustom').value.trim() : '';
+  if (platform === 'other' && !platformName) { toast('请填写平台名称'); return; }
+  const p = platOf(platform);
+  const space = $('#fSpace').value.trim();
+  if (!space && p.spaceRequired) { toast('请填写目标' + p.spaceLabel); return; }
+
+  let task;
+  if (state.taskType === 'reply') {
+    const body = $('#fBody').value.trim();
+    if (!body) { toast('请粘贴需要回复的内容'); return; }
+    const comments = $('#fComments').value.split('\n').map((x) => x.trim()).filter(Boolean).map((x, i) => ({ author: '评论 ' + (i + 1), text: x }));
+    task = {
+      id: 't' + Date.now(), type: 'reply', platform, platformName, space,
+      title: $('#fTitle').value.trim() || '未命名内容',
+      body, comments, stage: 'analyzing', createdAt: '刚刚', favorite: false,
+      styleId: (STYLES.find((s) => s.platform === platform && s.space === space) || {}).id || null,
+      analysis: null, replies: [], review: null,
+      length: '适中', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
+    };
+  } else {
+    const topic = $('#cTopic').value.trim();
+    if (!topic) { toast('请填写帖子主题'); return; }
+    task = {
+      id: 't' + Date.now(), type: 'create', platform, platformName, space,
+      title: topic, body: '', comments: [],
+      purpose: $('#cGoal').value,
+      keyPoints: $('#cPoints').value.split('\n').map((x) => x.trim()).filter(Boolean),
+      refs: $('#cRefs').value.trim(),
+      stage: 'analyzing', createdAt: '刚刚', favorite: false,
+      styleId: (STYLES.find((s) => s.platform === platform && s.space === space) || {}).id || null,
+      analysis: null, replies: [], review: null,
+      length: $('#cLength').value || '适中', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
+    };
+  }
+
+  TASKS.unshift(task);
+  state.taskId = task.id;
+  state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false;
+  closeTaskModal();
+  setView('task');
+  runAnalysis(task.id);
+}
+
+/* ==================== AI 调用 ==================== */
+function buildPayload(t) {
+  const st = t.styleId ? styleOf(t.styleId) : null;
+  const lang = langOf(t);
+  const bs = BRAND_STYLES.find((b) => b.id === (t.brandStyle || 'default')) || BRAND_STYLES[0];
+  return {
+    task_type: t.type,
+    platform: { id: t.platform, name: pName(t) },
+    space: t.space || '',
+    content: t.type === 'reply'
+      ? {
+          title: t.title || '',
+          body: t.body || '',
+          comments: (t.comments || []).map((c) => `${c.author}: ${c.text}`),
+        }
+      : {
+          topic: t.title || '',
+          purpose: t.purpose || '',
+          key_points: t.keyPoints || [],
+          references: t.refs || '',
+          title: t.title || '',
+        },
+    analysis: t.analysis
+      ? {
+          conclusion: t.analysis.conclusion,
+          participation_value: t.analysis.value,
+          strategy: t.analysis.strategy,
+          need: t.analysis.need,
+          sentiment: t.analysis.sentiment,
+          intent: t.analysis.intent,
+          risks: t.analysis.risks || [],
+        }
+      : null,
+    brand: {
+      name: BRAND.name,
+      website: BRAND.website,
+      intro: BRAND.intro,
+      users: BRAND.users,
+      advantages: BRAND.advantages,
+      voice: { tags: BRAND.voiceTags, description: BRAND.voiceDesc, taboos: BRAND.taboos },
+    },
+    brand_style: {
+      name: bs.name,
+      tags: bs.id === 'default' ? BRAND.voiceTags : bs.tags,
+      description: bs.id === 'default' ? BRAND.voiceDesc : bs.desc,
+    },
+    platform_style: st
+      ? {
+          platform: st.platform === 'other' ? (st.platformName || '其他平台') : platOf(st.platform).name,
+          space: st.space,
+          summary: st.summary,
+          tags: st.tags,
+          formality: st.formality,
+          length: st.length,
+          samples: st.refs.slice(0, 4),
+        }
+      : null,
+    language: { id: lang.id, name: lang.name },
+    length: t.length || '适中',
+    extra: (t.extra || '').trim(),
+  };
+}
+
+async function runAnalysis(id) {
+  const t = taskOf(id);
+  if (!t) return;
+  if (t.stage === 'analyzing' && t._inflight) return;
+  t.stage = 'analyzing';
+  t.error = '';
+  t._inflight = true;
+  refreshTask();
+
+  if (state.api.checked && !state.api.configured) {
+    t._inflight = false;
+    t.stage = 'error';
+    t.error = '尚未配置 AI 服务，无法分析。请在服务端设置环境变量 AI_API_KEY 后重启。';
+    refreshTask();
+    return;
+  }
+
+  try {
+    const data = await apiFetch('/api/analyze', { method: 'POST', body: buildPayload(t), timeout: 150000 });
+    t.analysis = data.analysis;
+    t.genCache = {};
+    t.stage = 'analyzed';
+    const match = STYLES.find((s) => s.platform === t.platform && s.space === t.space);
+    if (!t.styleId && match) t.styleId = match.id;
+    toast('分析完成');
+  } catch (e) {
+    t.stage = 'error';
+    t.error = e.message;
+  } finally {
+    t._inflight = false;
+    refreshTask();
+  }
+}
+
+function genKey(t) {
+  return JSON.stringify([
+    t.styleId || '', t.brandStyle || '', t.language || '', t.languageCustom || '',
+    t.length || '适中', t.extra || '', t.analysis ? t.analysis.conclusion : '',
+    BRAND.voiceDesc || '', BRAND.voiceTags || [],
+  ]);
+}
+
+function scheduleGenerate(t) {
+  clearTimeout(t._genDebounce);
+  t._genDebounce = setTimeout(() => { t._genDebounce = null; generateFor(t); }, 420);
+}
+
+function applyPlans(t, plans) {
+  t.replies = plans.map((p) => ({
+    name: p.name || '方案',
+    angle: p.angle || '',
+    content: p.content || '',
+    risk: p.risk || '',
+  }));
+  t.stage = 'replied';
+  t.genError = '';
+  t.review = null;
+  t.activePlan = 0;
+  state.reviewOpen = false;
+}
+
+async function generateFor(t, { force = false } = {}) {
+  if (!t) return;
+  const key = genKey(t);
+  if (!force && t.genCache && t.genCache[key]) {
+    t._genSeq = (t._genSeq || 0) + 1;
+    if (t._genAbort) t._genAbort.abort();
+    applyPlans(t, t.genCache[key]);
+    t.generating = false;
+    refreshTask();
+    toast('已载入该参数下的生成结果');
+    console.info('[perf] generate cache=frontend');
+    return;
+  }
+
+  if (state.api.checked && !state.api.configured) {
+    t.generating = false;
+    t.genError = '尚未配置 AI 服务，无法生成。请在服务端设置环境变量 AI_API_KEY 后重启。' + (t.replies.length ? ' 已保留上一次的结果。' : '');
+    refreshTask();
+    return;
+  }
+
+  const seq = (t._genSeq = (t._genSeq || 0) + 1);
+  if (t._genAbort) t._genAbort.abort();
+  const controller = new AbortController();
+  t._genAbort = controller;
+  t.generating = true;
+  t.genError = '';
+  t.genStatus = '正在连接模型…';
+  t._genStarted = Date.now();
+  refreshTask();
+
+  const ticker = setInterval(() => {
+    const el = $('#genStatus');
+    if (el) el.textContent = `${t.genStatus || '正在生成…'} · ${Math.round((Date.now() - t._genStarted) / 1000)}s`;
+  }, 500);
+  const t0 = performance.now();
+  let ttfb = null;
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...buildPayload(t), stream: true }),
+      signal: controller.signal,
+    });
+
+    let plans = null;
+    const type = res.headers.get('content-type') || '';
+    if (!res.ok) {
+      let info = null;
+      try { info = await res.json(); } catch (e) {}
+      throw new Error((info && info.error && info.error.message) || `请求失败（${res.status}）`);
+    }
+
+    if (type.includes('text/event-stream')) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (ttfb === null) ttfb = performance.now() - t0;
+        buffer += decoder.decode(value, { stream: true });
+        let idx;
+        while ((idx = buffer.indexOf('\n\n')) >= 0) {
+          const block = buffer.slice(0, idx);
+          buffer = buffer.slice(idx + 2);
+          const line = block.split('\n').find((l) => l.startsWith('data:'));
+          if (!line) continue;
+          let msg = null;
+          try { msg = JSON.parse(line.slice(5).trim()); } catch (e) { continue; }
+          if (msg.type === 'progress') {
+            t.genStatus = msg.phase === 'writing' ? `正在撰写回复 · 已接收 ${msg.chars} 字` : '模型思考中…';
+            const el = $('#genStatus');
+            if (el) el.textContent = `${t.genStatus} · ${Math.round((Date.now() - t._genStarted) / 1000)}s`;
+          } else if (msg.type === 'done') {
+            plans = msg.plans;
+          } else if (msg.type === 'error') {
+            throw new Error((msg.error && msg.error.message) || '生成失败，请重试');
+          }
+        }
+      }
+    } else {
+      const data = await res.json();
+      plans = data.plans;
+    }
+
+    if (seq !== t._genSeq) return;
+    if (!Array.isArray(plans) || plans.length < 3) {
+      throw new Error('生成结果不完整，请重试');
+    }
+    applyPlans(t, plans);
+    if (!t.genCache) t.genCache = {};
+    t.genCache[key] = plans;
+    t.generating = false;
+    refreshTask();
+    toast('已生成 3 个方案');
+    console.info('[perf] generate', {
+      ttfb_ms: ttfb === null ? null : Math.round(ttfb),
+      total_ms: Math.round(performance.now() - t0),
+    });
+  } catch (e) {
+    if (e.name === 'AbortError' || seq !== t._genSeq) return;
+    t.genError = `生成失败：${e.message}` + (t.replies.length ? ' 已保留上一次的结果。' : '');
+  } finally {
+    clearInterval(ticker);
+    if (seq === t._genSeq) {
+      t.generating = false;
+      t.genStatus = '';
+      refreshTask();
+    }
+  }
+}
+
+async function runReview(t, planIndex, silent) {
+  const plan = (t.replies || [])[planIndex];
+  if (!plan) return;
+  if (state.api.checked && !state.api.configured) {
+    if (!silent) toast('尚未配置 AI 服务');
+    return;
+  }
+  t.reviewBusy = true;
+  refreshReview(t);
+
+  try {
+    const body = buildPayload(t);
+    body.reply = plan.content;
+    body.plan_name = plan.name;
+    body.plan_index = planIndex;
+    const data = await apiFetch('/api/review', { method: 'POST', body, timeout: 150000 });
+    t.review = { planIndex, items: data.items || [] };
+  } catch (e) {
+    toast('质量检查失败：' + e.message);
+  } finally {
+    t.reviewBusy = false;
+    refreshReview(t);
+  }
+}
+
+/* 只重绘质量检查区域，避免打断正在编辑的回复 */
+function refreshReview(t) {
+  const el = $('#reviewSection');
+  if (el && state.view === 'task') {
+    el.outerHTML = renderReview(t);
+    lucide.createIcons();
+  } else {
+    refreshTask();
+  }
+}
+
+function reviewPlan(i) {
+  const t = taskOf(state.taskId);
+  if (!t || !(t.replies || [])[i]) return;
+  state.reviewOpen = true;
+  runReview(t, i, false);
+}
+
+/* ==================== 平台风格 ==================== */
+function openStyleModal(id) {
+  state.editingStyleId = id || null;
+  state.styleReady = false;
+  const s = id ? styleOf(id) : null;
+  $('#styleModalTitle').textContent = s ? '编辑平台风格' : '新建平台风格';
+  $('#sPlatform').innerHTML = platformOptions(s ? s.platform : 'reddit');
+  $('#sPlatformCustom').value = s && s.platform === 'other' ? (s.platformName || '') : '';
+  $('#sSpace').value = s ? s.space : '';
+  $('#sRefs').value = s ? s.refs.join('\n') : '';
+  $('#sResult').classList.add('hidden');
+  $('#sTags').innerHTML = '';
+  $('#sSummary').value = '';
+  syncStylePlatform();
+  $('#sPlatform').onchange = syncStylePlatform;
+
+  if (s) {
+    state.styleReady = true;
+    $('#sTags').innerHTML = s.tags.map((t) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(t)}</span>`).join('');
+    $('#sSummary').value = s.summary;
+    $('#sFormality').value = s.formality;
+    $('#sLength').value = s.length;
+    $('#sResult').classList.remove('hidden');
+  }
+  const m = $('#styleModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  lucide.createIcons();
+}
+function closeStyleModal() { $('#styleModal').classList.add('hidden'); $('#styleModal').classList.remove('flex'); }
+
+function syncStylePlatform() {
+  const id = $('#sPlatform').value;
+  const p = platOf(id);
+  $('#sPlatformCustom').classList.toggle('hidden', id !== 'other');
+  $('#sSpaceLabel').textContent = p.spaceLabel;
+  $('#sSpace').placeholder = p.spacePh || '';
+}
+
+async function analyzeStyle() {
+  const refs = $('#sRefs').value.split('\n').map((x) => x.trim()).filter(Boolean);
+  if (!refs.length) { toast('请先粘贴至少一条参考回复'); return; }
+  if (state.api.checked && !state.api.configured) { toast('尚未配置 AI 服务，无法提炼'); return; }
+
+  const platformId = $('#sPlatform').value;
+  const btn = $('#sAnalyzeBtn');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 spin"></i> 提炼中…';
+  lucide.createIcons();
+
+  try {
+    const data = await apiFetch('/api/style', {
+      method: 'POST',
+      body: {
+        platform: { id: platformId, name: platformId === 'other' ? ($('#sPlatformCustom').value.trim() || '其他平台') : platOf(platformId).name },
+        space: $('#sSpace').value.trim(),
+        refs,
+      },
+      timeout: 90000,
+    });
+    const st = data.style || {};
+    $('#sTags').innerHTML = (st.tags || []).map((t) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(t)}</span>`).join('');
+    $('#sSummary').value = st.summary || '';
+    $('#sFormality').value = st.formality || '半正式';
+    $('#sLength').value = st.length || '适中';
+    $('#sResult').classList.remove('hidden');
+    state.styleReady = true;
+    toast('已提炼表达特点');
+  } catch (e) {
+    toast('提炼失败：' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = original;
+    lucide.createIcons();
+  }
+}
+
+function saveStyle() {
+  const platform = $('#sPlatform').value;
+  const platformName = platform === 'other' ? $('#sPlatformCustom').value.trim() : '';
+  if (platform === 'other' && !platformName) { toast('请填写平台名称'); return; }
+  const space = $('#sSpace').value.trim();
+  const refs = $('#sRefs').value.split('\n').map((x) => x.trim()).filter(Boolean);
+  if (!space) { toast('请填写' + platOf(platform).spaceLabel); return; }
+  if (!refs.length) { toast('请至少粘贴一条参考回复'); return; }
+  if (!state.styleReady) { toast('请先点击 AI 提炼表达特点'); return; }
+  const tags = $$('#sTags span').map((s) => s.textContent.trim());
+  const data = {
+    platform, platformName, space, refs, tags,
+    summary: $('#sSummary').value.trim(),
+    formality: $('#sFormality').value,
+    length: $('#sLength').value,
+    updatedAt: '刚刚',
+  };
+  if (state.editingStyleId) {
+    const i = STYLES.findIndex((s) => s.id === state.editingStyleId);
+    if (i >= 0) STYLES[i] = { ...STYLES[i], ...data };
+    toast('已保存');
+  } else {
+    STYLES.push({ id: 'p' + Date.now(), ...data });
+    toast('已创建平台风格');
+  }
+  closeStyleModal();
+  setView('settings');
+}
+
+/* ==================== 品牌保存 ==================== */
+function saveBrand() {
+  BRAND.name = $('#bName').value.trim() || BRAND.name;
+  BRAND.website = $('#bSite').value.trim();
+  BRAND.intro = $('#bIntro').value.trim();
+  BRAND.users = $('#bUsers').value.trim();
+  BRAND.advantages = $('#bAdv').value.trim();
+  BRAND.voiceDesc = $('#bVoice').value.trim();
+  toast('已保存品牌设置');
+}
+
+/* ==================== 复制 ==================== */
+function copyText(text) {
+  return new Promise((resolve) => {
+    const done = () => { toast('已复制到剪贴板'); resolve(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+  document.body.removeChild(ta);
+  done();
+}
+
+function copyPlan(i) {
+  const t = taskOf(state.taskId);
+  const ta = $('#plan-active');
+  const text = ta ? ta.value : t && t.replies[i] ? t.replies[i].content : '';
+  if (!text) { toast('没有可复制的内容'); return; }
+  copyText(text);
+}
+
+/* ==================== 截图识别（前端演示） ==================== */
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'fFile') return;
+  const f = e.target.files[0];
+  if (!f) return;
+  const hint = $('#fileHint');
+  hint.innerHTML = '<span class="inline-flex items-center gap-1"><i data-lucide="loader-2" class="w-3 h-3 spin"></i> 识别中…</span>';
+  lucide.createIcons();
+  setTimeout(() => {
+    $('#fPlatform').value = 'reddit';
+    syncTaskPlatform();
+    $('#fSpace').value = 'r/Entrepreneur';
+    $('#fTitle').value = 'How do you find a good CRM for a small startup?';
+    $('#fBody').value = "We're a 3-person startup and I'm drowning in spreadsheets. I've looked at HubSpot and a few others but they all feel bloated and expensive. For a tiny team that just needs to track leads and follow-ups, what actually works?";
+    hint.textContent = '已识别，请确认后开始分析';
+    toast('截图识别完成，请确认内容');
+  }, 1200);
+});
+
+/* ==================== 初始化 ==================== */
+setView('workbench');
+lucide.createIcons();
+checkAI();
+
+</script>
+</body>
+</html>
