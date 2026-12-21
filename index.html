@@ -105,10 +105,10 @@ tailwind.config = {
 
     <div class="p-2.5 border-t border-white/10">
       <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-white/5">
-        <div class="w-7 h-7 rounded-full bg-white/10 text-white/80 flex items-center justify-center text-[11px] font-medium">JD</div>
+        <div class="w-7 h-7 rounded-full bg-white/10 text-gold flex items-center justify-center"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></div>
         <div class="min-w-0">
-          <div class="text-[12px] text-white/85 truncate">Jamie Doe</div>
-          <div class="text-[11px] text-white/40 truncate">Acme Writer</div>
+          <div class="text-[12px] text-white/85 truncate">体验模式</div>
+          <div class="text-[11px] text-white/45 truncate">数据保存在本浏览器</div>
         </div>
       </div>
     </div>
@@ -335,7 +335,7 @@ const BRAND_STYLES = [
   { id: 'expert', name: '专业权威', tags: ['专业', '有据', '笃定'], desc: '用事实和具体经验说话，结构清晰，语气笃定但不强势。' },
 ];
 
-const BRAND = {
+const DEMO_BRAND = {
   name: 'Acme Writer',
   website: 'https://acmewriter.com',
   intro: '帮助专业人士写出更清晰、自然的英文，并解释每次修改的原因。',
@@ -349,7 +349,7 @@ const BRAND = {
 const VOICE_PRESETS = ['友好', '专业', '真诚', '克制', '务实', '轻松', '权威', '鼓励'];
 const TABOO_PRESETS = ['虚构产品功能', '编造用户评价', '承诺未验证的效果', '夸张营销', '贬低竞品'];
 
-const STYLES = [
+const DEMO_STYLES = [
   {
     id: 'p1', platform: 'reddit', space: 'r/Entrepreneur',
     summary: '直接、口语化，先给结论，很少铺垫，反感空话与推销。',
@@ -381,7 +381,7 @@ const STYLES = [
   }
 ];
 
-const TASKS = [
+const DEMO_TASKS = [
   {
     id: 't1', type: 'reply', platform: 'reddit', space: 'r/Entrepreneur', styleId: 'p1',
     example: true,
@@ -489,10 +489,100 @@ const TASKS = [
   }
 ];
 
-/* ==================== 状态 ==================== */
+/* ==================== 本地存储（仅浏览器，不含任何凭证） ==================== */
+const STORE_KEY = 'community-radar.local.v1';
+const STORE_VERSION = 1;
+
+function emptyBrand() {
+  return { name: '', website: '', intro: '', users: '', advantages: '', voiceTags: [], voiceDesc: '', taboos: [] };
+}
+
+const store = {
+  version: STORE_VERSION,
+  tasks: [],
+  brand: emptyBrand(),
+  styles: [],
+  prefs: {},
+};
+
+let TASKS = [];
+let STYLES = [];
+let BRAND = emptyBrand();
+
+const DEMO = { brand: DEMO_BRAND, styles: DEMO_STYLES, tasks: DEMO_TASKS };
+DEMO_TASKS.forEach((t) => { t.demo = true; t.example = true; });
+
+function sanitizeTask(t) {
+  const clone = { ...t };
+  ['genCache', '_genSeq', '_inflight', '_genStarted', 'genStatus', '_genAbort', '_genDebounce', '_persistTimer'].forEach((k) => delete clone[k]);
+  clone.generating = false;
+  clone.transLoading = false;
+  return JSON.parse(JSON.stringify(clone));
+}
+
+function loadStore() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(STORE_KEY);
+  } catch (e) {
+    return;
+  }
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== STORE_VERSION) {
+      throw new Error('version');
+    }
+    store.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
+    store.styles = Array.isArray(parsed.styles) ? parsed.styles : [];
+    store.brand = { ...emptyBrand(), ...(parsed.brand || {}) };
+    store.prefs = parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : {};
+    store.tasks.forEach((t) => {
+      t.demo = false;
+      t.example = false;
+      t._inflight = false;
+      t.generating = false;
+      if (t.stage === 'analyzing') t.stage = t.analysis ? ((t.replies || []).length ? 'replied' : 'analyzed') : 'error';
+    });
+  } catch (e) {
+    try { localStorage.removeItem(STORE_KEY); } catch (err) {}
+    store.tasks = [];
+    store.styles = [];
+    store.brand = emptyBrand();
+    store.prefs = {};
+    setTimeout(() => toast('本地数据无法读取，已重置为空白工作区'), 0);
+  }
+}
+
+function applyUserData() {
+  TASKS = store.tasks;
+  STYLES = store.styles;
+  BRAND = store.brand;
+}
+
+function persistUser() {
+  if (state.demoMode) return;
+  store.prefs = { ...store.prefs, settingsTab: state.settingsTab };
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      version: STORE_VERSION,
+      tasks: store.tasks.map(sanitizeTask),
+      brand: store.brand,
+      styles: store.styles,
+      prefs: store.prefs,
+    }));
+  } catch (e) {
+    if (!state.storageWarned) {
+      state.storageWarned = true;
+      toast('本地保存失败：浏览器存储不可用或空间不足');
+    }
+  }
+}
+
+/* ==================== 演示数据 ==================== */
 const state = {
   view: 'workbench',
-  taskId: 't1',
+  taskId: null,
   taskType: 'reply',
   settingsTab: 'brand',
   api: { checked: false, configured: false, model: null, error: '' },
@@ -504,6 +594,8 @@ const state = {
   historyQuery: '', historyPlatform: 'all', historyStatus: 'all', historyFav: 'all',
   editingStyleId: null,
   styleReady: false,
+  demoMode: false,
+  storageWarned: false,
 };
 
 /* ==================== 工具 ==================== */
@@ -638,7 +730,7 @@ function setView(v) {
 
   const views = { workbench: renderWorkbench, task: renderTask, history: renderHistory, settings: renderSettings };
   const el = $('#view');
-  el.innerHTML = (views[v] || renderWorkbench)();
+  el.innerHTML = (state.demoMode ? demoBanner() : '') + (views[v] || renderWorkbench)();
   if (firstRenderDone) { el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
   firstRenderDone = true;
   lucide.createIcons();
@@ -649,13 +741,65 @@ function refreshTask() {
   if (state.view === 'task') setView('task');
 }
 
+/* ==================== 演示模式 ==================== */
+function demoBanner() {
+  if (!state.demoMode) return '';
+  return `
+  <div class="max-w-[1080px] mb-6 rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3" style="border-color:#E7D9BD;background:#FAF6ED">
+    <div class="flex items-start gap-2.5 min-w-0">
+      <i data-lucide="flask-conical" class="w-4 h-4 mt-0.5 shrink-0" style="color:#8F6F35"></i>
+      <div class="min-w-0">
+        <div class="text-[12.5px] font-medium" style="color:#6F5525">演示数据</div>
+        <p class="text-[11.5px] leading-relaxed" style="color:#7A6335">品牌资料、平台风格、讨论与分析结果为预置样例；点击重新生成、翻译或新建任务时会调用真实 AI。演示中的修改不会保存。</p>
+      </div>
+    </div>
+    <button data-action="exit-demo" class="sm:ml-auto shrink-0 h-8 px-3 rounded-md bg-white border border-line text-[12px] text-primary hover:bg-hover transition">退出演示</button>
+  </div>`;
+}
+
+function enterDemo() {
+  DEMO_TASKS.forEach((t) => { t.demo = true; t.example = true; });
+  state.demoMode = true;
+  TASKS = DEMO_TASKS;
+  STYLES = DEMO_STYLES;
+  BRAND = DEMO_BRAND;
+  state.taskId = TASKS[0] ? TASKS[0].id : null;
+  state.commentsOpen = true;
+  setView('workbench');
+  toast('已加载演示数据');
+}
+
+function exitDemo() {
+  state.demoMode = false;
+  applyUserData();
+  state.taskId = TASKS[0] ? TASKS[0].id : null;
+  setView('workbench');
+  toast('已退出演示，你的数据已恢复');
+}
+
 /* ==================== 工作台 ==================== */
 function renderWorkbench() {
-  const replied = TASKS.filter((t) => t.stage === 'replied').length;
+  const analyzed = TASKS.filter((t) => t.analysis).length;
+  const generated = TASKS.filter((t) => (t.replies || []).length).length;
   const fav = TASKS.filter((t) => t.favorite).length;
+  const pending = TASKS.filter((t) => !(t.replies || []).length).length;
+  const empty = TASKS.length === 0;
+  const demoPill = (t) => (t.demo ? '<span class="inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : '');
+  const demoEntry = '<button data-action="enter-demo" class="h-9 px-4 rounded-md border border-line bg-surface text-[13px] text-primary hover:bg-hover transition">查看演示数据</button>';
 
-  return `
-  <div class="max-w-[1080px]">
+  const hero = empty && !state.demoMode ? `
+    <div class="bg-surface border border-line rounded-2xl shadow-card px-8 py-10 mb-6">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:#F3EFE7">
+        <i data-lucide="radar" class="w-5 h-5" style="color:#8F6F35"></i>
+      </div>
+      <h1 class="text-[26px] font-semibold tracking-tight">欢迎使用 COMMUNITY RADAR</h1>
+      <p class="text-[13.5px] text-ink-2 mt-2">你的海外社区运营助手已经准备就绪。</p>
+      <div class="flex flex-wrap items-center gap-2 mt-6">
+        <button data-action="new-task" data-type="reply" class="h-10 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
+        ${demoEntry}
+      </div>
+      <p class="text-[11.5px] text-ink-3 mt-5">无需注册。品牌资料与历史记录只保存在当前浏览器。</p>
+    </div>` : `
     <div class="flex items-end justify-between mb-8">
       <div class="flex items-center gap-3.5">
         <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#F3EFE7">
@@ -663,13 +807,14 @@ function renderWorkbench() {
         </div>
         <div>
           <h1 class="text-[24px] font-semibold tracking-tight">工作台</h1>
-          <p class="text-[13px] text-ink-2 mt-1">今天有 1 条内容等待生成回复。</p>
+          <p class="text-[13px] text-ink-2 mt-1">${state.demoMode ? '演示模式 · 可体验真实 AI 分析与回复' : empty ? '海外社区运营助手已准备就绪。' : `共 ${TASKS.length} 条任务，${pending} 条待生成回复。`}</p>
         </div>
       </div>
-      <span class="text-[11px] text-ink-3">示例数据</span>
-    </div>
+      ${state.demoMode ? '' : '<button data-action="enter-demo" class="text-[11.5px] text-ink-3 hover:text-primary transition">查看演示数据</button>'}
+    </div>`;
 
-    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-5 mb-9">
+  const quick = empty && !state.demoMode ? '' : `
+    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-5 mb-6">
       <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="flex-1">
           <div class="text-[14px] font-medium">新建内容任务</div>
@@ -680,10 +825,53 @@ function renderWorkbench() {
           <button data-action="new-task" data-type="create" class="h-9 px-4 rounded-md border border-line text-[13px] text-primary hover:bg-hover transition">创作新帖子</button>
         </div>
       </div>
-    </div>
+    </div>`;
 
+  const recent = empty ? `
+    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-12 text-center">
+      <p class="text-[13px] text-ink-2">还没有内容任务</p>
+      <p class="text-[12px] text-ink-3 mt-1">新建一个任务开始，或先加载演示数据体验完整流程。</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
+        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
+        ${demoEntry}
+      </div>
+    </div>` : `
+    <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
+      ${TASKS.slice(0, 8).map((t) => `
+        <button data-action="open-task" data-id="${t.id}" class="w-full text-left px-4 py-3.5 group hover:bg-hover/60 transition">
+          <div class="flex items-start gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-[13.5px] text-ink group-hover:text-primary transition truncate flex items-center gap-2">${demoPill(t)}<span class="truncate">${esc(t.title || '未命名内容')}</span></div>
+              <div class="flex items-center gap-2 mt-1.5 text-[11.5px] text-ink-3">
+                <span>${esc(pName(t))}</span>
+                ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
+                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+                <span>${t.type === 'create' ? '创作' : '回复'}</span>
+                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+                <span>${t.createdAt || '刚刚'}</span>
+              </div>
+            </div>
+            <span class="shrink-0 mt-0.5">${stagePill(t)}</span>
+          </div>
+        </button>`).join('')}
+    </div>`;
+
+  const activity = empty ? `
+    <p class="text-[12.5px] text-ink-3">暂无操作记录。</p>` : `
+    <div class="space-y-3.5">
+      ${TASKS.slice(0, 4).map((t) => `
+        <div class="text-[12.5px] leading-snug">
+          <div class="text-ink-2">${(t.replies || []).length ? '为' : '分析了'} ${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''} ${(t.replies || []).length ? '生成回复' : '的讨论'}</div>
+          <div class="text-[11px] text-ink-3 mt-0.5">${t.createdAt || '刚刚'}</div>
+        </div>`).join('')}
+    </div>`;
+
+  return `
+  <div class="max-w-[1080px]">
+    ${hero}
+    ${quick}
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
-      ${[['累计分析', 12, '条', 'bar-chart-3'], ['已生成内容', replied + 10, '条', 'pen-line'], ['已收藏', fav + 5, '条', 'bookmark']].map(([l, v, u, icon]) => `
+      ${[['累计分析', analyzed, '条', 'bar-chart-3'], ['已生成内容', generated, '条', 'pen-line'], ['已收藏', fav, '条', 'bookmark']].map(([l, v, u, icon]) => `
         <div class="bg-surface border border-line rounded-xl shadow-card px-5 py-4">
           <div class="flex items-center justify-between">
             <span class="text-[12px] text-ink-2">${l}</span>
@@ -699,41 +887,12 @@ function renderWorkbench() {
           <h2 class="flex items-center gap-2 text-[15px] font-semibold"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近处理</h2>
           <button data-view="history" class="text-[12px] text-ink-2 hover:text-primary transition">全部记录</button>
         </div>
-        <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
-          ${TASKS.map((t) => `
-            <button data-action="open-task" data-id="${t.id}" class="w-full text-left px-4 py-3.5 group hover:bg-hover/60 transition">
-              <div class="flex items-start gap-3">
-                <div class="min-w-0 flex-1">
-                  <div class="text-[13.5px] text-ink group-hover:text-primary transition truncate">${esc(t.title)}</div>
-                  <div class="flex items-center gap-2 mt-1.5 text-[11.5px] text-ink-3">
-                    <span>${esc(pName(t))}</span>
-                    ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
-                    <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-                    <span>${t.type === 'create' ? '创作' : '回复'}</span>
-                    <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-                    <span>${t.createdAt}</span>
-                  </div>
-                </div>
-                <span class="shrink-0 mt-0.5">${stagePill(t)}</span>
-              </div>
-            </button>`).join('')}
-        </div>
+        ${recent}
       </div>
 
       <div>
         <h2 class="flex items-center gap-2 text-[15px] font-semibold mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近操作</h2>
-        <div class="space-y-3.5">
-          ${[
-            ['分析了 r/Entrepreneur 的讨论', '2 小时前'],
-            ['为 r/EnglishLearning 生成回复', '昨天'],
-            ['更新平台风格 Quora', '1 天前'],
-            ['收藏了一条讨论', '2 天前'],
-          ].map(([txt, time]) => `
-            <div class="text-[12.5px] leading-snug">
-              <div class="text-ink-2">${txt}</div>
-              <div class="text-[11px] text-ink-3 mt-0.5">${time}</div>
-            </div>`).join('')}
-        </div>
+        ${activity}
       </div>
     </div>
   </div>`;
@@ -743,8 +902,8 @@ function renderWorkbench() {
 function aiNotice() {
   if (!state.api.checked || state.api.configured) return '';
   const detail = state.api.error
-    ? `AI 接口当前不可用（${esc(state.api.error)}）。页面中的内容是示例，不会产生新的 AI 结果。`
-    : '页面中的示例内容不会产生新的 AI 结果。';
+    ? `AI 接口当前不可用（${esc(state.api.error)}），暂时无法产生新的 AI 结果。`
+    : '当前无法产生新的 AI 结果，请先配置服务端 AI 密钥。';
   return `
   <div class="mb-6 px-4 py-3.5 rounded-lg border flex items-start gap-3" style="border-color:#EADFCB;background:#FAF7F0">
     <i data-lucide="triangle-alert" class="w-4 h-4 mt-0.5 shrink-0" style="color:#B4762F"></i>
@@ -789,7 +948,7 @@ function renderTaskHead(t) {
         ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span>${esc(t.space)}</span>` : ''}
         <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
         <span>${t.type === 'create' ? '创作任务' : '回复任务'}</span>
-        ${t.example ? '<span class="ml-1 inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px]" style="color:#8A6E33">示例</span>' : ''}
+        ${t.demo ? '<span class="ml-1 inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : ''}
       </div>
       <h1 class="text-[22px] font-semibold tracking-tight leading-snug mt-2 text-primary">${esc(t.title || '未命名内容')}</h1>
     </div>
@@ -1193,12 +1352,13 @@ function renderHistory() {
       && (state.historyFav === 'all' || (state.historyFav === 'yes' ? t.favorite : !t.favorite));
   });
 
+  const demoPill = (t) => (t.demo ? '<span class="inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : '');
   return `
   <div class="max-w-[1080px]">
     <div class="flex items-end justify-between mb-7">
       <div>
         <h1 class="text-[24px] font-semibold tracking-tight">历史记录</h1>
-        <p class="text-[13px] text-ink-2 mt-1.5">共 ${TASKS.length} 条任务记录。</p>
+        <p class="text-[13px] text-ink-2 mt-1.5">${state.demoMode ? '演示模式 · ' : ''}共 ${TASKS.length} 条任务记录。</p>
       </div>
     </div>
 
@@ -1223,12 +1383,23 @@ function renderHistory() {
       </select>
     </div>
 
-    ${list.length ? `
+    ${TASKS.length === 0 ? `
+    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-16 text-center">
+      <div class="w-11 h-11 rounded-xl mx-auto flex items-center justify-center mb-4" style="background:#F3EFE7">
+        <i data-lucide="clock" class="w-5 h-5" style="color:#8F6F35"></i>
+      </div>
+      <p class="text-[14px] font-medium">还没有历史记录</p>
+      <p class="text-[12.5px] text-ink-2 mt-1.5">新建任务后会保存在当前浏览器中，随时可以回来继续。</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
+        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
+        <button data-action="enter-demo" class="h-9 px-4 rounded-md border border-line bg-surface text-[13px] text-primary hover:bg-hover transition">查看演示数据</button>
+      </div>
+    </div>` : list.length ? `
     <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
       ${list.map((t) => `
         <div class="flex items-center gap-4 px-4 py-3.5 group hover:bg-hover/60 transition">
           <button data-action="open-task" data-id="${t.id}" class="min-w-0 flex-1 text-left">
-            <div class="text-[13.5px] truncate group-hover:text-primary transition">${esc(t.title)}</div>
+            <div class="text-[13.5px] truncate group-hover:text-primary transition flex items-center gap-2">${demoPill(t)}<span class="truncate">${esc(t.title || '未命名内容')}</span></div>
             <div class="flex items-center gap-2 mt-1 text-[11.5px] text-ink-3">
               <span>${esc(pName(t))}</span>
               ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
@@ -1293,23 +1464,23 @@ function renderBrand() {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
         <div>
           <label class="block text-[12px] text-ink-2 mb-1.5">品牌名称</label>
-          <input id="bName" value="${esc(BRAND.name)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <input id="bName" value="${esc(BRAND.name)}" placeholder="例如：你的品牌名称" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
         </div>
         <div>
           <label class="block text-[12px] text-ink-2 mb-1.5">官网</label>
-          <input id="bSite" value="${esc(BRAND.website)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <input id="bSite" value="${esc(BRAND.website)}" placeholder="https://" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
         </div>
         <div class="sm:col-span-2">
           <label class="block text-[12px] text-ink-2 mb-1.5">产品介绍</label>
-          <textarea id="bIntro" rows="2" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none">${esc(BRAND.intro)}</textarea>
+          <textarea id="bIntro" rows="2" placeholder="一句话说明产品解决什么问题" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none">${esc(BRAND.intro)}</textarea>
         </div>
         <div>
           <label class="block text-[12px] text-ink-2 mb-1.5">目标用户</label>
-          <input id="bUsers" value="${esc(BRAND.users)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <input id="bUsers" value="${esc(BRAND.users)}" placeholder="谁会使用你的产品" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
         </div>
         <div>
           <label class="block text-[12px] text-ink-2 mb-1.5">核心优势</label>
-          <input id="bAdv" value="${esc(BRAND.advantages)}" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <input id="bAdv" value="${esc(BRAND.advantages)}" placeholder="与同类产品相比的真实差异" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
         </div>
       </div>
     </section>
@@ -1324,7 +1495,7 @@ function renderBrand() {
         <input id="voiceInput" type="text" placeholder="添加自定义标签，回车确认" class="w-[240px] h-8 px-2.5 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
       </div>
       <label class="block text-[12px] text-ink-2 mb-1.5">风格描述</label>
-      <textarea id="bVoice" rows="2" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none">${esc(BRAND.voiceDesc)}</textarea>
+      <textarea id="bVoice" rows="2" placeholder="例如：专业但不生硬，先给结论" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none">${esc(BRAND.voiceDesc)}</textarea>
     </section>
 
     <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
@@ -1534,6 +1705,8 @@ document.addEventListener('click', (e) => {
 
   const act = el.dataset.action;
   if (act === 'new-task') { openTaskModal(el.dataset.type || 'reply'); return; }
+  if (act === 'enter-demo') { enterDemo(); return; }
+  if (act === 'exit-demo') { exitDemo(); return; }
   if (act === 'close-task') { closeTaskModal(); return; }
   if (act === 'submit-task') { submitTask(); return; }
   if (act === 'open-task') {
@@ -1545,7 +1718,7 @@ document.addEventListener('click', (e) => {
   }
   if (act === 'fav') {
     const t = taskOf(el.dataset.id);
-    if (t) { t.favorite = !t.favorite; toast(t.favorite ? '已收藏' : '已取消收藏'); setView(state.view); }
+    if (t) { t.favorite = !t.favorite; persistUser(); toast(t.favorite ? '已收藏' : '已取消收藏'); setView(state.view); }
     return;
   }
   if (act === 'del') {
@@ -1553,6 +1726,7 @@ document.addEventListener('click', (e) => {
     if (i >= 0) {
       TASKS.splice(i, 1);
       if (state.taskId === el.dataset.id) state.taskId = TASKS[0] ? TASKS[0].id : null;
+      persistUser();
       toast('已删除'); setView(state.view);
     }
     return;
@@ -1581,7 +1755,7 @@ document.addEventListener('click', (e) => {
   if (act === 'save-style') { saveStyle(); return; }
   if (act === 'del-style') {
     const i = STYLES.findIndex((s) => s.id === el.dataset.id);
-    if (i >= 0) { STYLES.splice(i, 1); toast('已删除'); setView('settings'); }
+    if (i >= 0) { STYLES.splice(i, 1); persistUser(); toast(state.demoMode ? '演示模式下的删除不会保存' : '已删除'); setView('settings'); }
     return;
   }
 });
@@ -1594,6 +1768,8 @@ document.addEventListener('input', (e) => {
   if (!t) return;
   const i = +ta.dataset.planEditor;
   if (t.replies[i]) t.replies[i].content = ta.value;
+  clearTimeout(t._persistTimer);
+  t._persistTimer = setTimeout(persistUser, 400);
   const size = $(`[data-size="${i}"]`);
   if (size) size.textContent = sizeLabel(ta.value);
 });
@@ -1681,7 +1857,9 @@ function submitTask() {
     };
   }
 
+  if (state.demoMode) task.demo = true;
   TASKS.unshift(task);
+  persistUser();
   state.taskId = task.id;
   state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false;
   closeTaskModal();
@@ -1776,6 +1954,7 @@ async function runAnalysis(id) {
     t.stage = 'analyzed';
     const match = STYLES.find((s) => s.platform === t.platform && s.space === t.space);
     if (!t.styleId && match) t.styleId = match.id;
+    persistUser();
     toast('分析完成');
   } catch (e) {
     t.stage = 'error';
@@ -1907,6 +2086,7 @@ async function generateFor(t, { force = false } = {}) {
     applyPlans(t, plans);
     if (!t.genCache) t.genCache = {};
     t.genCache[key] = plans;
+    persistUser();
     t.generating = false;
     refreshTask();
     toast('已生成 3 个方案');
@@ -1944,6 +2124,7 @@ async function runReview(t, planIndex, silent) {
     body.plan_index = planIndex;
     const data = await apiFetch('/api/review', { method: 'POST', body, timeout: 150000 });
     t.review = { planIndex, items: data.items || [] };
+    persistUser();
   } catch (e) {
     toast('质量检查失败：' + e.message);
   } finally {
@@ -2067,23 +2248,29 @@ function saveStyle() {
   if (state.editingStyleId) {
     const i = STYLES.findIndex((s) => s.id === state.editingStyleId);
     if (i >= 0) STYLES[i] = { ...STYLES[i], ...data };
-    toast('已保存');
+    toast(state.demoMode ? '演示模式下的修改不会保存' : '已保存');
   } else {
     STYLES.push({ id: 'p' + Date.now(), ...data });
-    toast('已创建平台风格');
+    toast(state.demoMode ? '演示模式下新建的风格不会保存' : '已创建平台风格');
   }
+  persistUser();
   closeStyleModal();
   setView('settings');
 }
 
 /* ==================== 品牌保存 ==================== */
 function saveBrand() {
-  BRAND.name = $('#bName').value.trim() || BRAND.name;
+  BRAND.name = $('#bName').value.trim();
   BRAND.website = $('#bSite').value.trim();
   BRAND.intro = $('#bIntro').value.trim();
   BRAND.users = $('#bUsers').value.trim();
   BRAND.advantages = $('#bAdv').value.trim();
   BRAND.voiceDesc = $('#bVoice').value.trim();
+  if (state.demoMode) {
+    toast('演示模式下的修改不会保存');
+    return;
+  }
+  persistUser();
   toast('已保存品牌设置');
 }
 
@@ -2139,6 +2326,10 @@ document.addEventListener('change', (e) => {
 });
 
 /* ==================== 初始化 ==================== */
+loadStore();
+applyUserData();
+state.settingsTab = store.prefs.settingsTab === 'style' ? 'style' : 'brand';
+state.taskId = TASKS[0] ? TASKS[0].id : null;
 setView('workbench');
 lucide.createIcons();
 checkAI();
