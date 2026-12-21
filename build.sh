@@ -8,7 +8,7 @@ mkdir -p "$DIR/dist/server"
 
 cp "$DIR/index.html" "$DIR/dist/index.html"
 cp "$DIR/package.json" "$DIR/dist/package.json"
-cp "$DIR/server/index.js" "$DIR/server/ai.js" "$DIR/server/models.js" "$DIR/dist/server/"
+cp "$DIR/server/index.js" "$DIR/server/ai.js" "$DIR/server/models.js" "$DIR/server/routes.js" "$DIR/dist/server/"
 cp "$DIR/run.sh" "$DIR/dist/run.sh"
 chmod 755 "$DIR/dist/run.sh"
 

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "sh build.sh",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/health.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 15
+    },
+    "api/analyze.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60
+    },
+    "api/generate.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60
+    },
+    "api/review.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60
+    },
+    "api/translate.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60
+    },
+    "api/style.js": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workbench",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tasks/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/settings",
+      "destination": "/index.html"
+    }
+  ]
+}
