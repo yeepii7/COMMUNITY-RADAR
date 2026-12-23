@@ -337,7 +337,7 @@ function providerBase() {
 }
 
 export function defaultModelId() {
-  return 'hy4-flash';
+  return 'deepseek-v4.1-flash';
 }
 
 function capabilitiesOf(id, name, context) {

@@ -6,7 +6,7 @@
 <title>COMMUNITY RADAR — AI 海外内容运营工作台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
@@ -14,285 +14,399 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        primary: '#14273F',
-        'primary-soft': '#2C4159',
-        gold: '#C19A5B',
-        'gold-deep': '#8F6F35',
-        'gold-soft': '#F7F1E4',
-        bg: '#F3F6FB',
+        primary: '#0F2540',
+        'primary-soft': '#1B3A5B',
+        gold: '#C4A15E',
+        'gold-deep': '#8A6A2F',
+        'gold-soft': '#F7F1E3',
+        bg: '#F5F7FA',
         surface: '#FFFFFF',
-        ink: '#1B2A3E',
-        'ink-2': '#59697E',
-        'ink-3': '#71808F',
-        line: '#E2E8F1',
-        hover: '#EDF1F5',
-        ok: '#2A6B4F',
-        'ok-bg': '#E8F1EC',
-        warn: '#965A1C',
-        'warn-bg': '#F8F0E3',
-        bad: '#9C3D3D',
-        'bad-bg': '#F7ECEC',
+        ink: '#0F1B2C',
+        'ink-2': '#42536A',
+        'ink-3': '#71829A',
+        line: '#DFE6EF',
+        'line-strong': '#C9D4E2',
+        hover: '#EEF2F7',
+        ok: '#256B4C',
+        'ok-bg': '#E6F0EA',
+        warn: '#8F5518',
+        'warn-bg': '#F8F0E0',
+        bad: '#993B3B',
+        'bad-bg': '#F8EBEB',
       },
-      fontFamily: { sans: ['Inter', 'PingFang SC', 'Noto Sans SC', 'sans-serif'] },
+      fontFamily: { sans: ['Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'] },
       boxShadow: {
-        card: '0 2px 10px rgba(37, 75, 142, 0.06)',
-        pop: '0 18px 40px rgba(20, 39, 63, 0.18)',
+        card: '0 1px 2px rgba(15, 27, 44, 0.04), 0 8px 24px rgba(15, 27, 44, 0.04)',
+        pop: '0 24px 60px rgba(11, 27, 47, 0.24)',
       },
-      borderRadius: { sm: '4px', md: '6px', lg: '12px', xl: '16px' },
+      borderRadius: { sm: '4px', md: '6px', lg: '12px', xl: '16px', '2xl': '18px' },
     },
   },
 };
 </script>
 <style>
-  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { font-family: 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1B2A3E; background: radial-gradient(900px 360px at 82% -8%, rgba(193, 154, 91, 0.10), transparent 62%), #F3F6FB; }
-  h1, h2, h3 { letter-spacing: -0.015em; }
-  ::selection { background: rgba(193, 154, 91, 0.28); }
-  input, select, textarea { border-color: #DCE1E8; }
-  input:focus, select:focus, textarea:focus { border-color: #14273F; box-shadow: 0 0 0 3px rgba(20, 39, 63, 0.08); }
-  button:focus-visible, [data-action]:focus-visible { outline: 2px solid rgba(193, 154, 91, 0.65); outline-offset: 2px; }
-  .panel-title { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: #1B2A3E; }
-  .panel-title::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: #14273F; }
-  .tnum { font-variant-numeric: tabular-nums; }
+  :root {
+    --navy: #0F2540;
+    --navy-soft: #1B3A5B;
+    --navy-deep: #0A1A2E;
+    --gold: #C4A15E;
+    --gold-deep: #8A6A2F;
+    --gold-soft: #F7F1E3;
+    --ink: #0F1B2C;
+    --ink-2: #42536A;
+    --ink-3: #71829A;
+    --line: #DFE6EF;
+    --line-strong: #C9D4E2;
+    --bg: #EEF1F6;
+  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 14px; line-height: 1.7; font-weight: 400; color: var(--ink);
+    background: var(--bg);
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
+  ::selection { background: rgba(196, 161, 94, 0.30); }
+  input, select, textarea { font-family: inherit; }
+  button { font-family: inherit; }
+
+  /* ---------- 文字层级 ---------- */
+  .type-display { font-size: clamp(27px, 3.2vw, 33px); font-weight: 700; line-height: 1.22; letter-spacing: -0.03em; color: var(--ink); }
+  .type-page { font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; color: var(--ink); }
+  .type-section { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); }
+  .type-label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); }
+  .type-meta { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+  .type-body { font-size: 14px; line-height: 1.8; color: var(--ink); }
+  .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; font-weight: 700; letter-spacing: -0.02em; }
+
+  .section-title { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .section-title::before { content: ''; width: 3px; height: 15px; border-radius: 2px; background: var(--navy); }
+  .panel-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); }
+  .panel-title::before { content: ''; width: 3px; height: 13px; border-radius: 2px; background: var(--navy); }
+
+  /* ---------- 按钮 ---------- */
+  .ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .08s ease; }
+  .ui-btn:active:not(:disabled) { transform: translateY(1px); }
+  .ui-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .ui-btn-primary { background: var(--navy); color: #fff; box-shadow: 0 1px 2px rgba(15, 37, 64, 0.18), 0 6px 16px rgba(15, 37, 64, 0.10); }
+  .ui-btn-primary:hover:not(:disabled) { background: var(--navy-soft); box-shadow: 0 2px 4px rgba(15, 37, 64, 0.20), 0 10px 24px rgba(15, 37, 64, 0.15); }
+  .ui-btn-secondary { background: #fff; color: var(--ink); border-color: var(--line-strong); box-shadow: 0 1px 2px rgba(15, 27, 44, 0.04); }
+  .ui-btn-secondary:hover:not(:disabled) { border-color: #A9B8CB; background: #FAFBFD; }
+  .ui-btn-ghost { background: transparent; color: var(--ink-2); }
+  .ui-btn-ghost:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+  .ui-btn-gold { background: var(--gold-soft); color: var(--gold-deep); border-color: #E5D5B2; }
+  .ui-btn-gold:hover:not(:disabled) { background: #F2E9D6; }
+  .ui-btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 7px; }
+  .ui-btn-lg { height: 44px; padding: 0 20px; font-size: 13.5px; border-radius: 9px; }
+  .ui-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; color: var(--ink-3); transition: background .16s ease, color .16s ease; }
+  .ui-icon-btn:hover { background: var(--hover); color: var(--ink); }
+
+  /* ---------- 表单 ---------- */
+  .ui-input, .ui-select, .ui-textarea { width: 100%; background: #fff; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); font-size: 13.5px; line-height: 1.5; transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
+  .ui-input, .ui-select { height: 40px; padding: 0 12px; }
+  .ui-select { padding-right: 34px; appearance: none; -webkit-appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371829A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; }
+  .ui-textarea { padding: 10px 12px; resize: none; line-height: 1.75; }
+  .ui-input::placeholder, .ui-textarea::placeholder { color: #93A1B4; }
+  .ui-input:hover, .ui-select:hover, .ui-textarea:hover { border-color: #B6C4D6; }
+  .ui-input:focus, .ui-select:focus, .ui-textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 37, 64, 0.10); background: #fff; }
+  .ui-input:disabled, .ui-select:disabled, .ui-textarea:disabled { background: #F1F4F9; color: #8A99AD; border-color: var(--line); cursor: not-allowed; }
+  .ui-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); margin-bottom: 6px; }
+
+  /* ---------- 容器 ---------- */
+  .ui-card { background: #fff; border: 1px solid #E6EAF1; border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 30, 54, 0.035); }
+  .ui-card-flat { background: #fff; border: 1px solid #E6EAF1; border-radius: 12px; }
+  .ui-card-muted { background: #F8FAFC; border: 1px solid #E6EAF1; border-radius: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+
+  /* ---------- 应用外框与导航 ---------- */
+  .app-frame { background: #fff; border: 1px solid #E2E7EF; border-radius: 16px; box-shadow: 0 14px 44px rgba(12, 26, 46, 0.07); overflow: hidden; }
+  .sidebar-navy { background: #0B1D35; }
+  .nav-item { color: rgba(255, 255, 255, 0.68); }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+  .nav-item.on { background: #F5EDDC; color: #0F2540; }
+  .nav-item.on i { color: #8A6A2F; }
+  .nav-item.on::before { display: none; }
+  .mnav-item.on { background: var(--navy); color: #fff; }
+  .seg { color: var(--ink-2); font-weight: 500; border-radius: 6px; }
+  .seg.on { background: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 1px 2px rgba(15, 27, 44, 0.14); }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .seg:disabled { cursor: not-allowed; }
+
+  /* ---------- 工作台 ---------- */
+  .brand-title { font-size: 27px; font-weight: 700; letter-spacing: 0.005em; line-height: 1.2; color: #0F2540; }
+  @media (max-width: 640px) { .brand-title { font-size: 22px; letter-spacing: 0; } }
+  .quick-bar { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 8px 0 18px; background: #fff; border: 1px solid #E2E7EF; border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 30, 54, 0.035); }
+  .quick-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 13.5px; color: #0F1B2C; height: 100%; }
+  .quick-input::placeholder { color: #93A1B4; }
+  .stat-card { background: #fff; border: 1px solid #E6EAF1; border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 30, 54, 0.03); }
+  .stat-num { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .recent-row { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-top: 1px solid #EEF1F6; transition: background .15s ease; cursor: pointer; }
+  .recent-row:hover { background: #FAFBFD; }
+  .plat-chip { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .panel { background: #fff; border: 1px solid #E6EAF1; border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 30, 54, 0.03); }
+  .panel-head { display: flex; align-items: center; gap: 8px; padding: 13px 18px; border-bottom: 1px solid #EDF0F5; }
+  .panel-title-lg { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: #0F1B2C; }
+  .plan-tab { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #F1F4F8; color: #42536A; border: 1px solid transparent; transition: background .15s ease, color .15s ease; }
+  .plan-tab:hover { background: #E9EEF5; }
+  .plan-tab.on { background: #0F2540; color: #fff; }
+  .brand-deco { position: absolute; right: -10px; top: -14px; width: 340px; height: 130px; pointer-events: none; opacity: .55; }
+
+  /* ---------- 生成结果工作区 ---------- */
+  .result-shell { background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 27, 44, 0.05), 0 16px 40px rgba(15, 27, 44, 0.06); overflow: hidden; }
+  .plan-editor { display: block; width: 100%; border: 0; background: #fff; color: var(--ink); font-size: 15.5px; line-height: 1.88; letter-spacing: 0.002em; padding: 20px 22px; resize: vertical; min-height: 220px; }
+  .plan-editor:focus { outline: none; box-shadow: none; background: #FFFEFC; }
+  #plan-active { caret-color: var(--navy); }
+  .zh-box { background: #F7F9FC; border: 1px solid #EDF1F6; border-radius: 8px; padding: 12px 14px; }
+
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: #D5D9E0; border-radius: 8px; }
-  ::-webkit-scrollbar-thumb:hover { background: #C2C8D1; }
+  ::-webkit-scrollbar-thumb { background: #CFD8E4; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #B9C5D5; }
   .fade { animation: fade .22s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
   .spin { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .nav-item.on { background: #F3EFE7; color: #14273F; }
-  #plan-active { caret-color: #14273F; }
-  #plan-active:focus { box-shadow: none; }
-  .nav-item.on::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 14px; background: #C19A5B; border-radius: 2px; }
-  .seg.on { background: #fff; color: #172A43; box-shadow: 0 1px 2px rgba(23,42,67,.08); }
-  .ver.on { border-color: #172A43; color: #172A43; background: #fff; }
-  .chip.on { background: #172A43; color: #fff; border-color: #172A43; }
-  .skeleton { background: linear-gradient(90deg, #EEF0F3 25%, #F6F7F9 37%, #EEF0F3 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+  .skeleton { background: linear-gradient(90deg, #EDF1F6 25%, #F7F9FC 37%, #EDF1F6 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
   @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
-  .goldline { background: linear-gradient(90deg, #C6A66B, #DCC79B); }
-  textarea:focus, input:focus, select:focus { outline: none; }
+  .goldline { background: linear-gradient(90deg, var(--gold), #DECBA0); }
+  button:focus-visible, a:focus-visible, [data-action]:focus-visible, [data-view]:focus-visible, [data-plan-tab]:focus-visible { outline: 2px solid rgba(196, 161, 94, 0.7); outline-offset: 2px; }
 </style>
 </head>
-<body class="bg-bg text-ink text-[14px] leading-relaxed">
+<body class="bg-[#EEF1F6] text-ink text-[14px] leading-relaxed">
 
-<div class="flex min-h-screen">
+<div class="min-h-screen p-0 sm:p-2.5 lg:p-3.5">
+  <div class="app-frame flex min-h-screen sm:min-h-[calc(100vh-20px)] lg:min-h-[calc(100vh-28px)]">
 
-  <!-- ========== 侧边导航 ========== -->
-  <aside class="fixed left-3 top-3 bottom-3 w-[224px] bg-primary rounded-2xl flex flex-col z-30 overflow-hidden shadow-pop">
-    <div class="h-[68px] flex items-center gap-2.5 px-4">
-      <i data-lucide="radar" class="w-5 h-5 text-gold"></i>
-      <div class="leading-[1.35]">
-        <div class="text-[12px] font-medium tracking-[0.16em] text-white">COMMUNITY</div>
-        <div class="text-[12px] tracking-[0.16em]" style="color:#C19A5B">RADAR</div>
-      </div>
-    </div>
-
-    <nav class="flex-1 px-2.5 py-3 space-y-0.5">
-      <button data-view="workbench" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
-        <i data-lucide="layout-grid" class="w-4 h-4"></i> 工作台
-      </button>
-      <button data-view="task" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
-        <i data-lucide="square-pen" class="w-4 h-4"></i> 内容任务
-      </button>
-      <button data-view="history" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
-        <i data-lucide="clock" class="w-4 h-4"></i> 历史记录
-      </button>
-      <button data-view="settings" class="nav-item relative w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] text-white/80 hover:text-white hover:bg-white/8 transition">
-        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> 品牌与平台
-      </button>
-    </nav>
-
-    <div class="p-2.5 border-t border-white/10">
-      <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-white/5">
-        <div class="w-7 h-7 rounded-full bg-white/10 text-gold flex items-center justify-center"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></div>
-        <div class="min-w-0">
-          <div class="text-[12px] text-white/85 truncate">体验模式</div>
-          <div class="text-[11px] text-white/45 truncate">数据保存在本浏览器</div>
+    <!-- ========== 侧边导航 ========== -->
+    <aside class="sidebar-navy hidden lg:flex w-[208px] shrink-0 flex-col">
+      <div class="h-[76px] flex items-center gap-2.5 px-4">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background:rgba(196,161,94,.12);border:1px solid rgba(196,161,94,.26)">
+          <i data-lucide="radar" class="w-5 h-5 text-gold"></i>
+        </div>
+        <div class="leading-[1.25]">
+          <div class="text-[12px] font-semibold tracking-[0.13em] text-white">COMMUNITY</div>
+          <div class="text-[11.5px] font-semibold tracking-[0.22em]" style="color:#C4A15E">RADAR</div>
         </div>
       </div>
-    </div>
-  </aside>
 
-  <!-- ========== 主区域 ========== -->
-  <div class="flex-1 ml-[236px] min-w-0">
-    <header class="sticky top-0 h-[64px] bg-bg/85 backdrop-blur border-b border-line/70 flex items-center gap-4 px-8 z-20">
-      <div id="crumb" class="text-[12px] text-ink-2"></div>
-      <div class="ml-auto flex items-center gap-2">
-        <button data-action="new-task" class="h-9 px-3.5 rounded-md bg-primary text-white text-[13px] font-medium flex items-center gap-1.5 hover:bg-primary-soft transition">
-          <i data-lucide="plus" class="w-4 h-4"></i> 新建内容任务
+      <nav class="flex-1 px-2.5 py-3 space-y-1">
+        <button data-view="workbench" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> 工作台
         </button>
-      </div>
-    </header>
+        <button data-view="task" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="messages-square" class="w-4 h-4"></i> 讨论分析与回复
+        </button>
+        <button data-view="history" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="history" class="w-4 h-4"></i> 历史记录
+        </button>
+        <button data-view="settings" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="palette" class="w-4 h-4"></i> 品牌设置
+        </button>
+        <div class="pt-3 mt-3 border-t border-white/10"></div>
+        <button data-view="help" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="circle-help" class="w-4 h-4"></i> 帮助中心
+        </button>
+        <button data-view="preferences" class="nav-item relative w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition">
+          <i data-lucide="settings" class="w-4 h-4"></i> 设置
+        </button>
+      </nav>
 
-    <main id="view" class="px-10 py-9"></main>
+      <div class="p-3">
+        <div class="rounded-lg px-3 py-2.5" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+            <span class="text-[11.5px] font-semibold text-white/90">COMMUNITY RADAR</span>
+          </div>
+          <div class="text-[10.5px] text-white/45 mt-1">AI 内容创作工作台</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== 主区域 ========== -->
+    <div class="flex-1 min-w-0 flex flex-col bg-[#FBFCFD]">
+      <nav class="lg:hidden sticky top-0 z-20 flex items-center gap-1 px-3 py-2 overflow-x-auto bg-white border-b border-[#E6EAF1]">
+        <button data-view="workbench" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">工作台</button>
+        <button data-view="task" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">讨论分析与回复</button>
+        <button data-view="history" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">历史记录</button>
+        <button data-view="settings" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">品牌设置</button>
+        <button data-view="help" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">帮助中心</button>
+        <button data-view="preferences" class="mnav-item shrink-0 h-8 px-3 rounded-md text-[12.5px] font-medium text-ink-2 hover:bg-hover transition">设置</button>
+      </nav>
+
+      <main id="view" class="flex-1 px-4 sm:px-6 lg:px-8 py-5 lg:py-6"></main>
+    </div>
   </div>
 </div>
 
 <!-- ========== 新建内容任务 ========== -->
 <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-  <div class="absolute inset-0 bg-primary/35" data-action="close-task"></div>
-  <div class="relative w-full max-w-[640px] bg-surface rounded-xl shadow-pop fade max-h-[88vh] overflow-y-auto">
-    <div class="px-7 pt-6 pb-4 flex items-start justify-between">
+  <div class="absolute inset-0 bg-primary/50 backdrop-blur-[2px]" data-action="close-task"></div>
+  <div class="relative w-full max-w-[660px] bg-surface rounded-2xl border border-line shadow-pop fade max-h-[90vh] overflow-y-auto">
+    <div class="px-7 pt-6 pb-5 flex items-start justify-between border-b border-line">
       <div>
-        <h3 class="text-[17px] font-semibold">新建内容任务</h3>
-        <p class="text-[12px] text-ink-2 mt-1">选择任务类型，AI 会按对应流程处理。</p>
+        <div class="kicker mb-1.5">New Task</div>
+        <h3 class="text-[20px] font-bold tracking-[-0.02em] text-ink">新建内容任务</h3>
       </div>
-      <button data-action="close-task" class="w-8 h-8 -mr-2 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button data-action="close-task" class="ui-icon-btn -mr-2"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
 
-    <div class="px-7">
-      <div class="grid grid-cols-2 gap-2 p-1 bg-hover rounded-lg">
-        <button data-task-type="reply" class="type-tab flex items-start gap-2.5 p-3 rounded-md text-left transition">
+    <div class="px-7 pt-5">
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#EEF2F7]">
+        <button data-task-type="reply" class="type-tab flex items-start gap-2.5 p-3 rounded-lg text-left transition text-ink-2">
           <i data-lucide="message-square-reply" class="w-4 h-4 mt-0.5 shrink-0"></i>
           <span>
-            <span class="block text-[13px] font-medium">回复现有内容</span>
-            <span class="block text-[11px] text-ink-3 mt-0.5">针对提问、帖子或评论生成回复</span>
+            <span class="block text-[13px] font-semibold">回复现有内容</span>
+            <span class="block text-[11px] text-ink-3 mt-1">针对提问、帖子或评论生成回复</span>
           </span>
         </button>
-        <button data-task-type="create" class="type-tab flex items-start gap-2.5 p-3 rounded-md text-left transition">
+        <button data-task-type="create" class="type-tab flex items-start gap-2.5 p-3 rounded-lg text-left transition text-ink-2">
           <i data-lucide="file-pen-line" class="w-4 h-4 mt-0.5 shrink-0"></i>
           <span>
-            <span class="block text-[13px] font-medium">创作新帖子</span>
-            <span class="block text-[11px] text-ink-3 mt-0.5">按主题与目标生成原创内容</span>
+            <span class="block text-[13px] font-semibold">创作新帖子</span>
+            <span class="block text-[11px] text-ink-3 mt-1">按主题与目标生成原创内容</span>
           </span>
         </button>
       </div>
     </div>
 
     <div class="px-7 py-5 space-y-4">
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">发布平台</label>
-          <select id="fPlatform" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition"></select>
-          <input id="fPlatformCustom" type="text" placeholder="输入平台名称" class="hidden w-full h-9 px-3 mt-2 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+          <label class="ui-label">发布平台</label>
+          <select id="fPlatform" class="ui-select"></select>
+          <input id="fPlatformCustom" type="text" placeholder="输入平台名称" class="hidden ui-input mt-2" />
         </div>
         <div>
-          <label id="fSpaceLabel" class="block text-[12px] text-ink-2 mb-1.5">目标社区</label>
-          <input id="fSpace" type="text" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
-          <div id="fSpaceHint" class="text-[11px] text-ink-3 mt-1 leading-snug"></div>
+          <label id="fSpaceLabel" class="ui-label">目标社区</label>
+          <input id="fSpace" type="text" class="ui-input" />
+          <div id="fSpaceHint" class="text-[11px] text-ink-3 mt-1.5 leading-snug"></div>
         </div>
       </div>
 
       <!-- 回复任务 -->
       <div id="replyFields" class="space-y-4">
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">内容标题 <span class="text-ink-3">（选填）</span></label>
-          <input id="fTitle" type="text" placeholder="原帖标题" class="w-full h-9 px-3 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+          <label class="ui-label">内容标题 <span class="text-ink-3 font-normal">（选填）</span></label>
+          <input id="fTitle" type="text" placeholder="原帖标题" class="ui-input" />
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">需要回复的内容 <span class="text-bad">*</span></label>
-          <textarea id="fBody" rows="5" placeholder="粘贴需要回复的提问、帖子或评论…" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
-          <div class="flex items-center gap-3 mt-2">
-            <label for="fFile" class="text-[12px] text-ink-2 hover:text-primary cursor-pointer flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5"></i> 上传截图识别</label>
+          <label class="ui-label">需要回复的内容 <span class="text-bad">*</span></label>
+          <textarea id="fBody" rows="5" placeholder="粘贴需要回复的提问、帖子或评论…" class="ui-textarea"></textarea>
+          <div class="flex items-center gap-3 mt-2.5">
+            <label for="fFile" class="text-[12px] text-ink-2 hover:text-primary cursor-pointer flex items-center gap-1.5 font-medium"><i data-lucide="image" class="w-3.5 h-3.5"></i> 上传截图识别</label>
             <input id="fFile" type="file" accept="image/*" class="hidden" />
             <span id="fileHint" class="text-[11px] text-ink-3"></span>
           </div>
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">其他评论与上下文 <span class="text-ink-3">（选填）</span></label>
-          <textarea id="fComments" rows="3" placeholder="每行一条评论" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+          <label class="ui-label">其他评论与上下文 <span class="text-ink-3 font-normal">（选填）</span></label>
+          <textarea id="fComments" rows="3" placeholder="每行一条评论" class="ui-textarea"></textarea>
         </div>
       </div>
 
       <!-- 创作任务 -->
       <div id="createFields" class="hidden space-y-4">
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">帖子主题 / 核心想法 <span class="text-bad">*</span></label>
-          <input id="cTopic" type="text" placeholder="例如：3 人团队如何管理客户跟进" class="w-full h-9 px-3 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+          <label class="ui-label">帖子主题 / 核心想法 <span class="text-bad">*</span></label>
+          <input id="cTopic" type="text" placeholder="例如：3 人团队如何管理客户跟进" class="ui-input" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-[12px] text-ink-2 mb-1.5">创作目的</label>
-            <select id="cGoal" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+            <label class="ui-label">创作目的</label>
+            <select id="cGoal" class="ui-select">
               <option>分享经验</option><option>建立专业认知</option><option>引导讨论</option><option>介绍产品</option>
             </select>
           </div>
           <div>
-            <label class="block text-[12px] text-ink-2 mb-1.5">期望篇幅</label>
-            <select id="cLength" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+            <label class="ui-label">期望篇幅</label>
+            <select id="cLength" class="ui-select">
               <option>简短</option><option selected>适中</option><option>详细</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">关键信息</label>
-          <textarea id="cPoints" rows="4" placeholder="希望传达的事实、数据或观点，每行一条" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+          <label class="ui-label">关键信息</label>
+          <textarea id="cPoints" rows="4" placeholder="希望传达的事实、数据或观点，每行一条" class="ui-textarea"></textarea>
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">参考内容 <span class="text-ink-3">（选填）</span></label>
-          <textarea id="cRefs" rows="3" placeholder="同平台表现较好的帖子或想参考的表达" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+          <label class="ui-label">参考内容 <span class="text-ink-3 font-normal">（选填）</span></label>
+          <textarea id="cRefs" rows="3" placeholder="同平台表现较好的帖子或想参考的表达" class="ui-textarea"></textarea>
         </div>
       </div>
     </div>
 
-    <div class="px-7 py-4 border-t border-line flex items-center gap-3">
+    <div class="px-7 py-4 border-t border-line flex items-center gap-3 bg-[#FAFBFD] rounded-b-2xl">
       <p id="taskAiHint" class="mr-auto text-[11.5px] text-warn hidden">尚未配置 AI 服务，提交后无法完成分析。</p>
-      <button data-action="close-task" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
-      <button data-action="submit-task" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">开始分析</button>
+      <button data-action="close-task" class="ui-btn ui-btn-secondary">取消</button>
+      <button data-action="submit-task" class="ui-btn ui-btn-primary">开始分析</button>
     </div>
   </div>
 </div>
 
 <!-- ========== 平台风格编辑 ========== -->
 <div id="styleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-  <div class="absolute inset-0 bg-primary/35" data-action="close-style"></div>
-  <div class="relative w-full max-w-[620px] bg-surface rounded-xl shadow-pop fade max-h-[88vh] overflow-y-auto">
-    <div class="px-7 pt-6 pb-4 flex items-start justify-between">
-      <h3 class="text-[17px] font-semibold" id="styleModalTitle">新建平台风格</h3>
-      <button data-action="close-style" class="w-8 h-8 -mr-2 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <div class="absolute inset-0 bg-primary/50 backdrop-blur-[2px]" data-action="close-style"></div>
+  <div class="relative w-full max-w-[620px] bg-surface rounded-2xl border border-line shadow-pop fade max-h-[90vh] overflow-y-auto">
+    <div class="px-7 pt-6 pb-5 flex items-start justify-between border-b border-line">
+      <div>
+        <div class="kicker mb-1.5">Platform Style</div>
+        <h3 class="text-[19px] font-bold tracking-[-0.02em] text-ink" id="styleModalTitle">新建平台风格</h3>
+      </div>
+      <button data-action="close-style" class="ui-icon-btn -mr-2"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
 
-    <div class="px-7 space-y-4">
-      <div class="grid grid-cols-2 gap-4">
+    <div class="px-7 py-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">平台</label>
-          <select id="sPlatform" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition"></select>
-          <input id="sPlatformCustom" type="text" placeholder="输入平台名称" class="hidden w-full h-9 px-3 mt-2 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition" />
+          <label class="ui-label">平台</label>
+          <select id="sPlatform" class="ui-select"></select>
+          <input id="sPlatformCustom" type="text" placeholder="输入平台名称" class="hidden ui-input mt-2" />
         </div>
         <div>
-          <label id="sSpaceLabel" class="block text-[12px] text-ink-2 mb-1.5">社区</label>
-          <input id="sSpace" type="text" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <label id="sSpaceLabel" class="ui-label">社区</label>
+          <input id="sSpace" type="text" class="ui-input" />
         </div>
       </div>
       <div>
-        <label class="block text-[12px] text-ink-2 mb-1.5">参考回复 <span class="text-bad">*</span></label>
-        <textarea id="sRefs" rows="5" placeholder="粘贴一条或多条符合该平台氛围的回复，每行一条" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none"></textarea>
+        <label class="ui-label">参考回复 <span class="text-bad">*</span></label>
+        <textarea id="sRefs" rows="5" placeholder="粘贴一条或多条符合该平台氛围的回复，每行一条" class="ui-textarea"></textarea>
       </div>
-      <button data-action="analyze-style" id="sAnalyzeBtn" class="w-full h-9 rounded-md border border-line text-[13px] text-primary hover:bg-hover transition flex items-center justify-center gap-1.5">
+      <button data-action="analyze-style" id="sAnalyzeBtn" class="ui-btn ui-btn-gold w-full">
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI 提炼表达特点
       </button>
 
       <div id="sResult" class="hidden space-y-4 pt-1">
         <div>
-          <div class="text-[12px] text-ink-2 mb-2">表达特点</div>
+          <div class="ui-label">表达特点</div>
           <div id="sTags" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div>
-          <div class="text-[12px] text-ink-2 mb-2">风格说明</div>
-          <textarea id="sSummary" rows="3" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] focus:border-primary transition resize-none"></textarea>
+          <div class="ui-label">风格说明</div>
+          <textarea id="sSummary" rows="3" class="ui-textarea"></textarea>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-[12px] text-ink-2 mb-1.5">正式程度</label>
-            <select id="sFormality" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+            <label class="ui-label">正式程度</label>
+            <select id="sFormality" class="ui-select">
               <option>口语化</option><option>半正式</option><option>正式</option>
             </select>
           </div>
           <div>
-            <label class="block text-[12px] text-ink-2 mb-1.5">长度偏好</label>
-            <select id="sLength" class="w-full h-9 px-3 rounded-md border border-line text-[13px] bg-white focus:border-primary transition">
+            <label class="ui-label">长度偏好</label>
+            <select id="sLength" class="ui-select">
               <option>简短</option><option>适中</option><option>详细</option>
             </select>
           </div>
         </div>
-        <p class="text-[11px] text-ink-3">参考样本越多，风格判断越可靠。</p>
+        <p class="text-[11px] text-ink-3">参考样本越多，判断越准。</p>
       </div>
     </div>
 
-    <div class="px-7 py-4 mt-2 border-t border-line flex justify-end gap-2">
-      <button data-action="close-style" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
-      <button data-action="save-style" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">保存</button>
+    <div class="px-7 py-4 border-t border-line flex justify-end gap-2 bg-[#FAFBFD] rounded-b-2xl">
+      <button data-action="close-style" class="ui-btn ui-btn-secondary">取消</button>
+      <button data-action="save-style" class="ui-btn ui-btn-primary">保存</button>
     </div>
   </div>
 </div>
@@ -406,9 +520,9 @@ const DEMO_TASKS = [
       risks: ['该子版块对产品推荐非常敏感，不要提及自家产品']
     },
     replies: [
-      { name: '先给结论', angle: '直接回答是否该付费', risk: '该子版块反感推销，不要补充任何产品推荐', content: "At three people, you probably don't need a CRM yet. A shared sheet with a status column plus calendar reminders covers most of it — the habit of logging every follow-up matters more than the tool.\n\nThe signal to upgrade is specific: leads start slipping, or you can't see a deal's status in one place. Until that happens, keep it boring and spend the time on customers." },
-      { name: '先接住困惑', angle: '回应「工具都很臃肿」的感受', risk: '', content: "Totally fair question — these tools feel bloated because they're built for bigger teams. You're not wrong to hesitate.\n\nStart with a sheet and reminders. Upgrade only when something specific breaks: a missed follow-up, or a deal you can't see clearly. Buying a CRM before you have that problem mostly buys you admin work." },
-      { name: '换个角度', angle: '把选型问题还原成流程问题', risk: '', content: "Reframe it: this is a process question, not a tool question. If your follow-up process is unclear, no CRM fixes it. If it's clear, a sheet works fine.\n\nPick the simplest thing you'll actually use daily, and revisit in a quarter. Most small teams don't have a CRM problem, they have a 'nobody owns the follow-up' problem." }
+      { name: '先给结论', angle: '直接回答是否该付费', risk: '该子版块反感推销，不要补充任何产品推荐', content: "At three people, you probably don't need a CRM yet. A shared sheet with a status column plus calendar reminders covers most of it — the habit of logging every follow-up matters more than the tool.\n\nThe signal to upgrade is specific: leads start slipping, or you can't see a deal's status in one place. Until that happens, keep it boring and spend the time on customers.", zh: "三个人规模的时候，你大概还不需要 CRM。一张带状态列的共享表格，加上日历提醒，就能覆盖大部分需求——记录每次跟进的习惯比工具本身更重要。\n\n该升级的信号很具体：线索开始漏掉，或者你没法在一个地方看清某笔交易的进展。在这之前，保持简单，把时间花在客户身上。" },
+      { name: '先接住困惑', angle: '回应「工具都很臃肿」的感受', risk: '', content: "Totally fair question — these tools feel bloated because they're built for bigger teams. You're not wrong to hesitate.\n\nStart with a sheet and reminders. Upgrade only when something specific breaks: a missed follow-up, or a deal you can't see clearly. Buying a CRM before you have that problem mostly buys you admin work.", zh: "这个问题问得很合理——这些工具之所以显得臃肿，是因为它们是按更大团队的需求做的。你犹豫并没有错。\n\n先用表格加提醒起步。只有当具体的东西出问题时再升级：漏掉一次跟进，或者某笔交易看不清状态。在还没出现这种问题之前买 CRM，基本只是给自己买来一堆录入工作。" },
+      { name: '换个角度', angle: '把选型问题还原成流程问题', risk: '', content: "Reframe it: this is a process question, not a tool question. If your follow-up process is unclear, no CRM fixes it. If it's clear, a sheet works fine.\n\nPick the simplest thing you'll actually use daily, and revisit in a quarter. Most small teams don't have a CRM problem, they have a 'nobody owns the follow-up' problem.", zh: "换个角度看：这是流程问题，不是工具问题。如果你的跟进流程本身不清楚，再好的 CRM 也修不好。如果流程清楚，一张表格就够用。\n\n挑一个你真的会每天用的最简单方案，一个季度后再回头看。大多数小团队不是有 CRM 问题，而是有「没人对跟进负责」的问题。" }
     ],
     review: { planIndex: 0, items: [
       { name: '相关性', status: '通过', reason: '正面回答了是否需要付费 CRM' },
@@ -446,9 +560,9 @@ const DEMO_TASKS = [
       risks: ['Quora 对带链接的自我推广审核较严，正文不要放产品链接']
     },
     replies: [
-      { name: '结论先行', angle: '先给可复用的结论', risk: '', content: "The short answer: at ten customers, the system matters far more than the software.\n\nThree things worked for us. First, one shared sheet where every customer has a row and a next step — no exceptions. Second, a 30-minute Friday review where we only look at rows that haven't moved. Third, treating two weeks of silence as a warning sign rather than a neutral state.\n\nThe exception is worth mentioning: we tried a proper CRM at month four and abandoned it. The tool wasn't the problem — we hadn't earned the discipline yet." },
-      { name: '场景开场', angle: '从一次具体的手忙脚乱切入', risk: '', content: "The moment we realised we had a problem wasn't a missed sale — it was not being able to answer \"where is this customer up to?\" without opening three tabs.\n\nSo we built the smallest thing that fixed it: one sheet, one next-step column, one weekly review. Nothing fancy, but it made the state of every relationship visible.\n\nThat's the part I'd repeat: visibility first, tooling later." },
-      { name: '反常识切入', angle: '挑战「客户多才需要系统」的假设', risk: '语气偏个人经验，注意不要把数字写成效果承诺', content: "The part nobody warns you about: with ten customers, the risk isn't losing track of them — it's that you stop noticing when one goes quiet.\n\nWhat helped us was boring. Every customer got a row. Every row got one next step with a date. On Fridays we only looked at the rows that hadn't moved in two weeks.\n\nWe tried a real CRM at month four and dropped it. Not because the tool was bad, but because we hadn't built the habit it was supposed to support. Ten customers don't need a system that scales. They need one that survives a busy week." }
+      { name: '结论先行', angle: '先给可复用的结论', risk: '', content: "The short answer: at ten customers, the system matters far more than the software.\n\nThree things worked for us. First, one shared sheet where every customer has a row and a next step — no exceptions. Second, a 30-minute Friday review where we only look at rows that haven't moved. Third, treating two weeks of silence as a warning sign rather than a neutral state.\n\nThe exception is worth mentioning: we tried a proper CRM at month four and abandoned it. The tool wasn't the problem — we hadn't earned the discipline yet.", zh: "简短的回答：客户只有十个的时候，体系比软件重要得多。\n\n有三件事对我们有效。第一，一张共享表格，每个客户一行，每行都有一个下一步——没有例外。第二，周五花 30 分钟复盘，只看那些没有进展的行。第三，把两周的沉默当成警示信号，而不是中性的状态。\n\n还有一个例外值得一提：我们在第四个月试过一套正式的 CRM，后来放弃了。问题不在工具——是我们还没养成它需要的那份自律。" },
+      { name: '场景开场', angle: '从一次具体的手忙脚乱切入', risk: '', content: "The moment we realised we had a problem wasn't a missed sale — it was not being able to answer \"where is this customer up to?\" without opening three tabs.\n\nSo we built the smallest thing that fixed it: one sheet, one next-step column, one weekly review. Nothing fancy, but it made the state of every relationship visible.\n\nThat's the part I'd repeat: visibility first, tooling later.", zh: "我们意识到出问题的那一刻，不是因为丢了一单，而是因为不打开三个标签页就回答不了「这个客户现在到哪一步了？」\n\n所以我们做了最小的修补：一张表格、一列下一步、一次每周复盘。没什么花哨的，但它让每段客户关系的状态都变得可见。\n\n这一点我会重复做：先让状态可见，再谈工具。" },
+      { name: '反常识切入', angle: '挑战「客户多才需要系统」的假设', risk: '语气偏个人经验，注意不要把数字写成效果承诺', content: "The part nobody warns you about: with ten customers, the risk isn't losing track of them — it's that you stop noticing when one goes quiet.\n\nWhat helped us was boring. Every customer got a row. Every row got one next step with a date. On Fridays we only looked at the rows that hadn't moved in two weeks.\n\nWe tried a real CRM at month four and dropped it. Not because the tool was bad, but because we hadn't built the habit it was supposed to support. Ten customers don't need a system that scales. They need one that survives a busy week.", zh: "没人提醒你的一点是：客户只有十个时，风险不在于跟丢他们，而在于某个客户安静下来时你没注意到。\n\n帮到我们的办法很枯燥。每个客户一行，每行配一个有日期的下一步。周五我们只看两周没有动静的那些行。\n\n我们在第四个月试过一套真正的 CRM，后来放弃了。不是工具不好，而是我们还没建立起它本该支撑的习惯。十个客户需要的不是一套能扩张的系统，而是一套能扛过忙碌一周的系统。" }
     ],
     review: { planIndex: 0, items: [
       { name: '相关性', status: '通过', reason: '围绕小团队客户管理展开' },
@@ -604,6 +718,21 @@ const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const platOf = (id) => PLATFORMS.find((p) => p.id === id) || PLATFORMS[0];
 const pName = (t) => (t.platform === 'other' ? (t.platformName || '其他平台') : platOf(t.platform).name);
+
+function whenText(t) {
+  if (!t.createdTs) return t.createdAt || '';
+  const diff = Date.now() - t.createdTs;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return '刚刚';
+  if (mins < 60) return mins + ' 分钟前';
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return hours + ' 小时前';
+  const days = Math.floor(hours / 24);
+  if (days === 1) return '昨天';
+  if (days < 7) return days + ' 天前';
+  const d = new Date(t.createdTs);
+  return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+}
 const styleLabel = (s) => (s.platform === 'other' ? (s.platformName || '其他平台') + ' · ' + s.space : platOf(s.platform).name + ' · ' + s.space);
 const taskOf = (id) => TASKS.find((t) => t.id === id);
 const styleOf = (id) => STYLES.find((s) => s.id === id);
@@ -624,10 +753,10 @@ function langOf(t) {
 
 function toast(msg) {
   const el = $('#toast');
-  el.className = 'fixed bottom-6 right-8 z-[60] fade';
-  el.innerHTML = `<div class="bg-primary text-white text-[12.5px] rounded-md shadow-pop px-4 py-2.5">${esc(msg)}</div>`;
+  el.className = 'fixed bottom-6 right-6 sm:right-8 z-[60] fade';
+  el.innerHTML = `<div class="bg-primary text-white text-[12.5px] font-medium rounded-lg shadow-pop px-4 py-2.5 border border-white/10">${esc(msg)}</div>`;
   clearTimeout(el._t);
-  el._t = setTimeout(() => { el.className = 'fixed bottom-6 right-8 z-[60] hidden'; }, 2400);
+  el._t = setTimeout(() => { el.className = 'fixed bottom-6 right-6 sm:right-8 z-[60] hidden'; }, 2400);
 }
 
 function dot(status, size = 'w-1.5 h-1.5') {
@@ -651,11 +780,11 @@ function sizeLabel(text) {
 
 function stagePill(t) {
   const map = {
-    replied: ['已生成', 'text-ok', 'bg-ok-bg'],
-    error: ['失败', 'text-bad', 'bg-bad-bg'],
+    replied: ['已生成', '#256B4C', '#E6F0EA'],
+    error: ['失败', '#993B3B', '#F8EBEB'],
   };
-  const item = map[t.stage] || ['待生成', 'text-warn', 'bg-warn-bg'];
-  return `<span class="inline-flex items-center h-[22px] px-2 rounded-full text-[11px] font-medium ${item[1]} ${item[2]}">${item[0]}</span>`;
+  const item = map[t.stage] || ['待生成', '#8F5518', '#F8F0E0'];
+  return `<span class="pill" style="background:${item[2]};color:${item[1]}"><span class="w-1.5 h-1.5 rounded-full" style="background:${item[1]}"></span>${item[0]}</span>`;
 }
 
 function stageLabel(t) {
@@ -663,6 +792,53 @@ function stageLabel(t) {
   if (t.stage === 'replied') return '已生成';
   if (t.stage === 'error') return '分析失败';
   return '待生成';
+}
+
+/* ==================== 平台与标签 ==================== */
+const PLATFORM_ICON = {
+  reddit: ['message-circle', '#D9663A', '#FCF0E9'],
+  quora: ['circle-help', '#B02A26', '#FBEDEC'],
+  x: ['hash', '#1D2A39', '#EEF2F6'],
+  hackernews: ['terminal', '#C46A16', '#FBF1E3'],
+  producthunt: ['rocket', '#D5522F', '#FBEFE9'],
+  indiehackers: ['briefcase', '#0E7C66', '#E7F2EF'],
+  linkedin: ['linkedin', '#0A66C2', '#EAF2FB'],
+  facebook: ['facebook', '#1877F2', '#EAF1FC'],
+  discord: ['gamepad-2', '#5865F2', '#EEEFFD'],
+  other: ['globe', '#5B6B80', '#F1F4F8'],
+};
+
+function platformChip(t, size = 32) {
+  const meta = PLATFORM_ICON[t.platform] || PLATFORM_ICON.other;
+  return `<span class="plat-chip" style="width:${size}px;height:${size}px;background:${meta[2]}"><i data-lucide="${meta[0]}" class="w-[17px] h-[17px]" style="color:${meta[1]}"></i></span>`;
+}
+
+function analysisTags(t) {
+  const tags = [];
+  const v = t.analysis && t.analysis.value;
+  if (v === '高') tags.push(['高相关性', '#256B4C', '#E6F0EA']);
+  else if (v === '中') tags.push(['中等相关', '#8F5518', '#F8F0E0']);
+  else if (v === '低') tags.push(['一般相关', '#42536A', '#EEF2F7']);
+  if (t.analysis && (t.analysis.risks || []).length) tags.push(['有风险提醒', '#993B3B', '#F8EBEB']);
+  return tags;
+}
+
+function tagHtml(tag) {
+  return `<span class="tag" style="background:${tag[2]};color:${tag[1]}">${esc(tag[0])}</span>`;
+}
+
+function detectPlatform(text) {
+  const l = String(text || '').toLowerCase();
+  if (l.includes('reddit.com') || /\br\//.test(l)) return 'reddit';
+  if (l.includes('quora.com')) return 'quora';
+  if (l.includes('ycombinator.com')) return 'hackernews';
+  if (l.includes('producthunt.com')) return 'producthunt';
+  if (l.includes('indiehackers.com')) return 'indiehackers';
+  if (l.includes('linkedin.com')) return 'linkedin';
+  if (l.includes('facebook.com')) return 'facebook';
+  if (l.includes('discord')) return 'discord';
+  if (l.includes('x.com') || l.includes('twitter.com')) return 'x';
+  return 'reddit';
 }
 
 /* ==================== API ==================== */
@@ -722,13 +898,17 @@ let firstRenderDone = false;
 function setView(v) {
   state.view = v;
   $$('.nav-item').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
-  const crumbs = { workbench: '工作台', task: '内容任务', history: '历史记录', settings: '品牌与平台' };
+  $$('.mnav-item').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+  const crumbs = { workbench: '工作台', task: '讨论分析与回复', history: '历史记录', settings: '品牌设置', help: '帮助中心', preferences: '设置' };
   const t = taskOf(state.taskId);
-  $('#crumb').innerHTML = v === 'task' && t
-    ? `<span class="text-ink-3">内容任务 /</span> <span class="text-ink-2">${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}</span>`
-    : `<span class="text-ink-3">${crumbs[v] || ''}</span>`;
+  const crumb = $('#crumb');
+  if (crumb) {
+    crumb.innerHTML = v === 'task' && t
+      ? `<span class="text-ink-3">讨论分析与回复 /</span> <span class="text-ink-2">${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}</span>`
+      : `<span class="text-ink-3">${crumbs[v] || ''}</span>`;
+  }
 
-  const views = { workbench: renderWorkbench, task: renderTask, history: renderHistory, settings: renderSettings };
+  const views = { workbench: renderWorkbench, task: renderTask, history: renderHistory, settings: renderSettings, help: renderHelp, preferences: renderPreferences };
   const el = $('#view');
   el.innerHTML = (state.demoMode ? demoBanner() : '') + (views[v] || renderWorkbench)();
   if (firstRenderDone) { el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
@@ -745,15 +925,15 @@ function refreshTask() {
 function demoBanner() {
   if (!state.demoMode) return '';
   return `
-  <div class="max-w-[1080px] mb-6 rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3" style="border-color:#E7D9BD;background:#FAF6ED">
+  <div class="max-w-[1200px] mx-auto mb-4 rounded-xl border px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2.5" style="border-color:#E7D9BD;background:#FBF7EE">
     <div class="flex items-start gap-2.5 min-w-0">
-      <i data-lucide="flask-conical" class="w-4 h-4 mt-0.5 shrink-0" style="color:#8F6F35"></i>
+      <i data-lucide="flask-conical" class="w-4 h-4 mt-0.5 shrink-0" style="color:#8A6A2F"></i>
       <div class="min-w-0">
-        <div class="text-[12.5px] font-medium" style="color:#6F5525">演示数据</div>
-        <p class="text-[11.5px] leading-relaxed" style="color:#7A6335">品牌资料、平台风格、讨论与分析结果为预置样例；点击重新生成、翻译或新建任务时会调用真实 AI。演示中的修改不会保存。</p>
+        <div class="text-[12.5px] font-semibold" style="color:#6F5525">演示数据</div>
+        <p class="text-[11.5px] leading-relaxed" style="color:#7A6335">品牌、风格与讨论为预置样例；生成、翻译会调用真实 AI，修改不会保存。</p>
       </div>
     </div>
-    <button data-action="exit-demo" class="sm:ml-auto shrink-0 h-8 px-3 rounded-md bg-white border border-line text-[12px] text-primary hover:bg-hover transition">退出演示</button>
+    <button data-action="exit-demo" class="sm:ml-auto shrink-0 self-start sm:self-auto ui-btn ui-btn-secondary ui-btn-sm bg-white">退出演示</button>
   </div>`;
 }
 
@@ -781,119 +961,106 @@ function exitDemo() {
 function renderWorkbench() {
   const analyzed = TASKS.filter((t) => t.analysis).length;
   const generated = TASKS.filter((t) => (t.replies || []).length).length;
-  const fav = TASKS.filter((t) => t.favorite).length;
+  const covered = new Set(TASKS.map((t) => (t.space ? t.platform + '|' + t.space : 'p|' + t.platform))).size;
   const pending = TASKS.filter((t) => !(t.replies || []).length).length;
-  const empty = TASKS.length === 0;
-  const demoPill = (t) => (t.demo ? '<span class="inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : '');
-  const demoEntry = '<button data-action="enter-demo" class="h-9 px-4 rounded-md border border-line bg-surface text-[13px] text-primary hover:bg-hover transition">查看演示数据</button>';
+  const recentTasks = TASKS.filter((t) => t.analysis).slice(0, 5);
+  const stats = [
+    ['累计分析', analyzed, '条', 'message-square-text'],
+    ['回复生成', generated, '条', 'send'],
+    ['覆盖社区', covered, '个', 'globe'],
+    ['待生成回复', pending, '条', 'clock-3'],
+  ];
 
-  const hero = empty && !state.demoMode ? `
-    <div class="bg-surface border border-line rounded-2xl shadow-card px-8 py-10 mb-6">
-      <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:#F3EFE7">
-        <i data-lucide="radar" class="w-5 h-5" style="color:#8F6F35"></i>
-      </div>
-      <h1 class="text-[26px] font-semibold tracking-tight">欢迎使用 COMMUNITY RADAR</h1>
-      <p class="text-[13.5px] text-ink-2 mt-2">你的海外社区运营助手已经准备就绪。</p>
-      <div class="flex flex-wrap items-center gap-2 mt-6">
-        <button data-action="new-task" data-type="reply" class="h-10 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
-        ${demoEntry}
-      </div>
-      <p class="text-[11.5px] text-ink-3 mt-5">无需注册。品牌资料与历史记录只保存在当前浏览器。</p>
-    </div>` : `
-    <div class="flex items-end justify-between mb-8">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#F3EFE7">
-          <i data-lucide="radar" class="w-[18px] h-[18px]" style="color:#8F6F35"></i>
-        </div>
-        <div>
-          <h1 class="text-[24px] font-semibold tracking-tight">工作台</h1>
-          <p class="text-[13px] text-ink-2 mt-1">${state.demoMode ? '演示模式 · 可体验真实 AI 分析与回复' : empty ? '海外社区运营助手已准备就绪。' : `共 ${TASKS.length} 条任务，${pending} 条待生成回复。`}</p>
-        </div>
-      </div>
-      ${state.demoMode ? '' : '<button data-action="enter-demo" class="text-[11.5px] text-ink-3 hover:text-primary transition">查看演示数据</button>'}
-    </div>`;
-
-  const quick = empty && !state.demoMode ? '' : `
-    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-5 mb-6">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-        <div class="flex-1">
-          <div class="text-[14px] font-medium">新建内容任务</div>
-          <p class="text-[12.5px] text-ink-2 mt-1">回复现有内容，或按主题创作新帖。支持文本粘贴与截图识别。</p>
-        </div>
-        <div class="flex gap-2">
-          <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">回复现有内容</button>
-          <button data-action="new-task" data-type="create" class="h-9 px-4 rounded-md border border-line text-[13px] text-primary hover:bg-hover transition">创作新帖子</button>
-        </div>
-      </div>
-    </div>`;
-
-  const recent = empty ? `
-    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-12 text-center">
-      <p class="text-[13px] text-ink-2">还没有内容任务</p>
-      <p class="text-[12px] text-ink-3 mt-1">新建一个任务开始，或先加载演示数据体验完整流程。</p>
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
-        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
-        ${demoEntry}
-      </div>
-    </div>` : `
-    <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
-      ${TASKS.slice(0, 8).map((t) => `
-        <button data-action="open-task" data-id="${t.id}" class="w-full text-left px-4 py-3.5 group hover:bg-hover/60 transition">
-          <div class="flex items-start gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="text-[13.5px] text-ink group-hover:text-primary transition truncate flex items-center gap-2">${demoPill(t)}<span class="truncate">${esc(t.title || '未命名内容')}</span></div>
-              <div class="flex items-center gap-2 mt-1.5 text-[11.5px] text-ink-3">
-                <span>${esc(pName(t))}</span>
-                ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
-                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-                <span>${t.type === 'create' ? '创作' : '回复'}</span>
-                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-                <span>${t.createdAt || '刚刚'}</span>
-              </div>
-            </div>
-            <span class="shrink-0 mt-0.5">${stagePill(t)}</span>
+  const brand = `
+    <div class="relative pb-5">
+      <svg class="brand-deco hidden sm:block" viewBox="0 0 340 130" fill="none" aria-hidden="true">
+        <path d="M6 122C86 32 218 2 334 26" stroke="#C4A15E" stroke-opacity=".28" stroke-width="1"/>
+        <path d="M46 132C124 58 236 32 338 52" stroke="#C4A15E" stroke-opacity=".16" stroke-width="1"/>
+        <circle cx="292" cy="34" r="3" fill="#C4A15E" fill-opacity=".35"/>
+        <circle cx="62" cy="98" r="2" fill="#C4A15E" fill-opacity=".3"/>
+      </svg>
+      <div class="relative flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" class="shrink-0" aria-hidden="true">
+            <rect x="5" y="27" width="7.5" height="13" rx="3.75" fill="#C4A15E" opacity=".42"/>
+            <rect x="16.5" y="19" width="7.5" height="21" rx="3.75" fill="#C4A15E" opacity=".7"/>
+            <rect x="28" y="9" width="7.5" height="31" rx="3.75" fill="#C4A15E"/>
+            <circle cx="40.5" cy="11" r="2.5" fill="#C4A15E" opacity=".55"/>
+          </svg>
+          <div class="min-w-0">
+            <h1 class="brand-title">COMMUNITY RADAR</h1>
+            <p class="text-[12.5px] text-ink-2 mt-1">洞察海外社区，生成高质量的品牌回复</p>
           </div>
-        </button>`).join('')}
+        </div>
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
+          ${state.demoMode ? '' : '<button data-action="enter-demo" class="w-9 h-9 rounded-full border border-[#E2E7EF] bg-white flex items-center justify-center text-ink-2 hover:bg-[#F6F8FB] transition" title="查看演示数据"><i data-lucide="flask-conical" class="w-4 h-4"></i></button>'}
+          <button data-action="notify" class="w-9 h-9 rounded-full border border-[#E2E7EF] bg-white flex items-center justify-center text-ink-2 hover:bg-[#F6F8FB] transition" title="通知"><i data-lucide="bell" class="w-4 h-4"></i></button>
+          <button data-action="open-account" class="w-9 h-9 rounded-full flex items-center justify-center text-white hover:opacity-90 transition" style="background:#0F2540" title="账户设置"><i data-lucide="user" class="w-4 h-4"></i></button>
+        </div>
+      </div>
     </div>`;
 
-  const activity = empty ? `
-    <p class="text-[12.5px] text-ink-3">暂无操作记录。</p>` : `
-    <div class="space-y-3.5">
-      ${TASKS.slice(0, 4).map((t) => `
-        <div class="text-[12.5px] leading-snug">
-          <div class="text-ink-2">${(t.replies || []).length ? '为' : '分析了'} ${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''} ${(t.replies || []).length ? '生成回复' : '的讨论'}</div>
-          <div class="text-[11px] text-ink-3 mt-0.5">${t.createdAt || '刚刚'}</div>
+  const quickBar = `
+    <div class="quick-bar mb-5">
+      <i data-lucide="link-2" class="w-4 h-4 text-ink-3 shrink-0"></i>
+      <input id="quickInput" class="quick-input" placeholder="粘贴社区讨论内容…" autocomplete="off" />
+      <button data-action="quick-start" class="ui-btn ui-btn-primary h-[42px] px-4 shrink-0">
+        <i data-lucide="sparkles" class="w-4 h-4" style="color:#D9BE86"></i>开始分析<i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>`;
+
+  const statCards = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      ${stats.map(([label, value, unit, icon]) => `
+        <div class="stat-card px-4 py-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:#F3F6FA"><i data-lucide="${icon}" class="w-4 h-4 text-ink-3"></i></span>
+            <span class="text-[12px] font-medium text-ink-2 truncate">${label}</span>
+          </div>
+          <div class="mt-3.5 flex items-baseline gap-1.5 tnum">
+            <span class="stat-num text-ink">${value}</span>
+            <span class="text-[11.5px] font-medium text-ink-3">${unit}</span>
+          </div>
         </div>`).join('')}
+    </div>`;
+
+  const recent = recentTasks.length ? recentTasks.map((t) => `
+    <button data-action="open-task" data-id="${t.id}" class="recent-row w-full text-left group">
+      ${platformChip(t, 32)}
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 min-w-0">
+          ${t.demo ? '<span class="tag" style="background:#F7F1E3;color:#8A6A2F">演示</span>' : ''}
+          <span class="text-[13.5px] font-semibold text-ink truncate group-hover:text-primary transition">${esc(t.title || '未命名内容')}</span>
+        </div>
+        <div class="sm:hidden text-[11px] text-ink-3 mt-0.5 truncate">${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}</div>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+        ${analysisTags(t).slice(0, 2).map(tagHtml).join('')}
+      </div>
+      <span class="hidden md:block w-[72px] text-right text-[11.5px] text-ink-3 shrink-0">${whenText(t)}</span>
+      <i data-lucide="chevron-right" class="w-4 h-4 text-[#B9C5D5] shrink-0 group-hover:text-primary transition"></i>
+    </button>`).join('') : `
+    <div class="px-5 py-12 text-center border-t border-[#EEF1F6]">
+      <div class="w-11 h-11 rounded-full mx-auto flex items-center justify-center mb-3.5" style="background:#F3F6FA"><i data-lucide="inbox" class="w-5 h-5 text-ink-3"></i></div>
+      <p class="text-[13px] font-semibold text-ink">暂无分析记录</p>
+      <p class="text-[12px] text-ink-3 mt-1">粘贴一条讨论，开始第一次分析。</p>
+      <div class="flex items-center justify-center gap-2 mt-5">
+        <button data-action="new-task" data-type="reply" class="ui-btn ui-btn-primary ui-btn-sm">新建内容任务</button>
+        ${state.demoMode ? '' : '<button data-action="enter-demo" class="ui-btn ui-btn-secondary ui-btn-sm">查看演示数据</button>'}
+      </div>
     </div>`;
 
   return `
-  <div class="max-w-[1080px]">
-    ${hero}
-    ${quick}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
-      ${[['累计分析', analyzed, '条', 'bar-chart-3'], ['已生成内容', generated, '条', 'pen-line'], ['已收藏', fav, '条', 'bookmark']].map(([l, v, u, icon]) => `
-        <div class="bg-surface border border-line rounded-xl shadow-card px-5 py-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[12px] text-ink-2">${l}</span>
-            <i data-lucide="${icon}" class="w-4 h-4 text-ink-3"></i>
-          </div>
-          <div class="tnum text-[26px] font-semibold tracking-tight mt-2 text-ink">${v}<span class="text-[12px] font-medium text-ink-3 ml-1">${u}</span></div>
-        </div>`).join('')}
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_260px] gap-10">
-      <div>
-        <div class="flex items-baseline justify-between mb-4">
-          <h2 class="flex items-center gap-2 text-[15px] font-semibold"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近处理</h2>
-          <button data-view="history" class="text-[12px] text-ink-2 hover:text-primary transition">全部记录</button>
-        </div>
-        ${recent}
+  <div class="max-w-[1200px] mx-auto">
+    ${brand}
+    ${quickBar}
+    ${statCards}
+    <div class="panel overflow-hidden">
+      <div class="flex items-center px-5 py-3">
+        <h2 class="panel-title-lg"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>近期分析</h2>
+        <button data-view="history" class="ml-auto text-[12px] font-medium text-ink-2 hover:text-primary transition inline-flex items-center gap-1">查看全部 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
       </div>
-
-      <div>
-        <h2 class="flex items-center gap-2 text-[15px] font-semibold mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>最近操作</h2>
-        ${activity}
-      </div>
+      ${recent}
     </div>
   </div>`;
 }
@@ -905,11 +1072,11 @@ function aiNotice() {
     ? `AI 接口当前不可用（${esc(state.api.error)}），暂时无法产生新的 AI 结果。`
     : '当前无法产生新的 AI 结果，请先配置服务端 AI 密钥。';
   return `
-  <div class="mb-6 px-4 py-3.5 rounded-lg border flex items-start gap-3" style="border-color:#EADFCB;background:#FAF7F0">
+  <div class="mb-6 px-4 py-3.5 rounded-xl border flex items-start gap-3" style="border-color:#EADFCB;background:#FBF7EE">
     <i data-lucide="triangle-alert" class="w-4 h-4 mt-0.5 shrink-0" style="color:#B4762F"></i>
     <div class="min-w-0">
-      <div class="text-[13px] font-medium" style="color:#7A5A22">尚未配置 AI 服务</div>
-      <p class="text-[12.5px] text-ink-2 mt-1 leading-relaxed">${detail} 在服务端设置环境变量 <span class="tnum">AI_API_KEY</span>（可选 <span class="tnum">AI_BASE_URL</span>、<span class="tnum">AI_MODEL</span>）后重启服务即可使用。</p>
+      <div class="text-[13px] font-semibold" style="color:#7A5A22">尚未配置 AI 服务</div>
+      <p class="text-[12.5px] text-ink-2 mt-1 leading-relaxed">${detail} 在服务端配置 <span class="tnum font-medium">AI_API_KEY</span> 后重启服务。</p>
     </div>
   </div>`;
 }
@@ -921,19 +1088,23 @@ function renderTask() {
 
   const head = renderTaskHead(t);
   if (!t.analysis) {
-    return `<div class="max-w-[1120px]">
+    return `<div class="max-w-[1200px] mx-auto">
       ${head}
       ${aiNotice()}
-      ${renderAnalysisError(t)}
-      ${renderDiscussion(t)}
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        ${renderSourcePanel(t)}
+        ${renderAnalysisError(t)}
+      </div>
     </div>`;
   }
 
-  return `<div class="max-w-[1120px]">
+  return `<div class="max-w-[1200px] mx-auto">
     ${head}
     ${aiNotice()}
-    ${renderDiscussion(t)}
-    ${renderReplyPanel(t)}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+      ${renderSourcePanel(t)}
+      ${renderAiPanel(t)}
+    </div>
     ${renderReview(t)}
     ${renderAnalysis(t)}
   </div>`;
@@ -941,46 +1112,195 @@ function renderTask() {
 
 function renderTaskHead(t) {
   return `
-  <div class="flex items-start gap-4 mb-6">
+  <div class="flex items-center gap-3 mb-4">
+    <button data-view="workbench" class="ui-icon-btn shrink-0" title="返回工作台"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
     <div class="min-w-0 flex-1">
       <div class="flex items-center gap-2 text-[11.5px] text-ink-2 flex-wrap">
-        <span class="font-medium text-primary">${esc(pName(t))}</span>
-        ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span>${esc(t.space)}</span>` : ''}
-        <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
+        <span class="font-semibold" style="color:#0F2540">${esc(pName(t))}</span>
+        ${t.space ? `<span class="w-1 h-1 rounded-full bg-[#C3CDDB]"></span><span class="truncate">${esc(t.space)}</span>` : ''}
+        <span class="w-1 h-1 rounded-full bg-[#C3CDDB]"></span>
         <span>${t.type === 'create' ? '创作任务' : '回复任务'}</span>
-        ${t.demo ? '<span class="ml-1 inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : ''}
+        ${t.demo ? '<span class="tag" style="background:#F7F1E3;color:#8A6A2F">演示</span>' : ''}
       </div>
-      <h1 class="text-[22px] font-semibold tracking-tight leading-snug mt-2 text-primary">${esc(t.title || '未命名内容')}</h1>
     </div>
-    <div class="flex items-center gap-1 shrink-0">
-      <button data-action="fav" data-id="${t.id}" class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-hover transition ${t.favorite ? 'text-gold' : 'text-ink-3'}">
-        <i data-lucide="star" class="w-4 h-4 ${t.favorite ? 'fill-gold' : ''}"></i>
-      </button>
-      <button data-action="new-task" class="h-8 px-3 rounded-md border border-line text-[12.5px] hover:bg-hover transition flex items-center gap-1.5">
-        <i data-lucide="plus" class="w-3.5 h-3.5"></i> 新建
-      </button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button data-action="fav" data-id="${t.id}" class="ui-icon-btn ${t.favorite ? 'text-gold' : ''}" title="${t.favorite ? '取消收藏' : '收藏'}"><i data-lucide="star" class="w-4 h-4 ${t.favorite ? 'fill-gold' : ''}"></i></button>
+      <button data-action="new-task" class="ui-btn ui-btn-secondary ui-btn-sm"><i data-lucide="plus" class="w-3.5 h-3.5"></i> 新建</button>
     </div>
   </div>`;
+}
+
+function renderSourcePanel(t) {
+  const comments = t.comments || [];
+  const open = state.commentsOpen;
+  const trans = t.showTranslated && t.trans ? t.trans : null;
+  const actionLabel = t.transLoading ? '翻译中…' : t.showTranslated ? '查看原文' : t.transError ? '重试翻译' : '翻译';
+  const transBtn = t.type === 'reply' ? `
+    <button data-action="translate-discussion" ${t.transLoading ? 'disabled' : ''} class="ui-btn ui-btn-secondary ui-btn-sm ${t.transLoading ? 'cursor-wait' : ''}">
+      <i data-lucide="languages" class="w-3.5 h-3.5"></i>${actionLabel}
+    </button>` : '';
+
+  const body = t.type === 'reply' ? `
+    ${t.transLoading ? `<div class="mb-3 flex items-center gap-1.5 text-[11.5px] text-ink-3"><i data-lucide="loader-2" class="w-3 h-3 spin"></i>正在翻译正文与 ${comments.length} 条评论…</div>` : ''}
+    <p class="text-[14px] leading-[1.9] text-ink whitespace-pre-line">${esc((trans ? trans.body : t.body) || '—')}</p>
+    ${comments.length ? `
+      <div class="mt-5 rounded-lg border border-[#E6EAF1] bg-[#F8FAFC] overflow-hidden">
+        <div class="flex items-center gap-2 px-4 py-2.5">
+          <i data-lucide="message-square" class="w-3.5 h-3.5 text-ink-3"></i>
+          <span class="text-[12px] font-semibold text-ink-2">相关评论 <span class="tnum">${comments.length}</span></span>
+          <button data-action="toggle-comments" class="ml-auto text-[11.5px] font-medium text-ink-2 hover:text-primary transition inline-flex items-center gap-1">${open ? '收起' : '展开全部'} <i data-lucide="chevron-${open ? 'up' : 'down'}" class="w-3.5 h-3.5"></i></button>
+        </div>
+        ${open ? `<div class="px-4 pb-3.5 pt-3 border-t border-[#E9EEF5] space-y-3">${comments.map((c, i) => {
+          const initial = String(c.author || '?').replace(/^u\//, '').trim().charAt(0).toUpperCase() || '?';
+          return `<div class="flex gap-2.5">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[10.5px] font-semibold" style="background:#E8EEF7;color:#42536A">${esc(initial)}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-ink-2">${esc(c.author)}</div>
+              <p class="text-[12.5px] leading-relaxed text-ink-2 mt-0.5">${esc(trans && trans.comments[i] ? trans.comments[i].text : c.text)}</p>
+            </div>
+          </div>`;
+        }).join('')}</div>` : ''}
+      </div>` : ''}` : `
+    <dl class="mt-5 space-y-4">
+      <div class="flex gap-4"><dt class="w-[64px] shrink-0 text-[11.5px] font-semibold text-ink-3 mt-[2px]">创作目的</dt><dd class="text-[13.5px] text-ink">${esc(t.purpose || '—')}</dd></div>
+      <div class="flex gap-4"><dt class="w-[64px] shrink-0 text-[11.5px] font-semibold text-ink-3 mt-[2px]">关键信息</dt><dd class="min-w-0">${(t.keyPoints || []).length ? `<ul class="space-y-1.5">${t.keyPoints.map((p) => `<li class="text-[13.5px] text-ink flex gap-2"><span class="text-[#A9B7C9] shrink-0">·</span>${esc(p)}</li>`).join('')}</ul>` : '<span class="text-[13.5px] text-ink-3">未填写</span>'}</dd></div>
+      ${t.refs ? `<div class="flex gap-4"><dt class="w-[64px] shrink-0 text-[11.5px] font-semibold text-ink-3 mt-[2px]">参考内容</dt><dd class="text-[13px] text-ink-2 whitespace-pre-line leading-relaxed">${esc(t.refs)}</dd></div>` : ''}
+    </dl>`;
+
+  return `
+  <section class="panel overflow-hidden">
+    <div class="panel-head px-5">
+      <span class="panel-title-lg"><i data-lucide="${t.type === 'create' ? 'pen-line' : 'message-circle'}" class="w-4 h-4 text-ink-2"></i>${t.type === 'create' ? '创作信息' : '原始讨论'}</span>
+      ${trans ? `<span class="text-[10.5px] font-medium px-1.5 py-0.5 rounded border border-[#E2E7EF] bg-white text-ink-2">原文 ${esc(trans.language)}</span>` : ''}
+      <div class="ml-auto">${transBtn}</div>
+    </div>
+    <div class="px-5 py-5">
+      <div class="flex items-start gap-3">
+        ${platformChip(t, 36)}
+        <div class="min-w-0">
+          <h2 class="text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-ink">${esc(t.title || '未命名内容')}</h2>
+          <div class="text-[11.5px] text-ink-3 mt-1.5">${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}${whenText(t) ? ' · ' + esc(whenText(t)) : ''}</div>
+        </div>
+      </div>
+      ${t.transError ? `<div class="mt-4 flex items-center gap-2 text-[11.5px] text-bad">翻译失败：${esc(t.transError)}<button data-action="translate-discussion" class="underline underline-offset-2 font-medium">重试</button></div>` : ''}
+      <div class="mt-4">${body}</div>
+    </div>
+  </section>`;
+}
+
+function renderAiPanel(t) {
+  const busy = !!t.generating;
+  const plans = t.replies || [];
+  const noun = t.type === 'create' ? '帖子' : '回复';
+  const active = Math.min(Math.max(t.activePlan || 0, 0), Math.max(plans.length - 1, 0));
+  const p = plans[active] || null;
+  const settingsOpen = genSettingsOpen(t);
+  const status = busy ? ['生成中', '#8F5518', '#F8F0E0'] : plans.length ? ['已生成', '#256B4C', '#E6F0EA'] : ['待生成', '#42536A', '#EEF2F7'];
+  const showHeaderGen = plans.length > 0 || !settingsOpen;
+  const canTranslate = !!p && !busy && !isChineseLanguage(t);
+  const translateBtn = canTranslate ? `
+    <button data-action="${p.zh ? 'toggle-zh' : 'translate-plan'}" data-plan="${active}" ${p.zhLoading ? 'disabled' : ''} class="ui-btn ui-btn-ghost ui-btn-sm">
+      <i data-lucide="${p.zhLoading ? 'loader-2' : p.zh ? (p.zhOpen ? 'chevron-up' : 'chevron-down') : 'languages'}" class="w-3.5 h-3.5 ${p.zhLoading ? 'spin' : ''}"></i>
+      ${p.zhLoading ? '翻译中…' : p.zh ? (p.zhOpen ? '收起翻译' : '展开翻译') : p.zhError ? '重新翻译' : '翻译'}
+    </button>` : '';
+  const zhBlock = canTranslate && (p.zhLoading || (p.zh && p.zhOpen)) ? `
+    <div class="zh-box mt-3">
+      ${p.zhLoading ? `
+        <div class="flex items-center gap-2 text-[11.5px] text-ink-3">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 spin"></i> 正在翻译成中文…
+        </div>` : `
+        <div class="flex items-center gap-1.5 mb-1.5">
+          <i data-lucide="languages" class="w-3 h-3" style="color:#8A6A2F"></i>
+          <span class="text-[10px] font-bold tracking-[0.14em]" style="color:#8A6A2F">中文翻译</span>
+        </div>
+        <p class="text-[13px] leading-[1.9] text-ink-2 whitespace-pre-line">${esc(p.zh)}</p>`}
+    </div>` : '';
+
+  const tabs = plans.length ? `
+    <div class="px-5 pt-4 flex flex-wrap gap-1.5">
+      ${plans.map((pl, i) => `<button data-plan-tab="${i}" class="plan-tab ${i === active ? 'on' : ''} max-w-[180px] truncate">${esc(pl.name)}</button>`).join('')}
+    </div>` : '';
+
+  const content = busy ? `
+    <div class="px-5 py-5">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="loader-2" class="w-3.5 h-3.5 spin text-primary"></i>
+        <span id="genStatus" class="text-[12px] text-ink-2">${esc(t.genStatus || '正在连接模型…')}</span>
+      </div>
+      <div class="space-y-3">
+        <div class="skeleton h-3 rounded w-[94%]"></div>
+        <div class="skeleton h-3 rounded w-[88%]"></div>
+        <div class="skeleton h-3 rounded w-[91%]"></div>
+        <div class="skeleton h-3 rounded w-[70%]"></div>
+        <div class="skeleton h-3 rounded w-[84%] mt-5"></div>
+        <div class="skeleton h-3 rounded w-[58%]"></div>
+      </div>
+    </div>` : p ? `
+    ${tabs}
+    <div class="px-5 pt-4">
+      <textarea id="plan-active" data-plan-editor="${active}" rows="11" spellcheck="false" class="plan-editor" style="padding:0;min-height:210px">${esc(p.content)}</textarea>
+      ${p.risk ? `<div class="mt-3 flex items-start gap-2 rounded-md px-3 py-2" style="background:#FDF8EE"><i data-lucide="triangle-alert" class="w-3.5 h-3.5 mt-0.5 shrink-0" style="color:#B4762F"></i><span class="text-[11.5px] leading-snug" style="color:#8F5518">${esc(p.risk)}</span></div>` : ''}
+      ${canTranslate ? `
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        ${translateBtn}
+        ${p.zhError ? `<span class="inline-flex items-center gap-1 text-[11.5px]" style="color:#993B3B"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0"></i>${esc(p.zhError)}</span>` : ''}
+      </div>
+      ${zhBlock}` : ''}
+    </div>
+    <div class="px-5 py-3 border-t border-[#EDF0F5] bg-[#FBFCFE] flex items-center gap-2">
+      <i data-lucide="lightbulb" class="w-3.5 h-3.5 shrink-0" style="color:#8A6A2F"></i>
+      <span class="text-[11.5px] text-ink-3 truncate">基于当前讨论生成 · 仅供参考</span>
+      <span data-size="${active}" class="ml-auto text-[11px] text-ink-3 tnum shrink-0">${sizeLabel(p.content)}</span>
+      <button data-action="check-plan" data-plan="${active}" class="ui-btn ui-btn-ghost ui-btn-sm shrink-0"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 质检</button>
+    </div>` : settingsOpen ? '' : `
+    <div class="px-5 py-12 text-center">
+      <div class="w-11 h-11 rounded-full mx-auto flex items-center justify-center mb-3.5" style="background:#F3F6FA"><i data-lucide="sparkles" class="w-5 h-5 text-ink-3"></i></div>
+      <p class="text-[13px] font-semibold text-ink">还没有生成${noun}</p>
+      <p class="text-[12px] text-ink-3 mt-1">展开生成设置，调整参数后生成。</p>
+      <button data-action="toggle-settings" class="ui-btn ui-btn-primary ui-btn-sm mt-5"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> 配置并生成</button>
+    </div>`;
+
+  return `
+  <section class="panel overflow-hidden">
+    <div class="panel-head flex-wrap gap-x-2 px-5">
+      <span class="panel-title-lg"><i data-lucide="sparkles" class="w-4 h-4" style="color:#8A6A2F"></i>AI ${noun}建议</span>
+      <span class="pill" style="background:${status[2]};color:${status[1]}"><span class="w-1.5 h-1.5 rounded-full" style="background:${status[1]}"></span>${status[0]}</span>
+      <div class="ml-auto flex items-center gap-0.5">
+        ${showHeaderGen ? `<button data-action="generate" ${busy ? 'disabled' : ''} class="ui-btn ui-btn-ghost ui-btn-sm"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 ${busy ? 'spin' : ''}"></i>${busy ? '生成中' : plans.length ? '重新生成' : '生成'}</button>` : ''}
+        ${p ? `<button data-action="focus-editor" class="ui-btn ui-btn-ghost ui-btn-sm"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>编辑</button>
+        <button data-action="copy-plan" data-plan="${active}" class="ui-btn ui-btn-ghost ui-btn-sm"><i data-lucide="copy" class="w-3.5 h-3.5"></i>复制</button>` : ''}
+        <button data-action="toggle-settings" class="ui-icon-btn" title="生成设置"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    ${settingsOpen ? `<div class="px-5 py-4 border-b border-[#EDF0F5] bg-[#FAFBFD]">${renderParams(t, noun)}</div>` : ''}
+    ${t.genError ? `
+      <div class="mx-5 mt-4 flex items-start gap-2 rounded-lg px-3 py-2.5" style="background:#F8EBEB;border:1px solid #EBD5D5">
+        <i data-lucide="circle-alert" class="w-3.5 h-3.5 mt-0.5 shrink-0" style="color:#993B3B"></i>
+        <div class="text-[11.5px] leading-relaxed" style="color:#8A3A3A">${esc(t.genError)}</div>
+      </div>` : ''}
+    ${content}
+  </section>`;
 }
 
 function renderCore(t) {
   const a = t.analysis;
   const value = a.value || '中';
   return `
-  <section class="rounded-xl border border-line bg-surface px-7 py-6">
-    <div class="flex items-center gap-2">
-      <span class="w-1 h-1 rounded-full bg-gold"></span>
+  <section class="ui-card overflow-hidden">
+    <div class="flex flex-wrap items-center gap-3 px-6 py-3.5 border-b border-line bg-[#FBFCFE]">
       <span class="panel-title">AI 核心判断</span>
-      <div class="ml-auto flex items-baseline gap-2">
-        <span class="text-[11.5px] text-ink-2">${t.type === 'create' ? '推荐投入' : '参与价值'}</span>
-        <span class="text-[15px] font-semibold text-primary">${esc(value)}</span>
-        <span class="text-[11.5px] text-ink-2">${VALUE_NOTE[value] || ''}</span>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="text-[11.5px] text-ink-3">${t.type === 'create' ? '推荐投入' : '参与价值'}</span>
+        <span class="pill" style="background:#0F2540;color:#fff">${esc(value)}</span>
+        <span class="text-[11.5px] text-ink-3 hidden sm:inline">${VALUE_NOTE[value] || ''}</span>
       </div>
     </div>
-    <p class="mt-3 text-[17px] font-semibold leading-[1.65] text-primary max-w-[880px]">${esc(a.conclusion)}</p>
-    <div class="mt-3 flex gap-3">
-      <span class="text-[11.5px] text-ink-2 shrink-0 mt-[2px]">参与策略</span>
-      <p class="text-[13px] leading-[1.75] text-ink max-w-[880px]">${esc(a.strategy || '—')}</p>
+    <div class="px-6 py-5">
+      <p class="text-[18px] font-semibold leading-[1.6] tracking-[-0.01em] text-ink max-w-[900px]">${esc(a.conclusion)}</p>
+      <div class="mt-4 pt-4 border-t border-line flex gap-4">
+        <span class="text-[11.5px] font-semibold text-ink-3 shrink-0 mt-0.5 tracking-wide">参与策略</span>
+        <p class="text-[13.5px] leading-[1.8] text-ink-2 max-w-[900px]">${esc(a.strategy || '—')}</p>
+      </div>
     </div>
   </section>`;
 }
@@ -993,86 +1313,43 @@ function renderInsights(t) {
     ['讨论意图', a.intent],
   ];
   return `
-  <section class="mt-6 pt-5 border-t border-line">
-    <div class="flex items-center justify-between gap-4">
+  <section class="mt-4 ui-card overflow-hidden">
+    <div class="flex items-center justify-between gap-4 px-6 py-3.5 border-b border-line bg-[#FBFCFE]">
       <div class="flex items-center gap-2">
-        <span class="w-1 h-1 rounded-full bg-gold"></span>
         <span class="panel-title">关键洞察</span>
       </div>
-      <button data-action="toggle-detail" class="text-[12px] text-ink-2 hover:text-primary transition flex items-center gap-1">
+      <button data-action="toggle-detail" class="ui-btn ui-btn-ghost ui-btn-sm -mr-2">
         ${state.detailOpen ? '收起详细分析' : '展开详细分析'}
         <i data-lucide="chevron-${state.detailOpen ? 'up' : 'down'}" class="w-3.5 h-3.5"></i>
       </button>
     </div>
-    <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
-      ${items.map(([label, value]) => `
-        <div>
-          <div class="text-[11.5px] text-ink-2 mb-1">${label}</div>
-          <p class="text-[14px] leading-relaxed text-ink">${esc(value || '—')}</p>
-        </div>`).join('')}
-    </div>
-    ${state.detailOpen ? `
-      <div class="mt-6 pt-5 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10 fade">
-        <div>
-          <div class="text-[11.5px] text-ink-2 mb-1">讨论语境</div>
-          <p class="text-[13px] text-ink leading-relaxed">${esc(a.context || '—')}</p>
-        </div>
-        <div>
-          <div class="text-[11.5px] text-ink-2 mb-1">关键评论</div>
-          ${a.keyComments && a.keyComments.length
-            ? `<ul class="space-y-1">${a.keyComments.map((c) => `<li class="text-[13px] text-ink leading-relaxed flex gap-2"><span class="text-ink-3">·</span>${esc(c)}</li>`).join('')}</ul>`
-            : '<p class="text-[13px] text-ink-2">无</p>'}
-        </div>
-        <div>
-          <div class="text-[11.5px] text-ink-2 mb-1">风险提醒</div>
-          ${a.risks && a.risks.length
-            ? `<ul class="space-y-1">${a.risks.map((c) => `<li class="text-[13px] leading-relaxed flex gap-2" style="color:#8E5A2B"><span>·</span>${esc(c)}</li>`).join('')}</ul>`
-            : '<p class="text-[13px] text-ink-2">暂无明显风险</p>'}
-        </div>
-      </div>` : ''}
-  </section>`;
-}
-
-function renderDiscussion(t) {
-  const comments = t.comments || [];
-  const open = state.commentsOpen;
-  const trans = t.showTranslated && t.trans ? t.trans : null;
-  const meta = `${esc(pName(t))}${t.space ? ' · ' + esc(t.space) : ''}`;
-  const actionLabel = t.transLoading ? '翻译中…' : t.showTranslated ? '查看原文' : t.transError ? '重试翻译' : '翻译';
-  const transBtn = t.type === 'reply' ? `
-    <button data-action="translate-discussion" ${t.transLoading ? 'disabled' : ''}
-      class="h-7 px-3 rounded-full border border-line bg-surface text-[11.5px] text-ink-2 hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1.5 ${t.transLoading ? 'opacity-60 cursor-wait' : ''}">
-      <i data-lucide="languages" class="w-3.5 h-3.5"></i>${actionLabel}
-    </button>` : '';
-  return `
-  <section class="mt-5">
-    <div class="flex items-center gap-2 mb-2.5">
-      <h2 class="panel-title">${t.type === 'create' ? '创作信息' : '原始讨论'}</h2>
-      <div class="ml-auto flex items-center gap-2 min-w-0">
-        ${trans ? `<span class="shrink-0 text-[10.5px] px-1.5 py-0.5 rounded border border-line bg-white text-ink-2">原文 ${esc(trans.language)}</span>` : ''}
-        <span class="text-[11.5px] text-ink-3 truncate">${meta}</span>
-        ${transBtn}
+    <div class="px-6 py-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8">
+        ${items.map(([label, value]) => `
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.08em] text-ink-3 mb-1.5">${label}</div>
+            <p class="text-[14px] font-medium leading-relaxed text-ink">${esc(value || '—')}</p>
+          </div>`).join('')}
       </div>
-    </div>
-    ${t.transError ? `<div class="mb-2 flex items-center gap-2 text-[11.5px] text-bad">翻译失败：${esc(t.transError)}<button data-action="translate-discussion" class="underline underline-offset-2">重试</button></div>` : ''}
-    <div class="rounded-xl border border-line bg-surface shadow-card px-6 py-5">
-      ${t.type === 'reply' ? `
-        ${t.transLoading ? `<div class="mb-3 text-[11.5px] text-ink-2">正在翻译正文与 ${comments.length} 条评论…</div>` : ''}
-        <p class="text-[14px] leading-[1.8] text-ink whitespace-pre-line">${esc((trans ? trans.body : t.body) || '—')}</p>
-        ${comments.length ? `
-          <div class="mt-4 rounded-lg px-4 py-3.5" style="background:#F6F8FC">
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="text-[11.5px] text-ink-2">相关评论 ${comments.length} 条</span>
-              <button data-action="toggle-comments" class="ml-auto text-[11.5px] text-ink-2 hover:text-primary transition">${open ? '收起' : '展开全部'}</button>
-            </div>
-            ${open ? `<div class="space-y-2">${comments.map((c, i) => `<div class="flex gap-2 text-[13px] leading-relaxed"><span class="shrink-0 text-[11px] text-ink-3 mt-[3px] w-[86px] truncate">${esc(c.author)}</span><span class="text-ink">${esc(trans && trans.comments[i] ? trans.comments[i].text : c.text)}</span></div>`).join('')}</div>` : ''}
-          </div>` : ''}` : `
-      <dl class="space-y-3">
-        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">主题</dt><dd class="text-[14px] text-ink">${esc(t.title || '—')}</dd></div>
-        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">创作目的</dt><dd class="text-[14px] text-ink">${esc(t.purpose || '—')}</dd></div>
-        <div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">关键信息</dt><dd class="min-w-0">${(t.keyPoints || []).length ? `<ul class="space-y-1">${t.keyPoints.map((p) => `<li class="text-[14px] text-ink flex gap-2"><span class="text-ink-3">·</span>${esc(p)}</li>`).join('')}</ul>` : '<span class="text-[14px] text-ink-2">未填写</span>'}</dd></div>
-        ${t.refs ? `<div class="flex gap-6"><dt class="w-[80px] shrink-0 text-[12px] text-ink-2">参考内容</dt><dd class="text-[13.5px] text-ink-2 whitespace-pre-line leading-relaxed">${esc(t.refs)}</dd></div>` : ''}
-      </dl>`}
+      ${state.detailOpen ? `
+        <div class="mt-5 pt-5 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 fade">
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.08em] text-ink-3 mb-1.5">讨论语境</div>
+            <p class="text-[13px] text-ink-2 leading-relaxed">${esc(a.context || '—')}</p>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.08em] text-ink-3 mb-1.5">关键评论</div>
+            ${a.keyComments && a.keyComments.length
+              ? `<ul class="space-y-1.5">${a.keyComments.map((c) => `<li class="text-[13px] text-ink-2 leading-relaxed flex gap-2"><span class="text-ink-3 shrink-0">·</span>${esc(c)}</li>`).join('')}</ul>`
+              : '<p class="text-[13px] text-ink-3">无</p>'}
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.08em] text-ink-3 mb-1.5">风险提醒</div>
+            ${a.risks && a.risks.length
+              ? `<ul class="space-y-1.5">${a.risks.map((c) => `<li class="text-[13px] leading-relaxed flex gap-2" style="color:#8F5518"><span class="shrink-0">·</span>${esc(c)}</li>`).join('')}</ul>`
+              : '<p class="text-[13px] text-ink-3">暂无明显风险</p>'}
+          </div>
+        </div>` : ''}
     </div>
   </section>`;
 }
@@ -1121,122 +1398,103 @@ async function toggleTranslation(t) {
 }
 
 /* ==================== 回复生成 ==================== */
-function renderParams(t) {
+function renderParams(t, noun) {
   const busy = !!t.generating;
   const lang = t.language || 'en';
   const bs = t.brandStyle || 'default';
   const dis = busy ? 'disabled' : '';
+  const hasPlans = (t.replies || []).length > 0;
   return `
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-2.5 mt-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <div>
-      <label class="block text-[11px] text-ink-2 mb-1">平台风格</label>
-      <select id="pStyle" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+      <label class="ui-label">平台风格</label>
+      <select id="pStyle" ${dis} class="ui-select">
         <option value="">不使用风格档案</option>
         ${STYLES.map((s) => `<option value="${s.id}" ${t.styleId === s.id ? 'selected' : ''}>${esc(styleLabel(s))}</option>`).join('')}
       </select>
     </div>
     <div>
-      <label class="block text-[11px] text-ink-2 mb-1">品牌表达风格</label>
-      <select id="pBrandStyle" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+      <label class="ui-label">品牌表达风格</label>
+      <select id="pBrandStyle" ${dis} class="ui-select">
         ${BRAND_STYLES.map((b) => `<option value="${b.id}" ${bs === b.id ? 'selected' : ''}>${b.name}</option>`).join('')}
       </select>
     </div>
     <div>
-      <label class="block text-[11px] text-ink-2 mb-1">回复长度</label>
-      <div class="inline-flex w-full bg-hover rounded-md p-0.5 ${busy ? 'opacity-60' : ''}">
-        ${['简短', '适中', '详细'].map((s) => `<button data-len="${s}" ${busy ? 'disabled' : ''} class="seg flex-1 py-1 rounded-sm text-[11.5px] transition ${(t.length || '适中') === s ? 'on font-medium' : 'text-ink-2'}">${s}</button>`).join('')}
+      <label class="ui-label">回复长度</label>
+      <div class="flex h-10 items-center bg-[#EEF2F7] rounded-lg p-1 ${busy ? 'opacity-60' : ''}">
+        ${['简短', '适中', '详细'].map((s) => `<button data-len="${s}" ${busy ? 'disabled' : ''} class="seg h-full flex-1 rounded-md text-[12.5px] transition ${(t.length || '适中') === s ? 'on' : ''}">${s}</button>`).join('')}
       </div>
     </div>
     <div>
-      <label class="block text-[11px] text-ink-2 mb-1">回复语言</label>
-      <select id="pLang" ${dis} class="w-full h-8 px-2 rounded-md border border-line bg-white text-[12px] text-ink focus:border-primary transition disabled:opacity-60">
+      <label class="ui-label">回复语言</label>
+      <select id="pLang" ${dis} class="ui-select">
         ${LANGUAGES.map((l) => `<option value="${l.id}" ${lang === l.id ? 'selected' : ''}>${l.name}</option>`).join('')}
       </select>
       ${lang === 'other' ? `
-        <input id="pLangCustom" value="${esc(t.languageCustom || '')}" placeholder="输入语言名称，回车生成" class="mt-2 w-full h-8 px-2.5 rounded-md border border-line text-[12px] placeholder:text-ink-3 focus:border-primary transition" />` : ''}
+        <input id="pLangCustom" value="${esc(t.languageCustom || '')}" placeholder="输入语言名称" class="ui-input mt-2" />` : ''}
     </div>
   </div>
-  <input id="pExtra" value="${esc(t.extra || '')}" placeholder="补充要求（选填），例如：不要提及价格；加入一个具体例子" class="mt-2 w-full h-8 px-2.5 rounded-md border border-line bg-white text-[12px] placeholder:text-ink-3 focus:border-primary transition" />`;
+  <input id="pExtra" value="${esc(t.extra || '')}" placeholder="补充要求（选填），例如：不要提及价格" class="ui-input mt-3" />
+  <div class="mt-4 pt-3 border-t border-[#E9EEF5] flex flex-wrap items-center gap-2.5">
+    <span class="text-[11px] text-ink-3">${hasPlans ? '修改设置不会自动生成' : `将生成 3 个不同思路的${noun}`}</span>
+    <button data-action="generate" ${busy ? 'disabled' : ''} class="ui-btn ui-btn-primary h-9 px-4 ml-auto">
+      <i data-lucide="${busy ? 'loader-2' : 'sparkles'}" class="w-3.5 h-3.5 ${busy ? 'spin' : ''}"></i>${busy ? '生成中…' : hasPlans ? '重新生成' : `生成${noun}`}
+    </button>
+  </div>`;
 }
 
-function renderReplyPanel(t) {
-  const busy = !!t.generating;
-  const plans = t.replies || [];
-  const noun = t.type === 'create' ? '帖子' : '回复';
-  const active = Math.min(Math.max(t.activePlan || 0, 0), Math.max(plans.length - 1, 0));
-  const p = plans[active] || null;
-  const value = t.analysis && t.analysis.value ? t.analysis.value : '';
+function isChineseLanguage(t) {
+  const id = (t && t.language) || '';
+  if (id === 'zh-Hans' || id === 'zh-Hant') return true;
+  if (id === 'other') return /中文|汉语|简体|繁体|chinese|mandarin/i.test(String(t.languageCustom || ''));
+  return false;
+}
 
-  const tabs = plans.length ? `
-    <div class="mt-3 inline-flex flex-wrap gap-1 p-1 rounded-full" style="background:#E9EEF6">
-      ${plans.map((pl, i) => `<button data-plan-tab="${i}" class="h-7 px-3.5 rounded-full text-[12px] transition ${i === active ? 'bg-primary text-white font-medium shadow-card' : 'text-ink-2 hover:text-primary'}">${esc(pl.name)}</button>`).join('')}
-    </div>` : '';
-
-  const card = p ? `
-    <div class="mt-3 rounded-xl border border-line bg-surface shadow-card">
-      <div class="flex items-center gap-3 px-4 py-2.5 border-b border-line">
-        ${p.angle ? `<span class="text-[11.5px] text-ink-2 truncate">切入角度：${esc(p.angle)}</span>` : '<span class="text-[11.5px] text-ink-3">完整回复</span>'}
-        <div class="ml-auto flex items-center gap-0.5 shrink-0">
-          <button data-action="copy-plan" data-plan="${active}" class="h-7 px-2 rounded-md text-[11.5px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> 复制</button>
-          <button data-action="check-plan" data-plan="${active}" class="h-7 px-2 rounded-md text-[11.5px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 质检</button>
-          <span data-size="${active}" class="ml-1 text-[11px] text-ink-3 tnum">${sizeLabel(p.content)}</span>
-        </div>
-      </div>
-      <textarea id="plan-active" data-plan-editor="${active}" rows="9" spellcheck="false" class="w-full px-4 py-3.5 text-[14.5px] leading-[1.8] text-ink bg-white border-0 rounded-b-xl resize-y focus:outline-none">${esc(p.content)}</textarea>
-      ${p.risk ? `<div class="px-4 pb-3 text-[11.5px] leading-snug" style="color:#965A1C">注意：${esc(p.risk)}</div>` : ''}
-    </div>` : '';
-
-  const skeleton = `
-    <div class="mt-4 rounded-lg border border-line bg-white p-5">
-      <div id="genStatus" class="text-[11.5px] text-ink-2 mb-3">${esc(t.genStatus || '正在连接模型…')}</div>
-      <div class="space-y-2.5">
-        <div class="skeleton h-2.5 rounded w-[92%]"></div>
-        <div class="skeleton h-2.5 rounded w-[86%]"></div>
-        <div class="skeleton h-2.5 rounded w-[90%]"></div>
-        <div class="skeleton h-2.5 rounded w-[64%]"></div>
-      </div>
-    </div>`;
-
-  const empty = `
-    <div class="mt-4 rounded-lg border border-line bg-white px-5 py-6 text-center">
-      <p class="text-[12.5px] text-ink-2">按当前参数生成三个不同思路的${noun}，可分别编辑与复制。</p>
-      <button data-action="generate" class="mt-3 h-8 px-4 rounded-md bg-primary text-white text-[12.5px] font-medium hover:bg-primary-soft transition inline-flex items-center gap-1.5">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 生成${noun}
-      </button>
-    </div>`;
-
-  return `
-  <section class="mt-7">
-    <div class="flex items-center gap-3">
-      <h2 class="flex items-center gap-2 text-[15px] font-semibold text-primary"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>AI 回复建议</h2>
-      ${value ? `<span class="text-[11.5px] text-ink-2">参与价值 ${esc(value)}</span>` : ''}
-      ${plans.length && !busy ? `<span class="inline-flex items-center h-[22px] px-2 rounded-full text-[11px] font-medium text-ok bg-ok-bg">已生成</span><span class="text-[11.5px] text-ink-3">${plans.length} 个方案</span>` : ''}
-      ${plans.length ? `
-      <button data-action="regen" ${busy ? 'disabled' : ''} class="ml-auto h-8 px-3 rounded-md border border-line text-[12px] text-ink-2 hover:text-primary hover:bg-hover transition flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
-        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 ${busy ? 'spin' : ''}"></i> ${busy ? '生成中' : '重新生成'}
-      </button>` : ''}
-    </div>
-    ${renderParams(t)}
-    ${t.genError ? `
-    <div class="mt-3 flex items-start gap-2.5 rounded-md px-3.5 py-2.5" style="background:#F7ECEC;border:1px solid #EBD7D7">
-      <i data-lucide="circle-alert" class="w-3.5 h-3.5 mt-0.5 shrink-0" style="color:#9C3D3D"></i>
-      <div class="text-[12px] leading-relaxed" style="color:#8A3A3A">${esc(t.genError)}</div>
-    </div>` : ''}
-    ${busy ? skeleton : plans.length ? `${tabs}${card}` : empty}
-  </section>`;
+/* 按需翻译单个方案：只发送这一条内容，失败不影响原始回复 */
+async function translatePlan(t, index) {
+  if (!t) return;
+  const plan = (t.replies || [])[index];
+  if (!plan || plan.zhLoading || t.generating) return;
+  if (plan.zh) { plan.zhOpen = true; refreshTask(); return; }
+  plan.zhLoading = true;
+  plan.zhError = '';
+  plan.zhOpen = true;
+  refreshTask();
+  try {
+    const data = await apiFetch('/api/translate-replies', {
+      method: 'POST',
+      timeout: 120000,
+      body: { texts: [plan.content], targetLanguage: 'zh-Hans', sourceLanguage: t.language || 'auto' },
+    });
+    const text = data && Array.isArray(data.translations) ? data.translations[0] : '';
+    if (!text || !String(text).trim()) throw new Error('翻译结果为空，请重试');
+    plan.zh = String(text).trim();
+    plan.zhOpen = true;
+  } catch (e) {
+    const msg = e && e.message ? e.message : '';
+    plan.zhError = /翻译/.test(msg) ? msg : `翻译失败：${msg || '请重试'}`;
+    plan.zhOpen = false;
+    console.warn('[translate] plan failed:', e.message);
+  } finally {
+    plan.zhLoading = false;
+    refreshTask();
+  }
 }
 
 function renderAnalysis(t) {
   if (!t.analysis) return '';
   const a = t.analysis;
   return `
-  <section class="mt-7 pt-5 border-t border-line">
-    <button data-action="toggle-analysis" class="flex items-center gap-2 text-[12px] text-ink-2 hover:text-primary transition">
-      <span class="font-medium">AI 分析与参与建议</span>
-      <span class="text-[11.5px] text-ink-3">参与价值 ${esc(a.value || '中')}</span>
-      <i data-lucide="chevron-${state.analysisOpen ? 'up' : 'down'}" class="w-3.5 h-3.5"></i>
+  <section class="mt-5">
+    <button data-action="toggle-analysis" class="w-full panel px-5 py-4 flex items-center gap-3 text-left hover:bg-[#FBFCFE] transition">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background:#F3F6FA"><i data-lucide="brain" class="w-4 h-4 text-ink-3"></i></span>
+      <span class="min-w-0">
+        <span class="block text-[13.5px] font-semibold text-ink">AI 分析与参与建议</span>
+        <span class="block text-[11.5px] text-ink-3 mt-0.5">参与价值 ${esc(a.value || '中')}</span>
+      </span>
+      <i data-lucide="chevron-${state.analysisOpen ? 'up' : 'down'}" class="w-4 h-4 text-ink-3 ml-auto shrink-0"></i>
     </button>
-    ${state.analysisOpen ? `<div class="mt-4">${renderCore(t)}${renderInsights(t)}</div>` : ''}
+    ${state.analysisOpen ? `<div class="mt-4 fade">${renderCore(t)}${renderInsights(t)}</div>` : ''}
   </section>`;
 }
 
@@ -1247,30 +1505,33 @@ function renderReview(t) {
   const hasPlans = (t.replies || []).length > 0;
   const scope = items.length && hasPlans ? `方案${CN[planIndex] || planIndex + 1} · ` : '';
   return `
-  <section id="reviewSection" class="mt-6 pt-4 border-t border-line">
-    <div class="flex items-center gap-3">
-      <h2 class="text-[13.5px] font-semibold">质量检查</h2>
-      <span class="text-[12px] text-ink-2">${t.reviewBusy ? '检查中…' : items.length ? scope + reviewSummary(items) : '尚未检查'}</span>
-      <div class="ml-auto flex items-center gap-1">
-        ${hasPlans ? `<button data-action="recheck" ${t.reviewBusy ? 'disabled' : ''} class="h-7 px-2.5 rounded-md text-[12px] text-ink-2 hover:text-primary hover:bg-hover transition disabled:opacity-50">${items.length ? '重新检查' : '检查方案' + (CN[t.activePlan || 0] || '一')}</button>` : ''}
-        ${items.length ? `<button data-action="toggle-review" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover transition"><i data-lucide="chevron-${state.reviewOpen ? 'up' : 'down'}" class="w-4 h-4"></i></button>` : ''}
-      </div>
-    </div>
-    ${state.reviewOpen && items.length ? `
-      <div class="mt-4 rounded-lg border border-line bg-surface overflow-hidden fade">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line">
-          ${items.map((r) => `
-            <div class="bg-surface px-4 py-3">
-              <div class="flex items-center gap-2">
-                ${dot(r.status)}
-                <span class="text-[12.5px] font-medium">${esc(r.name)}</span>
-                <span class="text-[11.5px] ml-auto ${(STATUS[r.status] || {}).text || 'text-ink-3'}">${esc(r.status)}</span>
-              </div>
-              <div class="text-[11.5px] text-ink-2 mt-1 leading-snug">${esc(r.reason)}</div>
-              ${r.suggestion ? `<div class="text-[11.5px] mt-1 leading-snug" style="color:#8E5A2B">建议：${esc(r.suggestion)}</div>` : ''}
-            </div>`).join('')}
+  <section id="reviewSection" class="mt-5">
+    <div class="panel overflow-hidden">
+      <div class="flex flex-wrap items-center gap-3 px-5 py-3.5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-ink-3"></i>
+          <h2 class="text-[13.5px] font-semibold text-ink">质量检查</h2>
         </div>
-      </div>` : ''}
+        <span class="text-[12px] ${items.length ? 'text-ink-2' : 'text-ink-3'}">${t.reviewBusy ? '检查中…' : items.length ? scope + reviewSummary(items) : '尚未检查'}</span>
+        <div class="ml-auto flex items-center gap-1">
+          ${hasPlans ? `<button data-action="recheck" ${t.reviewBusy ? 'disabled' : ''} class="ui-btn ui-btn-secondary ui-btn-sm">${items.length ? '重新检查' : '检查方案' + (CN[t.activePlan || 0] || '一')}</button>` : ''}
+          ${items.length ? `<button data-action="toggle-review" class="ui-icon-btn"><i data-lucide="chevron-${state.reviewOpen ? 'up' : 'down'}" class="w-4 h-4"></i></button>` : ''}
+        </div>
+      </div>
+      ${state.reviewOpen && items.length ? `
+        <div class="border-t border-line grid grid-cols-1 md:grid-cols-3 gap-px bg-line fade">
+          ${items.map((r) => `
+            <div class="bg-white px-4 py-3.5">
+              <div class="flex items-center gap-2">
+                ${dot(r.status, 'w-[7px] h-[7px]')}
+                <span class="text-[12.5px] font-semibold text-ink">${esc(r.name)}</span>
+                <span class="text-[11px] font-medium ml-auto ${(STATUS[r.status] || {}).text || 'text-ink-3'}">${esc(r.status)}</span>
+              </div>
+              <div class="text-[11.5px] text-ink-2 mt-1.5 leading-relaxed">${esc(r.reason)}</div>
+              ${r.suggestion ? `<div class="text-[11.5px] mt-1.5 leading-snug" style="color:#8F5518">建议：${esc(r.suggestion)}</div>` : ''}
+            </div>`).join('')}
+        </div>` : ''}
+    </div>
   </section>`;
 }
 
@@ -1278,16 +1539,20 @@ function renderReview(t) {
 function renderTaskLoading(t) {
   const steps = ['已读取原始内容与平台信息', '正在生成核心判断与参与策略', '正在整理关键洞察'];
   return `
-  <div class="max-w-[1120px]">
+  <div class="max-w-[1200px] mx-auto">
     ${renderTaskHead(t)}
     ${aiNotice()}
-    <div class="rounded-xl border border-line bg-surface px-8 py-8">
-      <div class="flex items-center gap-2 text-[13.5px] font-medium mb-1">
-        <i data-lucide="loader-2" class="w-3.5 h-3.5 spin text-ink-2"></i>
-        正在分析内容
+    <div class="panel px-6 sm:px-8 py-8">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:#EEF2F7">
+          <i data-lucide="loader-2" class="w-4 h-4 spin text-primary"></i>
+        </span>
+        <div>
+          <div class="text-[15px] font-semibold text-ink">正在分析内容</div>
+          <p class="text-[12px] text-ink-3 mt-0.5">读取内容并生成判断。</p>
+        </div>
       </div>
-      <p class="text-[12px] text-ink-3 mb-5">通常需要几秒钟，请稍候。</p>
-      <div class="space-y-2.5 mb-7">
+      <div class="mt-6 space-y-2.5">
         ${steps.map((s, i) => `
           <div class="flex items-center gap-2.5 text-[12.5px]">
             ${i < steps.length - 1
@@ -1295,11 +1560,11 @@ function renderTaskLoading(t) {
               : '<i data-lucide="loader-2" class="w-3.5 h-3.5 spin text-ink-3"></i><span class="text-ink-3">' + s + '</span>'}
           </div>`).join('')}
       </div>
-      <div class="space-y-3">
-        <div class="skeleton h-5 rounded w-[72%]"></div>
-        <div class="skeleton h-5 rounded w-[46%]"></div>
-        <div class="skeleton h-3 rounded w-[86%] mt-6"></div>
-        <div class="skeleton h-3 rounded w-[64%]"></div>
+      <div class="mt-7 pt-6 border-t border-line space-y-3">
+        <div class="skeleton h-5 rounded-md w-[72%]"></div>
+        <div class="skeleton h-5 rounded-md w-[46%]"></div>
+        <div class="skeleton h-3 rounded-md w-[86%] mt-6"></div>
+        <div class="skeleton h-3 rounded-md w-[64%]"></div>
       </div>
     </div>
   </div>`;
@@ -1307,15 +1572,17 @@ function renderTaskLoading(t) {
 
 function renderAnalysisError(t) {
   return `
-  <section class="rounded-xl border border-line bg-surface px-8 py-8">
-    <div class="flex items-start gap-3">
-      <i data-lucide="circle-alert" class="w-4 h-4 mt-0.5 shrink-0" style="color:#9C3D3D"></i>
+  <section class="panel px-6 sm:px-8 py-7">
+    <div class="flex items-start gap-3.5">
+      <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:#F8EBEB">
+        <i data-lucide="circle-alert" class="w-4 h-4" style="color:#993B3B"></i>
+      </span>
       <div class="min-w-0">
-        <div class="text-[14px] font-medium">分析未完成</div>
+        <div class="text-[15px] font-semibold text-ink">分析未完成</div>
         <p class="text-[12.5px] text-ink-2 mt-1.5 leading-relaxed">${esc(t.error || 'AI 服务未返回结果。')}</p>
         <div class="flex items-center gap-2 mt-4">
-          <button data-action="retry-analysis" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">重新分析</button>
-          <button data-action="edit-task" class="h-9 px-4 rounded-md border border-line text-[13px] text-ink-2 hover:bg-hover transition">检查内容</button>
+          <button data-action="retry-analysis" class="ui-btn ui-btn-primary ui-btn-sm">重新分析</button>
+          <button data-action="edit-task" class="ui-btn ui-btn-secondary ui-btn-sm">检查内容</button>
         </div>
       </div>
     </div>
@@ -1324,19 +1591,20 @@ function renderAnalysisError(t) {
 
 function renderTaskEmpty() {
   return `
-  <div class="max-w-[1120px]">
-    <div class="flex items-end justify-between mb-8">
-      <div>
-        <h1 class="text-[24px] font-semibold tracking-tight">内容任务</h1>
-        <p class="text-[13px] text-ink-2 mt-1.5">还没有任务。新建一个，从一条内容开始。</p>
-      </div>
+  <div class="max-w-[1200px] mx-auto">
+    <div class="mb-6">
+      <h1 class="text-[24px] font-bold tracking-[-0.02em] text-ink">讨论分析与回复</h1>
+      <p class="text-[13px] text-ink-2 mt-2">从一条讨论开始，完成分析并生成品牌回复。</p>
     </div>
-    <div class="rounded-xl border border-dashed border-line bg-surface py-20 text-center">
-      <div class="text-[14px] font-medium">还没有内容任务</div>
+    <div class="panel py-20 text-center">
+      <div class="w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4" style="background:#F3F6FA">
+        <i data-lucide="messages-square" class="w-5 h-5 text-ink-3"></i>
+      </div>
+      <div class="text-[15px] font-semibold text-ink">还没有讨论任务</div>
       <p class="text-[12.5px] text-ink-2 mt-1.5">粘贴需要回复的内容，或按主题创作新帖。</p>
-      <div class="flex items-center justify-center gap-2 mt-5">
-        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">回复现有内容</button>
-        <button data-action="new-task" data-type="create" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">创作新帖子</button>
+      <div class="flex items-center justify-center gap-2 mt-6">
+        <button data-action="new-task" data-type="reply" class="ui-btn ui-btn-primary">回复现有内容</button>
+        <button data-action="new-task" data-type="create" class="ui-btn ui-btn-secondary">创作新帖子</button>
       </div>
     </div>
   </div>`;
@@ -1352,74 +1620,81 @@ function renderHistory() {
       && (state.historyFav === 'all' || (state.historyFav === 'yes' ? t.favorite : !t.favorite));
   });
 
-  const demoPill = (t) => (t.demo ? '<span class="inline-flex items-center h-[20px] px-1.5 rounded-sm bg-gold-soft text-[10.5px] font-medium" style="color:#8A6E33">演示</span>' : '');
+  const demoPill = (t) => (t.demo ? '<span class="tag shrink-0" style="background:#F7F1E3;color:#8A6A2F">演示</span>' : '');
   return `
-  <div class="max-w-[1080px]">
-    <div class="flex items-end justify-between mb-7">
-      <div>
-        <h1 class="text-[24px] font-semibold tracking-tight">历史记录</h1>
-        <p class="text-[13px] text-ink-2 mt-1.5">${state.demoMode ? '演示模式 · ' : ''}共 ${TASKS.length} 条任务记录。</p>
-      </div>
+  <div class="max-w-[1200px] mx-auto">
+    <div class="mb-5">
+      <h1 class="text-[24px] font-bold tracking-[-0.02em] text-ink">历史记录</h1>
+      <p class="text-[13px] text-ink-2 mt-2">${state.demoMode ? '演示模式 · ' : ''}共 <span class="tnum font-semibold text-ink">${TASKS.length}</span> 条任务记录</p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2 mb-5">
+    <div class="panel px-4 py-3 mb-4 flex flex-wrap items-center gap-2">
       <div class="relative">
-        <i data-lucide="search" class="w-3.5 h-3.5 text-ink-3 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-        <input id="hq" type="text" value="${esc(state.historyQuery)}" placeholder="搜索标题或内容空间" class="w-[220px] h-9 pl-8 pr-3 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+        <i data-lucide="search" class="w-3.5 h-3.5 text-ink-3 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input id="hq" type="text" value="${esc(state.historyQuery)}" placeholder="搜索标题或内容空间" class="ui-input pl-9" style="width:240px;max-width:100%" />
       </div>
-      <select id="hp" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+      <select id="hp" class="ui-select" style="width:auto">
         <option value="all">全部平台</option>
         ${PLATFORMS.map((p) => `<option value="${p.id}" ${state.historyPlatform === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
       </select>
-      <select id="hs" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+      <select id="hs" class="ui-select" style="width:auto">
         <option value="all">全部状态</option>
         <option value="done" ${state.historyStatus === 'done' ? 'selected' : ''}>已生成内容</option>
         <option value="todo" ${state.historyStatus === 'todo' ? 'selected' : ''}>待生成</option>
       </select>
-      <select id="hf" class="h-9 px-2.5 rounded-md border border-line text-[12.5px] bg-white focus:border-primary transition">
+      <select id="hf" class="ui-select" style="width:auto">
         <option value="all">收藏：全部</option>
         <option value="yes" ${state.historyFav === 'yes' ? 'selected' : ''}>已收藏</option>
         <option value="no" ${state.historyFav === 'no' ? 'selected' : ''}>未收藏</option>
       </select>
+      <span class="ml-auto text-[11.5px] text-ink-3 tnum">${list.length} 条结果</span>
     </div>
 
     ${TASKS.length === 0 ? `
-    <div class="bg-surface border border-line rounded-xl shadow-card px-6 py-16 text-center">
-      <div class="w-11 h-11 rounded-xl mx-auto flex items-center justify-center mb-4" style="background:#F3EFE7">
-        <i data-lucide="clock" class="w-5 h-5" style="color:#8F6F35"></i>
+    <div class="panel px-6 py-16 text-center">
+      <div class="w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4" style="background:#F7F1E3">
+        <i data-lucide="history" class="w-5 h-5" style="color:#8A6A2F"></i>
       </div>
-      <p class="text-[14px] font-medium">还没有历史记录</p>
-      <p class="text-[12.5px] text-ink-2 mt-1.5">新建任务后会保存在当前浏览器中，随时可以回来继续。</p>
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
-        <button data-action="new-task" data-type="reply" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">新建内容任务</button>
-        <button data-action="enter-demo" class="h-9 px-4 rounded-md border border-line bg-surface text-[13px] text-primary hover:bg-hover transition">查看演示数据</button>
+      <p class="text-[15px] font-semibold text-ink">还没有历史记录</p>
+      <p class="text-[12.5px] text-ink-3 mt-1.5">完成一次讨论分析后，记录会出现在这里。</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+        <button data-action="new-task" data-type="reply" class="ui-btn ui-btn-primary">新建内容任务</button>
+        <button data-action="enter-demo" class="ui-btn ui-btn-secondary">查看演示数据</button>
       </div>
     </div>` : list.length ? `
-    <div class="bg-surface border border-line rounded-xl shadow-card overflow-hidden divide-y divide-line">
+    <div class="panel overflow-hidden divide-y divide-[#EEF1F6]">
       ${list.map((t) => `
-        <div class="flex items-center gap-4 px-4 py-3.5 group hover:bg-hover/60 transition">
-          <button data-action="open-task" data-id="${t.id}" class="min-w-0 flex-1 text-left">
-            <div class="text-[13.5px] truncate group-hover:text-primary transition flex items-center gap-2">${demoPill(t)}<span class="truncate">${esc(t.title || '未命名内容')}</span></div>
-            <div class="flex items-center gap-2 mt-1 text-[11.5px] text-ink-3">
-              <span>${esc(pName(t))}</span>
-              ${t.space ? `<span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span><span class="truncate">${esc(t.space)}</span>` : ''}
-              <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-              <span>${t.type === 'create' ? '创作' : '回复'}</span>
-              <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-              <span>${t.createdAt}</span>
+        <div class="flex items-center gap-3 px-5 py-3.5 group hover:bg-[#FAFBFD] transition">
+          <button data-action="open-task" data-id="${t.id}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+            ${platformChip(t, 30)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 min-w-0">
+                ${demoPill(t)}
+                <span class="text-[13.5px] font-semibold text-ink truncate group-hover:text-primary transition">${esc(t.title || '未命名内容')}</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1 text-[11px] text-ink-3">
+                <span>${esc(pName(t))}</span>
+                ${t.space ? `<span class="w-1 h-1 rounded-full bg-[#C3CDDB]"></span><span class="truncate">${esc(t.space)}</span>` : ''}
+                <span class="w-1 h-1 rounded-full bg-[#C3CDDB]"></span>
+                <span>${t.type === 'create' ? '创作' : '回复'}</span>
+                <span class="w-1 h-1 rounded-full bg-[#C3CDDB]"></span>
+                <span>${whenText(t)}</span>
+              </div>
             </div>
           </button>
+          <div class="hidden md:flex items-center gap-1.5 shrink-0">${analysisTags(t).slice(0, 1).map(tagHtml).join('')}</div>
           <span class="shrink-0">${stagePill(t)}</span>
-          <button data-action="fav" data-id="${t.id}" class="w-7 h-7 rounded-md flex items-center justify-center hover:bg-hover transition ${t.favorite ? 'text-gold' : 'text-ink-3'}">
-            <i data-lucide="star" class="w-3.5 h-3.5 ${t.favorite ? 'fill-gold' : ''}"></i>
+          <button data-action="fav" data-id="${t.id}" class="ui-icon-btn shrink-0 ${t.favorite ? 'text-gold' : ''}" title="收藏">
+            <i data-lucide="star" class="w-4 h-4 ${t.favorite ? 'fill-gold' : ''}"></i>
           </button>
-          <button data-action="del" data-id="${t.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:text-bad hover:bg-bad-bg transition">
+          <button data-action="del" data-id="${t.id}" class="ui-icon-btn shrink-0 hover:!text-bad hover:!bg-bad-bg" title="删除">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#B9C5D5] shrink-0 hidden sm:block"></i>
         </div>`).join('')}
     </div>` : `
-    <div class="py-20 text-center">
-      <p class="text-[13px] text-ink-2">没有匹配的记录</p>
+    <div class="panel py-20 text-center">
+      <p class="text-[13.5px] font-medium text-ink-2">没有匹配的记录</p>
       <p class="text-[12px] text-ink-3 mt-1">调整搜索或筛选条件试试。</p>
     </div>`}
   </div>`;
@@ -1428,27 +1703,27 @@ function renderHistory() {
 /* ==================== 品牌与平台设置 ==================== */
 function renderSettings() {
   const ai = state.api.configured
-    ? `<span class="inline-flex items-center gap-2 text-[12px] text-ok"><span class="w-1.5 h-1.5 rounded-full" style="background:#35785C"></span>AI 服务已连接${state.api.model ? ' · ' + esc(state.api.model) : ''}</span>`
-    : `<span class="inline-flex items-center gap-2 text-[12px] text-warn"><span class="w-1.5 h-1.5 rounded-full" style="background:#B4762F"></span>AI 服务未配置</span>`;
+    ? `<span class="pill" style="background:#E6F0EA;color:#256B4C"><span class="w-1.5 h-1.5 rounded-full" style="background:#2A7A57"></span>AI 服务已连接${state.api.model ? ' · ' + esc(state.api.model) : ''}</span>`
+    : `<span class="pill" style="background:#F8F0E0;color:#8F5518"><span class="w-1.5 h-1.5 rounded-full" style="background:#B4762F"></span>AI 服务未配置</span>`;
 
   return `
-  <div class="max-w-[860px]">
-    <div class="mb-7">
-      <h1 class="text-[24px] font-semibold tracking-tight">品牌与平台</h1>
-      <div class="flex items-center gap-4 mt-2.5">
-        <p class="text-[13px] text-ink-2">两个独立维度，生成内容时共同生效。</p>
+  <div class="max-w-[1000px] mx-auto">
+    <div class="mb-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-[24px] font-bold tracking-[-0.02em] text-ink">品牌设置</h1>
         ${ai}
       </div>
+      <p class="text-[13px] text-ink-2 mt-2">定义品牌的表达方式，并维护各平台的写作风格。</p>
     </div>
 
-    <div class="flex gap-6 border-b border-line mb-7">
-      <button data-tab="brand" class="pb-2.5 text-[13px] transition relative ${state.settingsTab === 'brand' ? 'text-primary font-medium' : 'text-ink-2 hover:text-ink'}">
+    <div class="flex gap-1 border-b border-[#E6EAF1] mb-5">
+      <button data-tab="brand" class="relative px-1 pb-3 mr-6 text-[13.5px] transition ${state.settingsTab === 'brand' ? 'text-primary font-semibold' : 'text-ink-2 hover:text-ink font-medium'}">
         品牌设置
-        ${state.settingsTab === 'brand' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] bg-primary"></span>' : ''}
+        ${state.settingsTab === 'brand' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-primary"></span>' : ''}
       </button>
-      <button data-tab="style" class="pb-2.5 text-[13px] transition relative ${state.settingsTab === 'style' ? 'text-primary font-medium' : 'text-ink-2 hover:text-ink'}">
+      <button data-tab="style" class="relative px-1 pb-3 text-[13.5px] transition ${state.settingsTab === 'style' ? 'text-primary font-semibold' : 'text-ink-2 hover:text-ink font-medium'}">
         平台风格
-        ${state.settingsTab === 'style' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] bg-primary"></span>' : ''}
+        ${state.settingsTab === 'style' ? '<span class="absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-primary"></span>' : ''}
       </button>
     </div>
 
@@ -1459,103 +1734,242 @@ function renderSettings() {
 function renderBrand() {
   return `
   <div class="space-y-4">
-    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
-      <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink mb-4"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>基础资料</h2>
+    <section class="ui-card px-6 py-5">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background:#EEF2F7"><i data-lucide="building-2" class="w-3.5 h-3.5 text-ink-2"></i></span>
+        <h2 class="text-[14.5px] font-semibold text-ink">基础资料</h2>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">品牌名称</label>
-          <input id="bName" value="${esc(BRAND.name)}" placeholder="例如：你的品牌名称" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <label class="ui-label">品牌名称</label>
+          <input id="bName" value="${esc(BRAND.name)}" placeholder="例如：你的品牌名称" class="ui-input" />
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">官网</label>
-          <input id="bSite" value="${esc(BRAND.website)}" placeholder="https://" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <label class="ui-label">官网</label>
+          <input id="bSite" value="${esc(BRAND.website)}" placeholder="https://" class="ui-input" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-[12px] text-ink-2 mb-1.5">产品介绍</label>
-          <textarea id="bIntro" rows="2" placeholder="一句话说明产品解决什么问题" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none">${esc(BRAND.intro)}</textarea>
+          <label class="ui-label">产品介绍</label>
+          <textarea id="bIntro" rows="2" placeholder="一句话说明产品解决什么问题" class="ui-textarea">${esc(BRAND.intro)}</textarea>
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">目标用户</label>
-          <input id="bUsers" value="${esc(BRAND.users)}" placeholder="谁会使用你的产品" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <label class="ui-label">目标用户</label>
+          <input id="bUsers" value="${esc(BRAND.users)}" placeholder="谁会使用你的产品" class="ui-input" />
         </div>
         <div>
-          <label class="block text-[12px] text-ink-2 mb-1.5">核心优势</label>
-          <input id="bAdv" value="${esc(BRAND.advantages)}" placeholder="与同类产品相比的真实差异" class="w-full h-9 px-3 rounded-md border border-line text-[13px] focus:border-primary transition" />
+          <label class="ui-label">核心优势</label>
+          <input id="bAdv" value="${esc(BRAND.advantages)}" placeholder="与同类产品相比的真实差异" class="ui-input" />
         </div>
       </div>
     </section>
 
-    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
-      <div class="flex items-baseline justify-between mb-4">
-        <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>品牌表达风格</h2>
-        <span class="text-[11.5px] text-ink-3">生成时与平台风格共同生效</span>
+    <section class="ui-card px-6 py-5">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background:#EEF2F7"><i data-lucide="audio-lines" class="w-3.5 h-3.5 text-ink-2"></i></span>
+        <h2 class="text-[14.5px] font-semibold text-ink">品牌表达风格</h2>
       </div>
       <div id="voiceTags" class="flex flex-wrap gap-1.5 mb-3"></div>
       <div class="flex items-center gap-2 mb-4">
-        <input id="voiceInput" type="text" placeholder="添加自定义标签，回车确认" class="w-[240px] h-8 px-2.5 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+        <input id="voiceInput" type="text" placeholder="添加自定义标签，回车确认" class="ui-input" style="width:260px;max-width:100%" />
       </div>
-      <label class="block text-[12px] text-ink-2 mb-1.5">风格描述</label>
-      <textarea id="bVoice" rows="2" placeholder="例如：专业但不生硬，先给结论" class="w-full px-3 py-2.5 rounded-md border border-line text-[13px] placeholder:text-ink-3 focus:border-primary transition resize-none">${esc(BRAND.voiceDesc)}</textarea>
+      <label class="ui-label">风格描述</label>
+      <textarea id="bVoice" rows="2" placeholder="例如：专业但不生硬，先给结论" class="ui-textarea">${esc(BRAND.voiceDesc)}</textarea>
     </section>
 
-    <section class="bg-surface border border-line rounded-xl shadow-card px-6 py-5">
-      <div class="flex items-baseline justify-between mb-4">
-        <h2 class="flex items-center gap-2 text-[14px] font-semibold text-ink"><span class="w-[3px] h-[13px] rounded-sm bg-primary"></span>表达禁忌</h2>
-        <span class="text-[11.5px] text-ink-3">生成内容时不会出现这些表达</span>
+    <section class="ui-card px-6 py-5">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-7 h-7 rounded-md flex items-center justify-center" style="background:#F8F0E0"><i data-lucide="shield-alert" class="w-3.5 h-3.5" style="color:#8F5518"></i></span>
+        <h2 class="text-[14.5px] font-semibold text-ink">表达禁忌</h2>
       </div>
       <div id="tabooTags" class="flex flex-wrap gap-1.5 mb-3"></div>
-      <input id="tabooInput" type="text" placeholder="添加自定义禁忌，回车确认" class="w-[240px] h-8 px-2.5 rounded-md border border-line text-[12.5px] placeholder:text-ink-3 focus:border-primary transition" />
+      <input id="tabooInput" type="text" placeholder="添加自定义禁忌，回车确认" class="ui-input" style="width:260px;max-width:100%" />
     </section>
 
     <div class="flex justify-end gap-2 pt-2">
-      <button data-action="reset-brand" class="h-9 px-4 rounded-md border border-line text-[13px] hover:bg-hover transition">取消</button>
-      <button data-action="save-brand" class="h-9 px-4 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition">保存</button>
+      <button data-action="reset-brand" class="ui-btn ui-btn-secondary">取消</button>
+      <button data-action="save-brand" class="ui-btn ui-btn-primary">保存</button>
     </div>
   </div>`;
 }
 
 function renderStyles() {
   return `
-  <div class="space-y-6">
+  <div class="space-y-5">
     <div class="flex items-center justify-between gap-4">
-      <p class="text-[12.5px] text-ink-2">每个平台风格绑定具体的社区或内容空间。例如 Reddit 偏简短口语，Quora 偏完整有逻辑。</p>
-      <button data-action="new-style" class="h-9 px-3.5 rounded-md bg-primary text-white text-[13px] font-medium hover:bg-primary-soft transition shrink-0">新建平台风格</button>
+      <div>
+        <h2 class="text-[14.5px] font-semibold text-ink">平台风格档案</h2>
+        <p class="text-[12px] text-ink-3 mt-1">按平台与社区沉淀表达习惯，生成时可直接套用。</p>
+      </div>
+      <button data-action="new-style" class="ui-btn ui-btn-primary ui-btn-sm shrink-0">新建平台风格</button>
     </div>
 
     ${STYLES.length ? `
-    <div class="border-t border-line">
+    <div class="ui-card overflow-hidden divide-y divide-line">
       ${STYLES.map((s) => `
-        <div class="py-4 border-b border-line group">
+        <div class="px-5 py-4 group hover:bg-[#F8FAFD] transition">
           <div class="flex items-start gap-4">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11.5px] text-ink-3">${esc(s.platform === 'other' ? (s.platformName || '其他平台') : platOf(s.platform).name)}</span>
-                <span class="w-0.5 h-0.5 rounded-full bg-ink-3"></span>
-                <span class="text-[13.5px] font-medium">${esc(s.space)}</span>
+                <span class="pill" style="background:#EEF2F7;color:#42536A">${esc(s.platform === 'other' ? (s.platformName || '其他平台') : platOf(s.platform).name)}</span>
+                <span class="text-[14px] font-semibold text-ink">${esc(s.space)}</span>
                 <span class="text-[11px] text-ink-3">· ${s.refs.length} 条参考 · ${s.updatedAt}</span>
               </div>
-              <p class="text-[12.5px] text-ink-2 mt-1.5 leading-relaxed">${esc(s.summary)}</p>
-              <div class="flex flex-wrap gap-1.5 mt-2.5">
-                ${s.tags.map((tag) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(tag)}</span>`).join('')}
+              <p class="text-[12.5px] text-ink-2 mt-2 leading-relaxed">${esc(s.summary)}</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${s.tags.map((tag) => `<span class="pill" style="background:#F1F4F9;color:#42536A">${esc(tag)}</span>`).join('')}
               </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition">
-              <button data-action="edit-style" data-id="${s.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-hover hover:text-primary"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-              <button data-action="del-style" data-id="${s.id}" class="w-7 h-7 rounded-md flex items-center justify-center text-ink-3 hover:bg-bad-bg hover:text-bad"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <div class="flex items-center gap-1 shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition">
+              <button data-action="edit-style" data-id="${s.id}" class="ui-icon-btn"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button data-action="del-style" data-id="${s.id}" class="ui-icon-btn hover:!text-bad hover:!bg-bad-bg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
         </div>`).join('')}
     </div>` : `
-    <div class="rounded-xl border border-dashed border-line py-14 text-center">
-      <p class="text-[13px] text-ink-2">还没有平台风格</p>
-      <p class="text-[12px] text-ink-3 mt-1">粘贴几条参考回复，让 AI 提炼表达特点。</p>
-      <button data-action="new-style" class="mt-4 h-9 px-4 rounded-md bg-primary text-white text-[13px] hover:bg-primary-soft transition">新建平台风格</button>
+    <div class="ui-card py-16 text-center" style="border-style:dashed">
+      <div class="w-11 h-11 rounded-xl mx-auto flex items-center justify-center mb-4" style="background:#EEF2F7">
+        <i data-lucide="layers" class="w-5 h-5 text-ink-3"></i>
+      </div>
+      <p class="text-[14px] font-semibold text-ink">还没有平台风格</p>
+      <p class="text-[12px] text-ink-3 mt-1.5">粘贴几条参考回复，让 AI 提炼表达特点。</p>
+      <button data-action="new-style" class="ui-btn ui-btn-primary ui-btn-sm mt-5">新建平台风格</button>
     </div>`}
+  </div>`;
+}
+
+/* ==================== 帮助中心 ==================== */
+function renderHelp() {
+  const steps = [
+    ['粘贴讨论', '输入 Reddit、Quora 等平台的讨论内容。'],
+    ['确认平台与社区', '选择目标发布平台及社区。'],
+    ['调整生成设置', '选择语言、回复长度、表达风格等。'],
+    ['生成并使用', '点击生成，查看方案，可以编辑、翻译和复制。'],
+  ];
+  const faqs = [
+    ['可以生成英语以外的内容吗？', '可以。支持选择不同的输出语言，AI 会按照所选语言生成内容。'],
+    ['如何查看生成内容的中文翻译？', '生成结果默认展示原文。点击对应内容下方的「翻译」按钮，即可查看中文翻译。'],
+    ['AI 生成的内容可以修改吗？', '可以。生成结果支持直接编辑，修改后的内容可以复制使用。'],
+    ['如何让回复更符合目标社区的风格？', '可以在生成设置中调整表达风格，也可以在「品牌设置 → 平台风格」中用参考回复提炼平台风格，让 AI 更贴近该社区的表达习惯。'],
+  ];
+  const tips = [
+    '尽量提供完整的原帖及相关评论，帮助 AI 理解讨论语境。',
+    '可以通过补充要求约束语气、长度和需要避免的内容。',
+    '生成结果可以编辑、翻译和复制，建议使用前检查内容是否符合实际语境。',
+  ];
+  return `
+  <div class="max-w-[1000px] mx-auto">
+    <h1 class="text-[24px] font-bold tracking-[-0.02em] text-ink">帮助中心</h1>
+    <p class="text-[13px] text-ink-2 mt-2">了解如何输入讨论、生成回复，以及查看翻译。</p>
+
+    <section class="panel p-5 mt-5">
+      <h2 class="panel-title-lg mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>快速开始</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+        ${steps.map((s, i) => `
+          <div class="flex gap-3">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold tnum" style="background:#0F2540;color:#fff">${i + 1}</span>
+            <div class="min-w-0">
+              <div class="text-[13px] font-semibold text-ink">${s[0]}</div>
+              <p class="text-[12px] text-ink-2 mt-1 leading-relaxed">${s[1]}</p>
+            </div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+      <section class="panel p-5">
+        <h2 class="panel-title-lg mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>常见问题</h2>
+        <div class="space-y-4">
+          ${faqs.map((f) => `
+            <div>
+              <div class="text-[12.5px] font-semibold text-ink">${f[0]}</div>
+              <p class="text-[12px] text-ink-2 mt-1 leading-relaxed">${f[1]}</p>
+            </div>`).join('')}
+        </div>
+      </section>
+
+      <section class="panel p-5">
+        <h2 class="panel-title-lg mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>使用提示</h2>
+        <ul class="space-y-2.5">
+          ${tips.map((tip) => `<li class="flex gap-2 text-[12px] text-ink-2 leading-relaxed"><span class="shrink-0" style="color:#A9B7C9">·</span>${tip}</li>`).join('')}
+        </ul>
+      </section>
+    </div>
+
+    <p class="text-[11px] text-ink-3 leading-relaxed mt-5">数据说明：任务记录与品牌设置保存在当前浏览器的本地存储中，清理浏览器数据可能导致记录丢失。</p>
+  </div>`;
+}
+
+/* ==================== 设置 ==================== */
+function renderPreferences() {
+  const configured = state.api.configured;
+  return `
+  <div class="max-w-[900px] mx-auto">
+    <h1 class="text-[24px] font-bold tracking-[-0.02em] text-ink">设置</h1>
+    <p class="text-[13px] text-ink-2 mt-2">查看服务状态与本地数据概况。</p>
+
+    <div class="space-y-4 mt-5">
+      <section class="panel p-5">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="panel-title-lg"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>AI 服务</h2>
+          <span class="pill" style="background:${configured ? '#E6F0EA' : '#F8F0E0'};color:${configured ? '#256B4C' : '#8F5518'}"><span class="w-1.5 h-1.5 rounded-full" style="background:${configured ? '#2A7A57' : '#B4762F'}"></span>${configured ? '已连接' : '未配置'}</span>
+        </div>
+        <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5" style="background:#F8FAFC">
+            <dt class="text-[11.5px] text-ink-3">模型</dt>
+            <dd class="text-[12.5px] font-medium text-ink truncate">${esc(state.api.model || '—')}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5" style="background:#F8FAFC">
+            <dt class="text-[11.5px] text-ink-3">接口状态</dt>
+            <dd class="text-[12.5px] font-medium text-ink">${configured ? '可用' : '不可用'}</dd>
+          </div>
+        </dl>
+        <p class="text-[11.5px] text-ink-3 mt-3">密钥仅在服务端环境变量中配置，不会显示在页面中。</p>
+      </section>
+
+      <section class="panel p-5">
+        <h2 class="panel-title-lg mb-4"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>本地数据</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-lg px-3.5 py-3" style="background:#F8FAFC">
+            <div class="text-[11px] text-ink-3">内容任务</div>
+            <div class="num text-[22px] text-ink mt-1">${TASKS.length}</div>
+          </div>
+          <div class="rounded-lg px-3.5 py-3" style="background:#F8FAFC">
+            <div class="text-[11px] text-ink-3">平台风格</div>
+            <div class="num text-[22px] text-ink mt-1">${STYLES.length}</div>
+          </div>
+          <div class="rounded-lg px-3.5 py-3" style="background:#F8FAFC">
+            <div class="text-[11px] text-ink-3">已收藏</div>
+            <div class="num text-[22px] text-ink mt-1">${TASKS.filter((t) => t.favorite).length}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel p-5">
+        <h2 class="panel-title-lg mb-3"><span class="w-[3px] h-[14px] rounded-sm bg-primary"></span>关于</h2>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:rgba(196,161,94,.14)"><i data-lucide="radar" class="w-4 h-4" style="color:#8A6A2F"></i></div>
+          <div>
+            <div class="text-[13px] font-semibold text-ink">COMMUNITY RADAR</div>
+            <div class="text-[11.5px] text-ink-3 mt-0.5">AI 海外社区内容创作工作台 · 2.0</div>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>`;
 }
 
 /* ==================== 视图绑定 ==================== */
 function bindView(v) {
+  if (v === 'workbench') {
+    const qi = $('#quickInput');
+    if (qi) {
+      qi.placeholder = window.matchMedia('(min-width: 640px)').matches ? '粘贴 Reddit、Quora 等社区讨论内容…' : '粘贴社区讨论内容…';
+      qi.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); quickStart(); }
+      });
+    }
+  }
+
   if (v === 'task') {
     const t = taskOf(state.taskId);
     if (!t) return;
@@ -1563,37 +1977,41 @@ function bindView(v) {
     $$('[data-len]').forEach((b) => b.addEventListener('click', () => {
       if (t.generating || (t.length || '适中') === b.dataset.len) return;
       t.length = b.dataset.len;
-      scheduleGenerate(t);
+      persistUser();
+      setView('task');
     }));
 
     $('#pStyle')?.addEventListener('change', (e) => {
       if (t.generating) return;
       t.styleId = e.target.value || null;
-      scheduleGenerate(t);
+      persistUser();
+      setView('task');
     });
 
     $('#pBrandStyle')?.addEventListener('change', (e) => {
       if (t.generating) return;
       t.brandStyle = e.target.value;
-      scheduleGenerate(t);
+      persistUser();
+      setView('task');
     });
 
     $('#pLang')?.addEventListener('change', (e) => {
       if (t.generating) return;
       t.language = e.target.value;
-      if (t.language === 'other') {
-        setView('task');
-        $('#pLangCustom')?.focus();
-        return;
-      }
-      scheduleGenerate(t);
+      persistUser();
+      setView('task');
+      if (t.language === 'other') $('#pLangCustom')?.focus();
     });
 
     $('#pLangCustom')?.addEventListener('input', (e) => { t.languageCustom = e.target.value; });
     $('#pLangCustom')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target.value.trim()) { e.preventDefault(); generateFor(t); }
+      if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
     });
-    $('#pExtra')?.addEventListener('input', (e) => { t.extra = e.target.value; });
+    $('#pExtra')?.addEventListener('input', (e) => {
+      t.extra = e.target.value;
+      clearTimeout(t._persistTimer);
+      t._persistTimer = setTimeout(persistUser, 400);
+    });
 
   }
 
@@ -1631,9 +2049,9 @@ function renderVoiceTags() {
   if (!el) return;
   el.innerHTML = VOICE_PRESETS.map((p) => {
     const on = BRAND.voiceTags.includes(p);
-    return `<button data-voice="${esc(p)}" class="chip h-7 px-2.5 rounded-md border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
+    return `<button data-voice="${esc(p)}" class="chip h-8 px-3 rounded-lg font-medium border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
   }).join('') + BRAND.voiceTags.filter((t) => !VOICE_PRESETS.includes(t)).map((t) => `
-    <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md border border-primary bg-primary text-white text-[12px]">
+    <span class="inline-flex items-center gap-1 h-8 pl-3 pr-1.5 rounded-lg border border-primary bg-primary text-white text-[12px] font-medium">
       ${esc(t)}
       <button data-delvoice="${esc(t)}" class="w-4 h-4 rounded-sm hover:bg-white/20 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button>
     </span>`).join('');
@@ -1645,9 +2063,9 @@ function renderTabooTags() {
   if (!el) return;
   el.innerHTML = TABOO_PRESETS.map((p) => {
     const on = BRAND.taboos.includes(p);
-    return `<button data-taboo="${esc(p)}" class="chip h-7 px-2.5 rounded-md border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
+    return `<button data-taboo="${esc(p)}" class="chip h-8 px-3 rounded-lg font-medium border text-[12px] transition ${on ? 'on' : 'border-line text-ink-2 hover:border-primary/40'}">${p}</button>`;
   }).join('') + BRAND.taboos.filter((t) => !TABOO_PRESETS.includes(t)).map((t) => `
-    <span class="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-md border border-primary bg-primary text-white text-[12px]">
+    <span class="inline-flex items-center gap-1 h-8 pl-3 pr-1.5 rounded-lg border border-primary bg-primary text-white text-[12px] font-medium">
       ${esc(t)}
       <button data-deltaboo="${esc(t)}" class="w-4 h-4 rounded-sm hover:bg-white/20 flex items-center justify-center"><i data-lucide="x" class="w-3 h-3"></i></button>
     </span>`).join('');
@@ -1705,6 +2123,30 @@ document.addEventListener('click', (e) => {
 
   const act = el.dataset.action;
   if (act === 'new-task') { openTaskModal(el.dataset.type || 'reply'); return; }
+  if (act === 'quick-start') { quickStart(); return; }
+  if (act === 'notify') { toast('暂无新通知'); return; }
+  if (act === 'open-account') { setView('preferences'); return; }
+  if (act === 'toggle-settings') {
+    const t = taskOf(state.taskId);
+    if (t) { state.genSettingsOpen = !genSettingsOpen(t); refreshTask(); }
+    return;
+  }
+  if (act === 'focus-editor') {
+    const ta = $('#plan-active');
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); toast('可直接编辑回复内容'); }
+    return;
+  }
+  if (act === 'translate-plan') {
+    const t = taskOf(state.taskId);
+    if (t) translatePlan(t, +el.dataset.plan);
+    return;
+  }
+  if (act === 'toggle-zh') {
+    const t = taskOf(state.taskId);
+    const plan = t && (t.replies || [])[+el.dataset.plan];
+    if (plan && plan.zh) { plan.zhOpen = !plan.zhOpen; refreshTask(); }
+    return;
+  }
   if (act === 'enter-demo') { enterDemo(); return; }
   if (act === 'exit-demo') { exitDemo(); return; }
   if (act === 'close-task') { closeTaskModal(); return; }
@@ -1712,7 +2154,7 @@ document.addEventListener('click', (e) => {
   if (act === 'open-task') {
     state.taskId = el.dataset.id;
     state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false;
-    state.commentsOpen = true; state.analysisOpen = false;
+    state.commentsOpen = true; state.analysisOpen = false; state.genSettingsOpen = undefined;
     setView('task');
     return;
   }
@@ -1779,7 +2221,28 @@ function platformOptions(selected) {
   return PLATFORMS.map((p) => `<option value="${p.id}" ${selected === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
 }
 
-function openTaskModal(type) {
+function genSettingsOpen(t) {
+  return state.genSettingsOpen === undefined ? !((t.replies || []).length) : !!state.genSettingsOpen;
+}
+
+function quickStart() {
+  const el = $('#quickInput');
+  const raw = ((el && el.value) || '').trim();
+  if (!raw) {
+    toast('请先粘贴讨论内容');
+    if (el) el.focus();
+    return;
+  }
+  if (/^https?:\/\/\S+$/i.test(raw)) {
+    toast('请粘贴讨论正文，而不是链接');
+    if (el) el.focus();
+    return;
+  }
+  if (el) el.value = '';
+  openTaskModal('reply', { body: raw, platform: detectPlatform(raw) });
+}
+
+function openTaskModal(type, prefill = {}) {
   state.taskType = type || 'reply';
   $('#fPlatform').innerHTML = platformOptions('reddit');
   $('#fPlatformCustom').value = '';
@@ -1788,11 +2251,18 @@ function openTaskModal(type) {
   $('#fileHint').textContent = '';
   syncTaskPlatform();
   syncTypeUI();
+  if (prefill.platform) {
+    $('#fPlatform').value = prefill.platform;
+    syncTaskPlatform();
+  }
+  if (prefill.title) $('#fTitle').value = prefill.title;
+  if (prefill.body) $('#fBody').value = prefill.body;
   $('#fPlatform').onchange = syncTaskPlatform;
   $('#taskAiHint').classList.toggle('hidden', !state.api.checked || state.api.configured);
   const m = $('#taskModal');
   m.classList.remove('hidden'); m.classList.add('flex');
   lucide.createIcons();
+  if (prefill.body) setTimeout(() => $('#fBody')?.focus(), 50);
 }
 function closeTaskModal() { $('#taskModal').classList.add('hidden'); $('#taskModal').classList.remove('flex'); }
 
@@ -1836,7 +2306,7 @@ function submitTask() {
     task = {
       id: 't' + Date.now(), type: 'reply', platform, platformName, space,
       title: $('#fTitle').value.trim() || '未命名内容',
-      body, comments, stage: 'analyzing', createdAt: '刚刚', favorite: false,
+      body, comments, stage: 'analyzing', createdAt: '刚刚', createdTs: Date.now(), favorite: false,
       styleId: (STYLES.find((s) => s.platform === platform && s.space === space) || {}).id || null,
       analysis: null, replies: [], review: null,
       length: '适中', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
@@ -1850,7 +2320,7 @@ function submitTask() {
       purpose: $('#cGoal').value,
       keyPoints: $('#cPoints').value.split('\n').map((x) => x.trim()).filter(Boolean),
       refs: $('#cRefs').value.trim(),
-      stage: 'analyzing', createdAt: '刚刚', favorite: false,
+      stage: 'analyzing', createdAt: '刚刚', createdTs: Date.now(), favorite: false,
       styleId: (STYLES.find((s) => s.platform === platform && s.space === space) || {}).id || null,
       analysis: null, replies: [], review: null,
       length: $('#cLength').value || '适中', language: 'en', languageCustom: '', brandStyle: 'default', extra: '',
@@ -1861,7 +2331,7 @@ function submitTask() {
   TASKS.unshift(task);
   persistUser();
   state.taskId = task.id;
-  state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false;
+  state.reviewOpen = false; state.detailOpen = false; state.sourceOpen = false; state.genSettingsOpen = undefined;
   closeTaskModal();
   setView('task');
   runAnalysis(task.id);
@@ -1973,11 +2443,6 @@ function genKey(t) {
   ]);
 }
 
-function scheduleGenerate(t) {
-  clearTimeout(t._genDebounce);
-  t._genDebounce = setTimeout(() => { t._genDebounce = null; generateFor(t); }, 420);
-}
-
 function applyPlans(t, plans) {
   t.replies = plans.map((p) => ({
     name: p.name || '方案',
@@ -1990,6 +2455,7 @@ function applyPlans(t, plans) {
   t.review = null;
   t.activePlan = 0;
   state.reviewOpen = false;
+  state.genSettingsOpen = false;
 }
 
 async function generateFor(t, { force = false } = {}) {
@@ -2169,7 +2635,7 @@ function openStyleModal(id) {
 
   if (s) {
     state.styleReady = true;
-    $('#sTags').innerHTML = s.tags.map((t) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(t)}</span>`).join('');
+    $('#sTags').innerHTML = s.tags.map((t) => `<span class="pill" style="background:#F1F4F9;color:#42536A">${esc(t)}</span>`).join('');
     $('#sSummary').value = s.summary;
     $('#sFormality').value = s.formality;
     $('#sLength').value = s.length;
@@ -2212,7 +2678,7 @@ async function analyzeStyle() {
       timeout: 90000,
     });
     const st = data.style || {};
-    $('#sTags').innerHTML = (st.tags || []).map((t) => `<span class="inline-flex items-center h-[22px] px-2 rounded-sm bg-hover text-[11px] text-ink-2">${esc(t)}</span>`).join('');
+    $('#sTags').innerHTML = (st.tags || []).map((t) => `<span class="pill" style="background:#F1F4F9;color:#42536A">${esc(t)}</span>`).join('');
     $('#sSummary').value = st.summary || '';
     $('#sFormality').value = st.formality || '半正式';
     $('#sLength').value = st.length || '适中';

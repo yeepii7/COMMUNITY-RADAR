@@ -9,6 +9,7 @@ import {
   modelName,
   reviewReply,
   translateDiscussion,
+  translateReplies as translateReplyPlans,
 } from './ai.js';
 
 const genCache = new Map();
@@ -225,6 +226,23 @@ export async function translate(req, res) {
     transCache.set(key, { at: Date.now(), translation });
     console.log('[perf] translate total=' + (Date.now() - started) + 'ms');
     sendJSON(res, 200, { translation, timings: { cached: false, total_ms: Date.now() - started } });
+  } catch (err) {
+    handleError(res, err);
+  }
+}
+
+export async function translatePlans(req, res) {
+  applyCors(res);
+  try {
+    const body = await readJSON(req);
+    const texts = Array.isArray(body.texts) ? body.texts.filter((x) => String(x || '').trim()) : [];
+    if (!texts.length) {
+      throw new AiError('BAD_REQUEST', '缺少需要翻译的内容', 400);
+    }
+    const started = Date.now();
+    const translations = await translateReplyPlans(body);
+    console.log('[perf] translate replies total=' + (Date.now() - started) + 'ms count=' + translations.length);
+    sendJSON(res, 200, { translations, timings: { total_ms: Date.now() - started } });
   } catch (err) {
     handleError(res, err);
   }

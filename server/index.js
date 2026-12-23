@@ -13,6 +13,7 @@ import {
   sendJSON,
   style,
   translate,
+  translatePlans,
 } from './routes.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +37,7 @@ const API = {
   '/api/analyze': analyze,
   '/api/generate': generate,
   '/api/translate': translate,
+  '/api/translate-replies': translatePlans,
   '/api/review': review,
   '/api/style': style,
 };

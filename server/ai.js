@@ -4,6 +4,9 @@ const API_KEY = process.env.AI_API_KEY || '';
 const BASE_URL = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
 const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 120000) || 120000;
 
+/* 关闭思考模式：推理内容不再占用输出额度，正文与 JSON 更稳定 */
+const THINKING_DISABLED = { type: 'disabled' };
+
 export class AiError extends Error {
   constructor(code, message, status = 500) {
     super(message);
@@ -95,9 +98,9 @@ async function callChat({ system, user, maxTokens, temperature, jsonMode }) {
   }
 
   const startedAt = Date.now();
-  const profile = paramProfiles.get(modelId) || { temperature: true, jsonMode: Boolean(jsonMode), tokenKey: 'max_tokens' };
+  const profile = paramProfiles.get(modelId) || { temperature: true, jsonMode: Boolean(jsonMode), tokenKey: 'max_tokens', thinking: true };
   profile.jsonMode = profile.jsonMode && Boolean(jsonMode);
-  console.log('[ai] model=' + modelId);
+  console.log('[ai] model=' + modelId + ' thinking=' + (profile.thinking ? 'disabled' : 'default'));
 
   let lastDetail = '';
   for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -108,6 +111,7 @@ async function callChat({ system, user, maxTokens, temperature, jsonMode }) {
         { role: 'user', content: user },
       ],
     };
+    if (profile.thinking) body.thinking = THINKING_DISABLED;
     if (profile.temperature) body.temperature = temperature;
     body[profile.tokenKey] = maxTokens;
     if (profile.jsonMode) body.response_format = { type: 'json_object' };
@@ -142,7 +146,7 @@ async function callChat({ system, user, maxTokens, temperature, jsonMode }) {
       }
       if (!content || typeof content !== 'string') {
         if (choice && choice.finish_reason === 'length') {
-          throw new AiError('AI_OUTPUT_TRUNCATED', '模型推理占用过多长度，输出被截断，请重试或切换其他模型', 502);
+          throw new AiError('AI_OUTPUT_TRUNCATED', '模型输出达到长度上限，结果被截断，请重试或把回复长度调短', 502);
         }
         if (message && message.reasoning_content) {
           throw new AiError('AI_INVALID_OUTPUT', `模型 ${modelId} 只返回了推理过程，没有给出最终内容，请换用非推理模型`, 502);
@@ -150,22 +154,33 @@ async function callChat({ system, user, maxTokens, temperature, jsonMode }) {
         throw new AiError('AI_INVALID_OUTPUT', 'AI 返回内容为空', 502);
       }
       if (choice && choice.finish_reason === 'length') {
-        throw new AiError('AI_OUTPUT_TRUNCATED', '模型推理占用过多长度，输出被截断，请重试或切换其他模型', 502);
+        throw new AiError('AI_OUTPUT_TRUNCATED', '模型输出达到长度上限，结果被截断，请重试或把回复长度调短', 502);
       }
-      console.log('[perf] upstream model=' + modelId + ' ms=' + (Date.now() - startedAt));
+      console.log(
+        '[perf] upstream model=' + modelId +
+        ' ms=' + (Date.now() - startedAt) +
+        ' finish=' + (choice && choice.finish_reason) +
+        ' chars=' + content.length +
+        ' usage=' + JSON.stringify((data && data.usage) || {}),
+      );
       return content;
     }
 
     lastDetail = (await res.text().catch(() => '')).slice(0, 300).replace(/\s+/g, ' ');
+    console.error('[ai] upstream HTTP ' + res.status + ' model=' + modelId + ' detail=' + lastDetail);
 
     if (res.status === 400) {
       const lower = lastDetail.toLowerCase();
-      if (profile.jsonMode && (lower.includes('response_format') || lower.includes('json'))) {
+      if (profile.thinking && lower.includes('thinking')) {
+        profile.thinking = false;
+      } else if (profile.jsonMode && (lower.includes('response_format') || lower.includes('json'))) {
         profile.jsonMode = false;
       } else if (profile.temperature && lower.includes('temperature')) {
         profile.temperature = false;
       } else if (profile.tokenKey === 'max_tokens' && lower.includes('max_tokens')) {
         profile.tokenKey = 'max_completion_tokens';
+      } else if (profile.thinking) {
+        profile.thinking = false;
       } else if (profile.jsonMode) {
         profile.jsonMode = false;
       } else if (profile.temperature) {
@@ -175,7 +190,7 @@ async function callChat({ system, user, maxTokens, temperature, jsonMode }) {
       } else {
         throw new AiError('AI_PARAM_UNSUPPORTED', `模型 ${modelId} 不支持当前请求参数：${lastDetail || '未返回具体原因'}`, 502);
       }
-      console.log('[ai] retry model=' + modelId + ' json=' + profile.jsonMode + ' temp=' + profile.temperature + ' tokens=' + profile.tokenKey);
+      console.log('[ai] retry model=' + modelId + ' thinking=' + (profile.thinking ? 'disabled' : 'default') + ' json=' + profile.jsonMode + ' temp=' + profile.temperature + ' tokens=' + profile.tokenKey);
       continue;
     }
 
@@ -371,10 +386,12 @@ function buildGenerateMessages(payload) {
   };
 }
 
+/* 推理模型会先消耗大量 reasoning token，预算必须把推理与正文一起覆盖。
+   过小的 max_tokens 会导致正文为空或 JSON 被截断（历史故障根因）。 */
 function generateBudget(length) {
-  if (length === '详细') return 6000;
-  if (length === '简短') return 4000;
-  return 5000;
+  if (length === '详细') return 20000;
+  if (length === '简短') return 12000;
+  return 16000;
 }
 
 function normalizePlans(raw) {
@@ -419,35 +436,59 @@ export async function generateRepliesStream(payload, onProgress, signal) {
     if (signal.aborted) controller.abort();
     else signal.addEventListener('abort', relay, { once: true });
   }
+  const body = {
+    model: modelId,
+    temperature: 0.9,
+    max_tokens: generateBudget(payload.length),
+    stream: true,
+    stream_options: { include_usage: true },
+    response_format: { type: 'json_object' },
+    thinking: THINKING_DISABLED,
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ],
+  };
   let res;
   try {
-    res = await fetch(`${BASE_URL}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
-      body: JSON.stringify({
-        model: modelId,
-        temperature: 0.9,
-        max_tokens: generateBudget(payload.length),
-        stream: true,
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: user },
-        ],
-      }),
-      signal: controller.signal,
-    });
+    for (let attempt = 0; ; attempt += 1) {
+      res = await fetch(`${BASE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (res.ok) break;
+      const detail = (await res.text().catch(() => '')).slice(0, 200).replace(/\s+/g, ' ');
+      const lower = detail.toLowerCase();
+      /* 网关不支持某个可选参数时，去掉该参数重试一次，避免流式整体不可用 */
+      let dropped = '';
+      if (attempt === 0 && res.status === 400) {
+        if (body.thinking && lower.includes('thinking')) {
+          delete body.thinking;
+          dropped = 'thinking';
+        } else if (body.stream_options && lower.includes('stream_options')) {
+          delete body.stream_options;
+          dropped = 'stream_options';
+        } else if (body.response_format && (lower.includes('response_format') || lower.includes('json'))) {
+          delete body.response_format;
+          dropped = 'response_format';
+        }
+      }
+      if (dropped) {
+        console.log('[ai] stream retry without ' + dropped + ' model=' + modelId);
+        continue;
+      }
+      clearTimeout(timer);
+      console.error('[ai] stream HTTP ' + res.status + ' model=' + modelId + ' detail=' + detail);
+      throw new AiError('AI_STREAM_UNSUPPORTED', `流式生成不可用（${res.status}）${detail ? '：' + detail : ''}`, 502);
+    }
   } catch (err) {
     clearTimeout(timer);
+    if (err instanceof AiError) throw err;
     if (signal && signal.aborted) throw new AiError('AI_ABORTED', '请求已取消', 499);
     if (err.name === 'AbortError') throw new AiError('AI_TIMEOUT', '模型响应超时，请重试', 504);
     throw new AiError('AI_UPSTREAM_ERROR', '无法连接 AI 服务', 502);
-  }
-
-  if (!res.ok) {
-    clearTimeout(timer);
-    const detail = (await res.text().catch(() => '')).slice(0, 200);
-    throw new AiError('AI_STREAM_UNSUPPORTED', `流式生成不可用（${res.status}）${detail ? '：' + detail : ''}`, 502);
   }
 
   const reader = res.body.getReader();
@@ -455,6 +496,8 @@ export async function generateRepliesStream(payload, onProgress, signal) {
   let buffer = '';
   let content = '';
   let reasoning = 0;
+  let finishReason = '';
+  let usage = null;
   let lastTick = 0;
 
   try {
@@ -472,10 +515,15 @@ export async function generateRepliesStream(payload, onProgress, signal) {
         if (!rawLine || rawLine === '[DONE]') continue;
         let chunk;
         try { chunk = JSON.parse(rawLine); } catch { continue; }
-        const delta = chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
-        if (!delta) continue;
+        /* usage 常出现在 choices 为空的最后一个分片里，必须先于 choice 判断收集 */
+        if (chunk.usage) usage = chunk.usage;
+        const choice = chunk.choices && chunk.choices[0];
+        if (!choice) continue;
+        if (choice.finish_reason) finishReason = choice.finish_reason;
+        const delta = choice.delta || choice.message || {};
         if (typeof delta.content === 'string') content += delta.content;
-        if (typeof delta.reasoning_content === 'string') reasoning += delta.reasoning_content.length;
+        const think = delta.reasoning_content || delta.reasoning;
+        if (typeof think === 'string') reasoning += think.length;
         const now = Date.now();
         if (onProgress && now - lastTick > 120) {
           lastTick = now;
@@ -488,11 +536,43 @@ export async function generateRepliesStream(payload, onProgress, signal) {
     if (signal) signal.removeEventListener('abort', relay);
   }
 
-  if (!content.trim()) {
-    throw new AiError('AI_INVALID_OUTPUT', '模型没有返回有效内容，请重试', 502);
+  console.log(
+    '[ai] stream done model=' + modelId +
+    ' finish=' + (finishReason || 'unknown') +
+    ' contentChars=' + content.length +
+    ' reasoningChars=' + reasoning +
+    ' usage=' + JSON.stringify(usage || {}),
+  );
+
+  if (finishReason === 'length') {
+    throw new AiError(
+      'AI_OUTPUT_TRUNCATED',
+      '模型输出达到长度上限，结果被截断。请重试，或把回复长度调短。',
+      502,
+    );
   }
+
+  if (!content.trim()) {
+    if (reasoning > 0) {
+      throw new AiError(
+        'AI_INVALID_OUTPUT',
+        `模型只返回了推理内容（${reasoning} 字），没有给出最终结果，请重试。`,
+        502,
+      );
+    }
+    throw new AiError('AI_INVALID_OUTPUT', '模型没有返回有效内容（响应为空），请重试。', 502);
+  }
+
+  let parsed;
+  try {
+    parsed = parseJSON(content);
+  } catch (err) {
+    console.error('[ai] stream parse failed model=' + modelId + ' chars=' + content.length + ' finish=' + finishReason);
+    throw err;
+  }
+
   console.log('[perf] upstream stream model=' + modelId + ' ms=' + (Date.now() - streamStart) + ' chars=' + content.length);
-  return normalizePlans(parseJSON(content));
+  return normalizePlans(parsed);
 }
 
 export async function translateDiscussion(payload) {
@@ -537,6 +617,40 @@ Translate the title, body and every comment into Simplified Chinese now. Return 
     body: s(raw.body, 12000),
     comments: outComments.map((c) => ({ text: s(c && c.text, 4000) })),
   };
+}
+
+export async function translateReplies(payload) {
+  const texts = (Array.isArray(payload.texts) ? payload.texts : [])
+    .map((t) => String(t || '').trim())
+    .slice(0, 3);
+  if (!texts.length) {
+    throw new AiError('BAD_REQUEST', '缺少需要翻译的内容', 400);
+  }
+
+  const system = `You translate AI-generated community replies into Simplified Chinese so the operator can check what they say. The source text may be written in English, Japanese, French or any other language.
+
+Return exactly one JSON object:
+{ "translations": ["translated item 1", "translated item 2"] }
+
+Rules:
+- Detect the source language automatically, then translate faithfully into Simplified Chinese.
+- Never assume the source is English; do not leave non-English text untranslated.
+- Never summarize, shorten, merge or add information.
+- Keep paragraph breaks, line breaks, emojis, numbers, links and usernames unchanged.
+- Keep the original tone; do not turn casual replies into marketing copy.
+- Return exactly the same number of items, in the same order.
+- Output JSON only.`;
+
+  const user = `${JSON.stringify({ texts })}
+
+Translate every item now and return the same number of items.`;
+
+  const raw = await chatJSON({ system, user, maxTokens: 6000, temperature: 0.2 });
+  const list = Array.isArray(raw.translations) ? raw.translations : [];
+  if (list.length !== texts.length) {
+    throw new AiError('AI_INVALID_OUTPUT', '翻译结果不完整，请重试', 502);
+  }
+  return list.map((x) => s(x, 8000));
 }
 
 export async function reviewReply(payload) {
